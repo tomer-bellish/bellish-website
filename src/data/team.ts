@@ -13,13 +13,14 @@ export interface Member {
 export const team: Member[] = [
   { name: 'tomer bellish', role: 'Founder & Architect', photo: 'team-tomer-bellish.webp' },
   { name: 'jenine bellish', role: 'Founder & Urban Planner', photo: 'team-jenine-bellish.webp' },
+  { name: 'gil amsalem', role: 'Financial Manager' },
   { name: 'carmit ezra', role: 'Architecture Practical Engineer' },
   { name: 'adi sabo', role: 'Architecture Practical Engineer' },
   { name: 'yarden ben hamo', role: 'Architecture Practical Engineer' },
   { name: 'efrat yakuti', role: 'Architecture Practical Engineer', photo: 'team-efrat-yakuti.webp' },
   { name: 'hadar hatav', role: 'Architecture Practical Engineer' },
   { name: 'eitan shalom', role: 'Architecture Practical Engineer' },
-  { name: 'gil amsalem', role: 'Financial Manager' },
+  { name: 'yaniv frid', role: 'Architecture Practical Engineer' },
 ];
 
 /** 'tomer bellish' → 'Tomer Bellish' (portrait alt text). */
