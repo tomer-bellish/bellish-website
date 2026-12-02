@@ -15,5 +15,6 @@ export default defineConfig({
     '/work/': '/projects/',
     '/projects/kkg-warehouse/': '/projects/',
     '/projects/av-house/': '/projects/',
+    '/project/lili-house/': '/project/wingate-10/', // renamed 2.12.2026
   },
 });

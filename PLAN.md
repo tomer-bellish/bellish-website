@@ -178,7 +178,7 @@ GitHub Pages לא מאפשר להגדיר כותרות HTTP.
 | עמוד | תיאור חדש | תווים |
 |---|---|---|
 | B House | A one-level family compound in Kefar Tavor facing Mount Tabor: two connected homes, a reflecting pool and wide glass walls. By Bellish Architects. | 146 |
-| Lili House | Two luxury residential buildings with 53 apartments in central Tiberias, rising on a family plot rich with memory. A new landmark by Bellish Architects. | 152 |
+| Wingate 10 (was Lili House) | Two luxury residential buildings with 53 apartments in central Tiberias, rising on a family plot rich with memory. A new landmark by Bellish Architects. | 152 |
 | Inside Out House | A private residence on the shores of the Sea of Galilee, designed as a dialogue between architecture, landscape and water. By Bellish Architects. | 145 |
 | G Hotel | A 40-room boutique hotel inside one of Tiberias' most historic buildings, where heritage meets contemporary hospitality. By Bellish Architects. | 143 |
 | P Office | A new commercial and office building on Alhadif Street, Tiberias: shops at street level and flexible offices above. By Bellish Architects. | 138 |

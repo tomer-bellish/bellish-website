@@ -18,9 +18,9 @@ Options:
 2. **Recommended: rebuild** as a small static-site project (Astro or Eleventy) using `design-source/` and `docs/` as the visual/content reference: one layout, one project template driven by a `projects` data file. Keep every URL, meta tag, schema block and asset path identical so SEO is preserved.
 
 ## Site map / URLs
-`/` home · `/projects/` · `/project/<slug>/` (12 projects) · `/studio/` · `/contact/` · `/career/` · `/cookie-policy/` · `/accessibility/` · `404.html`
-Legacy redirect pages: `/projects/<slug>/` for every project slug (noindex + canonical → `/project/<slug>/`).
-Project slugs: aa-house, ak-house, b-house, g-hotel, h-house, inside-out-house, kv-house, lili-house, p-office, pg-house, the-concrete-box (+ `project/index.html` generic).
+`/` home · `/projects/` · `/project/<slug>/` (13 projects) · `/studio/` · `/contact/` · `/career/` · `/cookie-policy/` · `/accessibility/` · `404.html`
+Legacy redirect pages: `/projects/<slug>/` for every slug of the old site (noindex + canonical → `/project/<slug>/`). Lili House was renamed Wingate 10 on 2.12.2026: `/projects/lili-house/` and `/project/lili-house/` (in astro.config.mjs) both lead to `/project/wingate-10/`.
+Project slugs: aa-house, ak-house, b-house, g-hotel, h-house, inside-out-house, kv-house, p-office, pg-house, rm-house, tel-hai-3, the-concrete-box, wingate-10 (+ `project/index.html` generic).
 
 ## Must-keep technical features
 - HTTPS + non-www canonical, gzip and custom `404.html` — handled by GitHub Pages. (`.htaccess` is not used on GitHub Pages; security headers and long cache rules need a different host or a CDN in front.)
