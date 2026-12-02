@@ -21,11 +21,14 @@ function img(name: string, alt: string, { eager = false, full = false } = {}) {
 }
 
 // Gallery rhythm: one full-width 16:9 image, then a pair of 4:3 images, repeat.
+// A last image with no partner gets a full-width row: alone in a pair row it was stretched to full width, cropped to
+// 4:3 and loaded at the half-width size (blurry).
 const rows: { full?: string; pair?: string[]; start: number }[] = [];
 for (let i = 0; i < p.gallery.length; ) {
   rows.push({ full: p.gallery[i], start: i });
   i++;
-  if (i < p.gallery.length) { rows.push({ pair: p.gallery.slice(i, i + 2), start: i }); i += 2; }
+  if (i === p.gallery.length - 1) { rows.push({ full: p.gallery[i], start: i }); i++; }
+  else if (i < p.gallery.length) { rows.push({ pair: p.gallery.slice(i, i + 2), start: i }); i += 2; }
 }
 const viewAlt = (n: number) => `${p.title} by Bellish Architects, ${place(p)} — view ${n + 1}`;
 const label = 'font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#71706B;';
