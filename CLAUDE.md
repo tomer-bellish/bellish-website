@@ -1,6 +1,6 @@
 # Bellish Architects website (bellish.co.il)
 
-Portfolio site for בליש אדריכלים. The site itself is English-only; the owner talks to Claude in Hebrew.
+Portfolio site for בליש אדריכלים, in English and Hebrew: every page exists at /<path>/ and /he/<path>/ (RTL), with a עב/EN switch in the header. Page content lives in `src/views/` (one view per page, `lang` prop); routes in `src/pages/` and `src/pages/he/` are thin. Shared strings and helpers: `src/i18n.ts`. Project Hebrew text: `src/data/projects.he.ts`. The owner talks to Claude in Hebrew.
 Handoff notes (must-keep features, business data, new-project checklist): [README.md](README.md).
 Work plan: [PLAN.md](PLAN.md). Accessibility / cookie compliance status and owner to-dos: [COMPLIANCE.md](COMPLIANCE.md).
 

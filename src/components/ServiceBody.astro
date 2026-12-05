@@ -1,19 +1,19 @@
 ---
 // Service page body (/services/<slug>/ and /he/services/<slug>/). Same visual language as the project and Studio
 // pages: lowercase Archivo headings, mono section labels, rules in #D8D7D2. Hebrew pages are right-to-left.
-import { type Service, type Lang, services, servicePath } from '../data/services';
-import { projects, displayName, place } from '../data/projects';
+import { type Service, services, servicePath } from '../data/services';
+import { projects, displayName } from '../data/projects';
 import { srcset } from '../lib/images';
+import { type Lang, localePath, typeLabel, statusLabel, UI } from '../i18n';
 
 interface Props { service: Service; lang: Lang }
 const { service, lang } = Astro.props;
 const t = service[lang];
 const he = lang === 'he';
-const arrow = he ? '←' : '→';
+const arrow = UI[lang].arrow;
 const ui = he
-  ? { other: 'English', otherLang: 'en', view: 'לפרויקט', more: 'שירותים נוספים', cta: 'יש לכם פרויקט?', contact: 'צרו קשר', size: 'שטח', home: 'דף הבית' }
-  : { other: 'עברית', otherLang: 'he', view: 'view project', more: 'other services', cta: 'have a project in mind?', contact: 'get in touch', size: 'Size', home: 'home' };
-const otherLang: Lang = he ? 'en' : 'he';
+  ? { view: 'לפרויקט', more: 'תחומים נוספים', cta: 'יש לכם פרויקט?', contact: 'צרו קשר', all: 'כל התחומים' }
+  : { view: 'view project', more: 'other expertise', cta: 'have a project in mind?', contact: 'get in touch', all: 'all expertise' };
 
 const n = (i: number) => `(${String(i).padStart(2, '0')})`;
 let k = 0;
@@ -23,10 +23,7 @@ const others = services.filter((s) => s.slug !== service.slug);
 ---
 <!-- TITLE -->
 <section class="reveal svc" style="padding:48px clamp(20px,5vw,48px) 56px; max-width:1320px; margin:0 auto;">
-  <div style="display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:64px;">
-    <a href="/" class="hov-ink" style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:500; color:#56554F;"><span style="font-size:16px;">{he ? '→' : '←'}</span> {ui.home}</a>
-    <a href={servicePath(service.slug, otherLang)} hreflang={ui.otherLang} lang={ui.otherLang} class="hov-line" style="font-size:13px; font-weight:500; color:#56554F; border-bottom:1px solid #B9B8B2; padding-bottom:4px;">{ui.other}</a>
-  </div>
+  <a href={localePath('/services/', lang)} class="hov-ink" style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:500; color:#56554F; margin-bottom:64px;"><span style="font-size:16px;">{UI[lang].back}</span> {ui.all}</a>
   <div style="font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#71706B; margin-bottom:24px;">{t.eyebrow}</div>
   <h1 class="svc-h1">{t.h1}</h1>
   <p class="svc-intro">{t.intro}</p>
@@ -66,15 +63,16 @@ const others = services.filter((s) => s.slug !== service.slug);
   <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:56px 40px;">
     {cards.map(({ p, text }) => {
       const set = srcset(p.hero);
+      const href = localePath(`/project/${p.slug}/`, lang);
       return (
         <article>
-          <a href={`/project/${p.slug}/`} class="hov-fade" style="display:block; aspect-ratio:4/3; overflow:hidden; background:#E7E6E2; margin-bottom:20px;">
-            <img src={`/assets/${p.hero}`} srcset={set} sizes={set ? '(max-width: 760px) 100vw, 45vw' : undefined} alt={`${displayName(p)} by Bellish Architects, ${place(p)}`} loading="lazy" decoding="async" width="1920" height="1440" style="width:100%; height:100%; object-fit:cover; display:block;">
+          <a href={href} class="hov-fade" tabindex="-1" aria-hidden="true" style="display:block; aspect-ratio:4/3; overflow:hidden; background:#E7E6E2; margin-bottom:20px;">
+            <img src={`/assets/${p.hero}`} srcset={set} sizes={set ? '(max-width: 760px) 100vw, 45vw' : undefined} alt="" loading="lazy" decoding="async" width="1920" height="1440" style="width:100%; height:100%; object-fit:cover; display:block;">
           </a>
-          <div style={`${label} margin-bottom:10px; ${he ? 'text-align:right;' : ''}`} lang="en" dir="ltr">{p.eyebrow} · {p.size} · {p.status}</div>
-          <h3 lang="en" dir="ltr" style={`font-weight:800; font-size:clamp(28px,3vw,40px); line-height:0.95; letter-spacing:-0.04em; text-transform:lowercase; margin-bottom:16px; ${he ? 'text-align:right;' : ''}`}><a href={`/project/${p.slug}/`} class="hov-fade">{p.title}</a></h3>
+          <div style={`${label} margin-bottom:10px;`}>{typeLabel(p.type, lang)} · {statusLabel(p.status, lang)}</div>
+          <h3 style="font-weight:800; font-size:clamp(28px,3vw,40px); line-height:0.95; letter-spacing:-0.04em; text-transform:lowercase; margin-bottom:16px;"><a href={href} class="hov-fade" lang="en">{p.title}</a></h3>
           <p class="svc-p" style="margin-bottom:16px;">{text}</p>
-          <a href={`/project/${p.slug}/`} class="hov-line" style="display:inline-flex; align-items:center; gap:10px; font-size:14px; font-weight:500; border-bottom:1px solid #B9B8B2; padding-bottom:5px;" aria-label={`${ui.view}: ${displayName(p)}`}>{ui.view} <span aria-hidden="true">{arrow}</span></a>
+          <a href={href} class="hov-line" style="display:inline-flex; align-items:center; gap:10px; font-size:14px; font-weight:500; border-bottom:1px solid #B9B8B2; padding-bottom:5px;" aria-label={`${ui.view}: ${displayName(p)}`}>{ui.view} <span aria-hidden="true">{arrow}</span></a>
         </article>
       );
     })}
@@ -105,7 +103,7 @@ const others = services.filter((s) => s.slug !== service.slug);
     </ul>
     <div style="display:flex; align-items:end; justify-content:space-between; gap:40px; flex-wrap:wrap;">
       <h2 class="svc-cta">{ui.cta}</h2>
-      <a href="/contact/" class="hov-line" style="display:flex; align-items:center; gap:12px; font-size:15px; font-weight:500; border-bottom:1px solid #B9B8B2; padding-bottom:6px; white-space:nowrap;">{ui.contact} <span style="font-size:18px;" aria-hidden="true">{arrow}</span></a>
+      <a href={localePath('/contact/', lang)} class="hov-line" style="display:flex; align-items:center; gap:12px; font-size:15px; font-weight:500; border-bottom:1px solid #B9B8B2; padding-bottom:6px; white-space:nowrap;">{ui.contact} <span style="font-size:18px;" aria-hidden="true">{arrow}</span></a>
     </div>
   </div>
 </section>

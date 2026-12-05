@@ -1,24 +1,10 @@
 ---
-// Hebrew service pages (right-to-left). The site header and footer stay in English, as on every other page.
-import Base from '../../../../layouts/Base.astro';
-import Header from '../../../../components/Header.astro';
-import Footer from '../../../../components/Footer.astro';
-import ServiceBody from '../../../../components/ServiceBody.astro';
+import ServicePage from '../../../../views/ServicePage.astro';
 import { services, type Service } from '../../../../data/services';
-import { serviceMeta } from '../../../../lib/servicePage';
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
 }
 const { service } = Astro.props as { service: Service };
-const { t, path, alternates, jsonLd } = serviceMeta(service, 'he');
 ---
-<Base title={t.title} description={t.description} path={path} jsonLd={jsonLd} alternates={alternates} lang="he">
-  <div style="background:#F5F4F2; color:#111110; min-height:100vh;">
-    <div dir="ltr" lang="en" style="display:contents;"><Header /></div>
-    <main id="main" data-service={service.slug}>
-      <ServiceBody service={service} lang="he" />
-    </main>
-    <div dir="ltr" lang="en" style="display:contents;"><Footer /></div>
-  </div>
-</Base>
+<ServicePage service={service} lang="he" />

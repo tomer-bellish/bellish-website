@@ -1,23 +1,10 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import Header from '../../../components/Header.astro';
-import Footer from '../../../components/Footer.astro';
-import ServiceBody from '../../../components/ServiceBody.astro';
+import ServicePage from '../../../views/ServicePage.astro';
 import { services, type Service } from '../../../data/services';
-import { serviceMeta } from '../../../lib/servicePage';
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
 }
 const { service } = Astro.props as { service: Service };
-const { t, path, alternates, jsonLd } = serviceMeta(service, 'en');
 ---
-<Base title={t.title} description={t.description} path={path} jsonLd={jsonLd} alternates={alternates}>
-  <div style="background:#F5F4F2; color:#111110; min-height:100vh;">
-    <Header />
-    <main id="main" data-service={service.slug}>
-      <ServiceBody service={service} lang="en" />
-    </main>
-    <Footer />
-  </div>
-</Base>
+<ServicePage service={service} lang="en" />

@@ -34,12 +34,6 @@ export interface Project {
   credits: { team: string; collaborators: string; render: string };
   /** false = photography not ready; the page shows a placeholder instead of the case study. */
   full?: boolean;
-  /** Longer case study: extra sections under the background text (lead building projects). */
-  more?: { heading: string; paras: string[] }[];
-  /** Questions & answers shown on the page and as FAQPage JSON-LD. */
-  faq?: { q: string; a: string }[];
-  /** Related service pages (slugs in services.ts). */
-  services?: string[];
 }
 
 export const projects: Project[] = [
@@ -65,7 +59,7 @@ export const projects: Project[] = [
   },
   {
     slug: "tel-hai-3",
-    updated: "2026-12-05",
+    updated: "2026-12-02",
     title: "tel hai 3",
     eyebrow: "Residential — Tiberias",
     type: "Residential",
@@ -82,38 +76,6 @@ export const projects: Project[] = [
     hero: "tel-hai-3-hero.webp",
     gallery: ["tel-hai-3-01.webp", "tel-hai-3-02.webp"],
     credits: { team: "Tomer Bellish, Yarden Ben Hamo", collaborators: "—", render: "PB3DVIS" },
-    // DRAFT 2026-12-05: longer case study. Facts only from the existing page text above.
-    // TODO(owner): number of floors, apartment mix, parking, planning stage, and what the historic house is
-    // (its period / use, and whether it becomes part of the project).
-    more: [
-      {
-        heading: "A residential building in Tiberias beside a preserved house",
-        paras: [
-          "Tel Hai 3 is a new residential building of 18 apartments on Tel Hai Street in Tiberias, with a built area of 2,400 m² on a 900 m² plot, designed for a private client. Alongside it stands a historic house designated for preservation, and the whole design follows from that neighbour.",
-          "A new building next to a listed one can imitate it, or ignore it. Tel Hai 3 does neither. The conserved house keeps its original character intact, and the new building is clearly of its own time — so that the city reads both periods side by side.",
-        ],
-      },
-      {
-        heading: "Sheltering the old house",
-        paras: [
-          "The new volume rises above the historic house and leans gently over it. The overhang is meant as a gesture of care: it shelters and frames the old house instead of competing with it. Light stone-toned cladding, vertical timber shutters and deep planted balconies keep the new building calm and layered, while the apartments open toward the city and the Sea of Galilee.",
-          "Tel Hai 3 is designed by Tomer Bellish and Yarden Ben Hamo of Bellish Architects, with renders by PB3DVIS. The project is in progress.",
-        ],
-      },
-      {
-        heading: "Designed in Tiberias",
-        paras: [
-          "Bellish Architects is an architecture and urban-planning studio founded in 2020 by architect Tomer Bellish and urban planner Jenine Bellish, with its main office in Kidmat HaGalil, Tiberias, and a second office on the Tel Aviv border. In the same city the studio is designing Wingate 10, two residential buildings with 53 apartments, and G Hotel, a boutique hotel inside a historic building. Building next to the city’s older fabric, rather than replacing it, is a recurring theme in this work.",
-        ],
-      },
-    ],
-    faq: [
-      { q: "Who is the architect of Tel Hai 3?", a: "Bellish Architects, Tiberias. The design team is Tomer Bellish and Yarden Ben Hamo." },
-      { q: "How many apartments are in Tel Hai 3?", a: "18 apartments, in a building of 2,400 m² on a 900 m² plot on Tel Hai Street, Tiberias." },
-      { q: "What happens to the historic house?", a: "The historic house is designated for preservation and keeps its original character. The new building stands beside it and leans gently over it, keeping old and new distinct." },
-      { q: "What stage is the project at?", a: "The project is in progress (2026)." },
-    ],
-    services: ["residential-buildings", "urban-renewal"],
   },
   {
     slug: "b-house",
@@ -137,7 +99,7 @@ export const projects: Project[] = [
   },
   {
     slug: "wingate-10",
-    updated: "2026-12-05",
+    updated: "2026-12-02",
     title: "wingate 10",
     eyebrow: "Residential — Tiberias",
     type: "Residential",
@@ -154,38 +116,6 @@ export const projects: Project[] = [
     hero: "lili-house-hero-1920.webp",
     gallery: ["lili-house-01-1920.webp", "lili-house-02.webp", "lili-house-03.webp", "lili-house-04.webp", "lili-house-05.webp", "lili-house-06.webp", "lili-house-07.webp"],
     credits: { team: "Tomer Bellish, Efrat Yakuti, Mor Avitan", collaborators: "—", render: "PB3DVIS" },
-    // DRAFT 2026-12-05: longer case study. Facts only from the existing page text above.
-    // TODO(owner): number of floors, apartment mix (sizes / rooms), parking, street address, planning stage
-    // (zoning / permit / tender?), and which of the two design alternatives the renders show.
-    more: [
-      {
-        heading: "Residential buildings in central Tiberias: the brief",
-        paras: [
-          "Wingate 10 is a residential development of two buildings and 53 apartments on a 2,000 m² plot in the central residential district of Tiberias, with a total built area of 8,500 m². The client is a private developer, and the plot carries personal history: for many years it was the family home of the developer’s parents.",
-          "Replacing a single family home with 53 apartments is a major change of scale for a central street. The scheme divides the programme between two buildings and gives them a restrained architecture of clean lines and high-end materials — buildings meant to become a local landmark while respecting the neighbourhood around them.",
-        ],
-      },
-      {
-        heading: "Two design alternatives",
-        paras: [
-          "The studio developed two distinct design alternatives for the site. Both start from the same ambition: buildings that do more than house residents, and that anchor a new chapter for the street and the city around them. The project is in progress.",
-          "Wingate 10 is designed by Tomer Bellish, Efrat Yakuti and Mor Avitan of Bellish Architects, an architecture and urban-planning studio based in Tiberias, with renders by PB3DVIS.",
-        ],
-      },
-      {
-        heading: "Designed in Tiberias",
-        paras: [
-          "Bellish Architects is an architecture and urban-planning studio founded in 2020 by architect Tomer Bellish and urban planner Jenine Bellish, with its main office in Kidmat HaGalil, Tiberias, and a second office on the Tel Aviv border. Alongside Wingate 10, the studio is designing Tel Hai 3 in the city, an 18-apartment building beside a preserved historic house. Both reflect the studio’s focus on residential buildings for developers in Tiberias, the Galilee and northern Israel.",
-        ],
-      },
-    ],
-    faq: [
-      { q: "Who is the architect of Wingate 10?", a: "Bellish Architects, Tiberias. The design team is Tomer Bellish, Efrat Yakuti and Mor Avitan." },
-      { q: "How many apartments are in Wingate 10?", a: "53 apartments, in two residential buildings with a total built area of 8,500 m² on a 2,000 m² plot." },
-      { q: "Where is Wingate 10?", a: "In the central residential district of Tiberias, Israel, on a plot that was long the family home of the developer’s parents." },
-      { q: "What stage is the project at?", a: "The project is in progress. Bellish Architects developed two design alternatives for the site." },
-    ],
-    services: ["residential-buildings", "urban-renewal"],
   },
   {
     slug: "inside-out-house",
@@ -209,7 +139,7 @@ export const projects: Project[] = [
   },
   {
     slug: "g-hotel",
-    updated: "2026-12-05",
+    updated: "2026-07-08",
     title: "g hotel",
     eyebrow: "Hospitality — Tiberias",
     type: "Hospitality",
@@ -226,43 +156,10 @@ export const projects: Project[] = [
     hero: "g-hotel-hero-1920.webp",
     gallery: ["g-hotel-01.webp", "g-hotel-02.webp", "g-hotel-03.webp", "g-hotel-04.webp", "g-hotel-05.webp", "g-hotel-06.webp", "g-hotel-07.webp"],
     credits: { team: "Tomer Bellish, Efrat Yakuti, Yarden Ben Hamo", collaborators: "—", render: "PB3DVIS" },
-    // DRAFT 2026-12-05: longer case study. Facts only from the existing page text above.
-    // TODO(owner): which building it is (name / period / street) if it can be published, its preservation status,
-    // the public spaces (restaurant, spa, roof?), and the planning stage beyond "Idea".
-    more: [
-      {
-        heading: "A boutique hotel in a historic building in Tiberias",
-        paras: [
-          "G Hotel is a boutique hotel of 40 rooms planned inside one of the most historic buildings in Tiberias, in a prime urban setting. The project has a built area of 2,700 m² on an 800 m² plot and is designed for a private client. It is at the idea stage.",
-          "The brief turns a preserved building into a hotel without losing what makes it special. The design keeps the spirit of the original structure and adds contemporary interventions — local stone, natural textures and custom detailing — so that guests experience the building’s history from the inside.",
-        ],
-      },
-      {
-        heading: "Rooms of many sizes",
-        paras: [
-          "The 40 rooms come in a variety of sizes and layouts, from compact urban rooms to expansive suites that follow the character of the historic building. The variety gives guests a range of tailored experiences rather than a single repeated room type.",
-          "G Hotel is designed by Tomer Bellish, Efrat Yakuti and Yarden Ben Hamo of Bellish Architects, with renders by PB3DVIS.",
-        ],
-      },
-      {
-        heading: "Designed in Tiberias",
-        paras: [
-          "Bellish Architects is an architecture and urban-planning studio founded in 2020 by architect Tomer Bellish and urban planner Jenine Bellish, with its main office in Kidmat HaGalil, Tiberias, and a second office on the Tel Aviv border. In the same city the studio is designing Tel Hai 3, an 18-apartment building beside a house designated for preservation — another project where a new design respects a historic building instead of imitating or overwhelming it.",
-        ],
-      },
-    ],
-    faq: [
-      { q: "Who is the architect of G Hotel?", a: "Bellish Architects, Tiberias. The design team is Tomer Bellish, Efrat Yakuti and Yarden Ben Hamo." },
-      { q: "How many rooms does G Hotel have?", a: "40 rooms in a variety of sizes and layouts, from compact rooms to expansive suites, in a building of 2,700 m²." },
-      { q: "Where is G Hotel?", a: "Inside one of the most historic buildings in Tiberias, Israel, in a prime urban setting." },
-      { q: "How large is the hotel?", a: "G Hotel has a built area of 2,700 m² on an 800 m² plot, with 40 rooms of different sizes and layouts." },
-      { q: "What stage is the project at?", a: "The project is at the idea (concept) stage." },
-    ],
-    services: ["hospitality", "urban-renewal"],
   },
   {
     slug: "p-office",
-    updated: "2026-12-05",
+    updated: "2026-07-08",
     title: "p office",
     eyebrow: "Commercial — Tiberias",
     type: "Offices",
@@ -280,38 +177,6 @@ export const projects: Project[] = [
     hero: "p-office-hero-1920.webp",
     gallery: ["p-office-01.webp", "p-office-02.webp", "p-office-03.webp", "p-office-04.webp", "p-office-05.webp", "p-office-06.webp"],
     credits: { team: "Tomer Bellish, Efrat Yakuti", collaborators: "—", render: "PB3DVIS" },
-    // DRAFT 2026-12-05: longer case study. Facts only from the existing page text above.
-    // TODO(owner): number of floors, how the 1,100 m² splits between retail and offices, parking, planning stage.
-    more: [
-      {
-        heading: "A mixed-use building in Tiberias: retail and offices",
-        paras: [
-          "P Office is a new commercial and office building on Alhadif Street, along the main urban axis of Tiberias. It has a built area of 1,100 m² on a 900 m² plot, for a private client. The building combines two uses: retail at street level and offices on the upper floors.",
-          "The ground floor is open and dedicated to shops. Its role is as much urban as commercial — by inviting people in from the pavement, it encourages pedestrian movement along the street and strengthens the connection between the public realm and the building, as part of the renewal of the city’s historic centre.",
-        ],
-      },
-      {
-        heading: "Offices for a city in renewal",
-        paras: [
-          "Above the shops, the upper levels hold flexible, well-lit office spaces designed for a contemporary way of working. Clean, modern lines and locally inspired materials give the building a presence of its own while respecting the surrounding urban fabric.",
-          "P Office is designed by Tomer Bellish and Efrat Yakuti of Bellish Architects, with renders by PB3DVIS. The project dates from 2023 and is in progress.",
-        ],
-      },
-      {
-        heading: "Designed in Tiberias",
-        paras: [
-          "Bellish Architects is an architecture and urban-planning studio founded in 2020 by architect Tomer Bellish and urban planner Jenine Bellish, with its main office in Kidmat HaGalil, Tiberias, and a second office on the Tel Aviv border. P Office is one of several projects the studio is designing in the centre of Tiberias, alongside the residential buildings of Wingate 10 and Tel Hai 3 and the G Hotel boutique hotel — work for developers and property owners in a city that is renewing its historic core.",
-        ],
-      },
-    ],
-    faq: [
-      { q: "Who is the architect of P Office?", a: "Bellish Architects, Tiberias. The design team is Tomer Bellish and Efrat Yakuti." },
-      { q: "What is P Office?", a: "A new mixed-use building of 1,100 m² on Alhadif Street, Tiberias: retail on the ground floor and flexible offices on the upper levels." },
-      { q: "Why an open retail ground floor?", a: "To encourage pedestrian movement and strengthen the link between the street and the building, supporting the revitalisation of Tiberias’ historic centre." },
-      { q: "Where is P Office?", a: "On Alhadif Street, along the main urban axis of Tiberias, Israel, in the city’s historic centre." },
-      { q: "What stage is the project at?", a: "The project is in progress." },
-    ],
-    services: ["mixed-use-offices", "urban-renewal"],
   },
   {
     slug: "the-concrete-box",

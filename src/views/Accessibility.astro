@@ -1,0 +1,174 @@
+---
+// /accessibility/ and /he/accessibility/. Legal text: keep both languages in step when either changes.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { localePath, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const he = lang === 'he';
+const path = localePath('/accessibility/', lang);
+const site = 'https://bellish.co.il';
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": he ? 'דף הבית' : "Home",
+        "item": site + localePath('/', lang)
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": he ? 'הצהרת נגישות' : "Accessibility Statement",
+        "item": site + path
+      }
+    ]
+  }
+];
+
+const title = he ? 'הצהרת נגישות | בליש אדריכלים' : 'Accessibility Statement — Bellish Architects';
+const description = he
+  ? 'הצהרת הנגישות של האתר bellish.co.il: תקן ישראלי 5568 (WCAG 2.0 ברמה AA), התאמות הנגישות שבוצעו, מגבלות ידועות ודרכי פנייה אלינו.'
+  : 'Accessibility statement for bellish.co.il: Israeli Standard 5568 (WCAG 2.0 AA), the adjustments made, known limitations and how to contact us.';
+
+// Shared inline styles (identical in both languages).
+const eyebrow = "font-family:'Archivo',sans-serif; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#71706B; margin-bottom:26px;";
+const h1 = "font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(40px,6vw,84px); line-height:0.9; letter-spacing:-0.045em; text-transform:lowercase; margin-bottom:24px;";
+const intro = 'font-size:16px; line-height:1.75; color:#3A3A37; max-width:640px; margin-bottom:56px;';
+const h2 = "font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(22px,2.4vw,30px); letter-spacing:-0.03em; text-transform:lowercase; border-top:1px solid #D8D7D2; padding-top:28px; margin-bottom:24px;";
+const body = 'display:flex; flex-direction:column; gap:14px; font-size:15px; line-height:1.75; color:#3A3A37; max-width:640px; margin-bottom:56px;';
+const link = 'text-decoration:underline; text-underline-offset:3px;';
+const last = 'font-size:15px; line-height:1.75; color:#3A3A37; max-width:640px;';
+---
+<Base
+  title={title}
+  description={description}
+  path={path}
+  jsonLd={jsonLd}
+>
+  <div style="background:#F5F4F2; color:#111110; min-height:100vh; display:flex; flex-direction:column;">
+    <Header />
+    <main id="main" style="flex:1; display:flex; flex-direction:column;">
+
+  <!-- CONTENT -->
+  <section style="padding:clamp(64px,11vw,96px) clamp(20px,5vw,48px) clamp(72px,10vw,120px); max-width:900px; margin:0 auto; width:100%; flex:1;">
+  {he ? (
+    <Fragment>
+    <Fragment set:html="<!-- TODO(owner): legal review of the Hebrew translation before going live -->" />
+    <div style={eyebrow}>מידע משפטי · עודכן לאחרונה ב־29 באוקטובר 2026</div>
+    <h1 style={h1}>הצהרת נגישות</h1>
+    <p style={intro}>בבליש אדריכלים אנו מאמינים שתכנון טוב משרת את כולם. אנו מחויבים לכך שהאתר bellish.co.il יהיה נגיש ושמיש לאנשים עם מוגבלות, ולנהוג בכל מבקר ובכל לקוח בשוויון, בכבוד ובדרך ארץ.</p>
+
+    <h2 style={h2}>התקן שלפיו אנו פועלים</h2>
+    <div style={body}>
+      <p>אתר זה תוכנן כך שיעמוד בדרישות תקן ישראלי 5568 — ״קווים מנחים לנגישות תכנים באינטרנט״ — ברמה AA, כנדרש בתקנה 35 לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג-2013, שהותקנו מכוח חוק שוויון זכויות לאנשים עם מוגבלות, התשנ״ח-1998. תקן ישראלי 5568 מאמץ את ההנחיות הבין־לאומיות WCAG 2.0; ככל שהדבר מעשי, אנו מיישמים גם את הקריטריונים החדשים יותר של WCAG 2.1 ברמה AA.</p>
+    </div>
+
+    <h2 style={h2}>התאמות הנגישות באתר</h2>
+    <div style={body}>
+      <p><strong>מבנה:</strong> היררכיית כותרות עקבית, אזורי ציון (landmarks) וסדר קריאה הגיוני בכל עמוד, כך שקוראי מסך יכולים לנווט לפי כותרות ואזורים.</p>
+      <p><strong>תמונות:</strong> לכל צילום והדמיה של פרויקט יש חלופה טקסטואלית המתארת את הפרויקט, את נקודת המבט ואת המיקום.</p>
+      <p><strong>מקלדת:</strong> כל רכיבי הניווט, התפריטים, קרוסלות הפרויקטים, תמונות הגלריה ותצוגת התמונות המוגדלת (lightbox) ניתנים להפעלה באמצעות המקלדת בלבד (Tab, Enter, מקשי החיצים, Esc), עם סימון מיקוד (פוקוס) גלוי. קישור ״דלגו לתוכן״ הוא הפריט הראשון בכל עמוד.</p>
+      <p><strong>ניגודיות וטקסט:</strong> כל הטקסט עומד ביחס ניגודיות של 4.5:1 לפחות; ניתן להגדיל את הטקסט עד 200% ללא אובדן תוכן, והפריסה מתאימה את עצמה לכל גודל מסך ולכל כיוון תצוגה.</p>
+      <p><strong>מגע ותנועה:</strong> הפקדים העיקריים — כפתור התפריט, החיצים בקרוסלות ובתצוגת התמונות המוגדלת, כפתורי ההסכמה וכפתורי הטפסים — בגודל של 44×44 פיקסלים לפחות. האנימציות קצרות ונעצרות מעצמן; הן מושבתות לחלוטין כשהמכשיר שלכם מוגדר להפחתת תנועה, וניתן לעצור אותן גם באמצעות סרגל הנגישות.</p>
+      <p><strong>טפסים:</strong> לכל שדה יש תווית גלויה, שדות חובה מסומנים, והודעות שגיאה ואישור מוקראות לקוראי מסך.</p>
+      <p><strong>הודעת העוגיות:</strong> הודעת העוגיות נגישה במקלדת, הכפתורים ״אישור״ ו״סירוב״ בולטים במידה שווה, וניתן לסגור אותה בלי לאשר.</p>
+    </div>
+
+    <h2 style={h2}>סרגל הנגישות</h2>
+    <div style={body}>
+      <p>הסרגל שבפינה הימנית התחתונה של כל עמוד (סמל הנגישות) מאפשר להתאים את האתר לצרכים שלכם: ניגודיות גבוהה והפוכה, רוויה וגווני אפור; גודל טקסט, ריווח בין אותיות ובין שורות, גופנים קריאים ויישור טקסט; הדגשת קישורים וכותרות; סמן גדול, סרגל קריאה ומסכת קריאה; עצירת אנימציות; הסתרת תמונות; מילון; הקראת טקסט; וכלי עזר למשתמשי קורא מסך ומקלדת. ההגדרות שלכם נשמרות בדפדפן לביקורים הבאים.</p>
+    </div>
+
+    <h2 style={h2}>תאימות</h2>
+    <div style={body}>
+      <p>האתר בנוי ב־HTML תקני וסמנטי, ומתוכנן לעבוד בגרסאות העדכניות של Chrome, Safari, Firefox ו־Edge במחשב ובנייד, ועם קוראי מסך כגון NVDA, VoiceOver ו־TalkBack. הוא נבדק בניווט באמצעות מקלדת בלבד ובבדיקות אוטומטיות לפי WCAG 2.1 ברמה AA (axe-core). אם משהו אינו פועל עם הטכנולוגיה המסייעת שבה אתם משתמשים, נשמח שתעדכנו אותנו.</p>
+    </div>
+
+    <h2 style={h2}>מגבלות ידועות</h2>
+    <div style={body}>
+      <p>תוכניות אדריכליות והדמיות מתוארות במילים, אך התיאור אינו יכול להעביר כל פרט חזותי; נשמח להסביר על כל פרויקט בטלפון או בפגישה. תכנים המאוחסנים אצל צדדים שלישיים — Instagram, WhatsApp ושירותי Google — כפופים לנוהלי הנגישות של אותם ספקים. אם מצאתם באתר משהו שאינו עובד עבורכם, נשמח שתספרו לנו ונתקן אותו.</p>
+    </div>
+
+    <h2 style={h2}>המשרדים שלנו</h2>
+    <div style={body}>
+      <p>אנו נפגשים עם לקוחות בסטודיו שלנו בטבריה (תרשיש 4, קדמת הגליל) וברמת השרון (מגדל Big Fashion, קומה 5), או בכל מקום שנוח לכם.</p>
+      <p>שני המשרדים נגישים במלואם, עם מעלית עד הקומה שלנו, חניה נגישה בקרבת מקום ושירותים נגישים. נשמח אם תעדכנו אותנו מראש בכל צורך נגישות נוסף לקראת פגישה, ונדאג להסדרים המתאימים.</p>
+    </div>
+
+    <h2 style={h2}>פניות בנושא נגישות</h2>
+    <div style={body}>
+      <p>לבקשות, משוב ותלונות בנושא הנגישות של האתר או של השירותים שלנו:</p>
+      <p><strong>תומר בליש</strong>, אדריכל ושותף<br>אימייל: <a href="mailto:office@bellish.co.il" style={link}>office@bellish.co.il</a><br>טלפון: <a href="tel:+97246029585" style={link} dir="ltr">04-602-9585</a></p>
+      <p>אנו שואפים להשיב בתוך שלושה ימי עסקים ולטפל בכל בעיה מהר ככל האפשר. אם אינכם שבעי רצון מהמענה שלנו, תוכלו לפנות לנציבות שוויון זכויות לאנשים עם מוגבלות במשרד המשפטים.</p>
+    </div>
+
+    <h2 style={h2}>על הצהרה זו</h2>
+    <p style={last}>הצהרה זו נבדקה לאחרונה ב־29 באוקטובר 2026. אנו בוחנים אותה לפחות פעם בשנה ובכל פעם שהאתר משתנה באופן מהותי.</p>
+    </Fragment>
+  ) : (
+    <Fragment>
+    <div style={eyebrow}>Legal · Last updated 29 October 2026</div>
+    <h1 style={h1}>accessibility statement</h1>
+    <p style={intro}>Bellish Architects believes good design serves everyone. We are committed to making bellish.co.il usable by people with disabilities, and to treating every visitor and client equally, with dignity and respect.</p>
+
+    <h2 style={h2}>the standard we follow</h2>
+    <div style={body}>
+      <p>This website is designed to comply with Israeli Standard 5568 — "Web Content Accessibility Guidelines" — at level AA, as required by Regulation 35 of the Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 5773-2013, enacted under the Equal Rights for Persons with Disabilities Law, 5758-1998. Israeli Standard 5568 adopts the international WCAG 2.0 guidelines; where practical we also apply the newer WCAG 2.1 AA criteria.</p>
+    </div>
+
+    <h2 style={h2}>accessibility adjustments on this site</h2>
+    <div style={body}>
+      <p><strong>Structure:</strong> a consistent heading hierarchy, landmarks and a logical reading order on every page, so screen readers can navigate by heading and region.</p>
+      <p><strong>Images:</strong> every project photograph and rendering carries a text alternative describing the project, view and location.</p>
+      <p><strong>Keyboard:</strong> all navigation, menus, project carousels, gallery images and the image lightbox are operable with the keyboard alone (Tab, Enter, arrow keys, Esc), with a visible focus indicator. A “Skip to content” link is the first item on every page.</p>
+      <p><strong>Contrast and text:</strong> all text meets a contrast ratio of at least 4.5:1; text can be enlarged to 200% without loss of content, and the layout adapts to any screen size and orientation.</p>
+      <p><strong>Touch and motion:</strong> the main controls — menu button, carousel and lightbox arrows, consent and form buttons — are at least 44×44 px. Animations are brief and stop on their own; they are switched off entirely when your device is set to reduce motion, and the accessibility toolbar can also stop them.</p>
+      <p><strong>Forms:</strong> every field has a visible label, required fields are marked, and errors and confirmations are announced to screen readers.</p>
+      <p><strong>Consent banner:</strong> the cookie banner is keyboard-accessible, its “Accept” and “Decline” buttons are equally prominent, and it can be dismissed without accepting.</p>
+    </div>
+
+    <h2 style={h2}>accessibility toolbar</h2>
+    <div style={body}>
+      <p>The toolbar at the bottom-right of every page (accessibility icon) lets you adjust the site to your needs: high and inverted contrast, saturation and greyscale; text size, letter and line spacing, readable fonts and text alignment; highlighting of links and headings; a large cursor, reading guide and reading mask; stopping animations; hiding images; a dictionary; text-to-speech; and helpers for screen-reader and keyboard users. Your settings are saved in your browser for future visits.</p>
+    </div>
+
+    <h2 style={h2}>compatibility</h2>
+    <div style={body}>
+      <p>The site uses standard, semantic HTML and is designed to work with current versions of Chrome, Safari, Firefox and Edge on desktop and mobile, and with screen readers such as NVDA, VoiceOver and TalkBack. It is checked with keyboard-only navigation and with automated WCAG 2.1 AA testing (axe-core). If anything does not work with the assistive technology you use, please tell us.</p>
+    </div>
+
+    <h2 style={h2}>known limitations</h2>
+    <div style={body}>
+      <p>Architectural drawings and renderings are described in words but cannot convey every visual detail; we are happy to explain any project by phone or in person. Content hosted by third parties — Instagram, WhatsApp and Google services — is governed by those providers' own accessibility practices. If you find anything on the site that does not work for you, please tell us and we will fix it.</p>
+    </div>
+
+    <h2 style={h2}>our offices</h2>
+    <div style={body}>
+      <p>We meet clients at our studios in Tiberias (Tarshish 4, Kidmat HaGalil) and Ramat HaSharon (Big Fashion Tower, Floor 5), or at any location convenient for you.</p>
+      <p>Both studios are fully accessible, with an elevator to our floor, accessible parking nearby and an accessible restroom. Please let us know in advance of any other accessibility needs for a meeting and we will make the appropriate arrangements.</p>
+    </div>
+
+    <h2 style={h2}>accessibility contact</h2>
+    <div style={body}>
+      <p>Requests, feedback and complaints regarding accessibility of the website or our services:</p>
+      <p><strong>Tomer Bellish</strong>, Architect &amp; Partner<br>Email: <a href="mailto:office@bellish.co.il" style={link}>office@bellish.co.il</a><br>Phone: <a href="tel:+97246029585" style={link}>04-602-9585</a></p>
+      <p>We aim to reply within three business days and to resolve issues as quickly as possible. If you are not satisfied with our response, you may contact the Commission for Equal Rights of Persons with Disabilities at the Ministry of Justice.</p>
+    </div>
+
+    <h2 style={h2}>about this statement</h2>
+    <p style={last}>This statement was last reviewed on 29 October 2026. We review it at least once a year and whenever the website changes significantly.</p>
+    </Fragment>
+  )}
+  </section>
+
+    </main>
+    <Footer />
+  </div>
+</Base>

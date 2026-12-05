@@ -1,0 +1,205 @@
+---
+// /cookie-policy/ and /he/cookie-policy/. Legal text: keep both languages in step when either changes.
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { localePath, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const he = lang === 'he';
+const path = localePath('/cookie-policy/', lang);
+const site = 'https://bellish.co.il';
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": he ? 'דף הבית' : "Home",
+        "item": site + localePath('/', lang)
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": he ? 'מדיניות עוגיות ופרטיות' : "Cookie Policy",
+        "item": site + path
+      }
+    ]
+  }
+];
+
+const title = he ? 'מדיניות עוגיות ופרטיות | בליש אדריכלים' : 'Cookie & Privacy Policy — Bellish Architects';
+const description = he
+  ? 'כיצד האתר bellish.co.il משתמש בעוגיות ובמידע אישי, אילו אפשרויות הסכמה עומדות לרשותכם, ומהן זכויותיכם לפי חוק הגנת הפרטיות.'
+  : "How bellish.co.il uses cookies and personal data, the consent choices you have, and your rights under Israel's Protection of Privacy Law.";
+
+// Shared inline styles (identical in both languages).
+const eyebrow = "font-family:'Archivo',sans-serif; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#71706B; margin-bottom:26px;";
+const h1 = "font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(40px,6vw,84px); line-height:0.9; letter-spacing:-0.045em; text-transform:lowercase; margin-bottom:24px;";
+const intro = 'font-size:16px; line-height:1.75; color:#3A3A37; max-width:640px; margin-bottom:56px;';
+const h2 = "font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(22px,2.4vw,30px); letter-spacing:-0.03em; text-transform:lowercase; border-top:1px solid #D8D7D2; padding-top:28px; margin-bottom:24px;";
+const body = 'display:flex; flex-direction:column; gap:14px; font-size:15px; line-height:1.75; color:#3A3A37; max-width:640px; margin-bottom:56px;';
+const link = 'text-decoration:underline; text-underline-offset:3px;';
+const ctable = 'display:grid; grid-template-columns:minmax(120px,auto) 1fr auto; gap:12px 24px; font-size:14px; line-height:1.6; color:#3A3A37; max-width:720px;';
+const group = 'grid-column:1 / -1; font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#71706B; margin-top:8px;';
+const mono = 'font-family:monospace; font-size:13px;';
+const note = 'font-size:14px; line-height:1.7; color:#56554F; max-width:640px; margin-top:20px;';
+const manage = "margin-top:28px; font-family:'Archivo',sans-serif; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; padding:12px 22px; min-height:44px; background:#111110; color:#F5F4F2; border:1px solid #111110; cursor:pointer;";
+const last = 'font-size:15px; line-height:1.75; color:#3A3A37; max-width:640px;';
+---
+<Base
+  title={title}
+  description={description}
+  path={path}
+  jsonLd={jsonLd}
+>
+  <div style="background:#F5F4F2; color:#111110; min-height:100vh; display:flex; flex-direction:column;">
+    <Header />
+    <main id="main" style="flex:1; display:flex; flex-direction:column;">
+
+  <!-- TITLE + DECLARATION -->
+  <section style="padding:clamp(64px,11vw,96px) clamp(20px,5vw,48px) clamp(72px,10vw,120px); max-width:900px; margin:0 auto; width:100%; flex:1;">
+  {he ? (
+    <Fragment>
+    <Fragment set:html="<!-- TODO(owner): legal review of the Hebrew translation before going live -->" />
+    <div style={eyebrow}>מידע משפטי · עודכן לאחרונה ב־30 באוקטובר 2026</div>
+    <h1 style={h1}>מדיניות עוגיות ופרטיות</h1>
+    <p style={intro}>בעמוד זה מוסבר באילו עוגיות (cookies) משתמש האתר bellish.co.il, איזה מידע אישי אנו אוספים כשאתם פונים אלינו, אילו אפשרויות בחירה עומדות לרשותכם, ומהן זכויותיכם. אנו אוספים מידע מועט ככל האפשר: ללא עוגיות פרסום, ללא פרופיילינג, וללא מדידה סטטיסטית אלא אם הסכמתם לכך.</p>
+
+    <h2 style={h2}>מי אנחנו</h2>
+    <div style={body}>
+      <p>בליש אדריכלים (<span lang="en">Bellish Architects</span>) מפעילים אתר זה ואחראים למידע האישי המתואר כאן. משרדים: תרשיש 4, קדמת הגליל, טבריה; מגדל Big Fashion, קומה 5, רמת השרון. פניות בנושא פרטיות: <a href="mailto:office@bellish.co.il" style={link}>office@bellish.co.il</a>.</p>
+    </div>
+
+    <h2 style={h2}>הדין החל</h2>
+    <div style={body}>
+      <p>אנו מעבדים מידע אישי בהתאם לחוק הגנת הפרטיות, התשמ״א-1981, לרבות תיקון מס׳ 13 (בתוקף מ־14 באוגוסט 2025), לתקנות הגנת הפרטיות (אבטחת מידע), התשע״ז-2017, ולהנחיות הרשות להגנת הפרטיות, הרואה במידע הנאסף באמצעות עוגיות מידע אישי וממליצה על מודל של הסכמה מראש (opt-in) לעוגיות שאינן חיוניות.</p>
+      <p>אם אתם גולשים מהאזור הכלכלי האירופי או מבריטניה, אנו פועלים גם בהתאם ל־GDPR / UK GDPR ולכללי ה־ePrivacy: עוגיות שאינן חיוניות נשמרות רק לאחר שנתתם לכך את הסכמתכם מראש.</p>
+    </div>
+
+    <h2 style={h2}>מהן עוגיות</h2>
+    <div style={body}>
+      <p>עוגיות (cookies) הן קובצי טקסט קטנים שאתר שומר במכשיר שלכם. טכנולוגיות קרובות, כמו אחסון מקומי בדפדפן ופיקסלי מעקב, פועלות באופן דומה. להלן, המונח ״עוגייה״ כולל את כולן.</p>
+    </div>
+
+    <h2 style={h2}>העוגיות שבשימוש</h2>
+    <div id="cookie-declaration-mount" style="margin-bottom:56px;">
+      <div class="ctable" style={ctable}>
+        <div style="font-weight:700;">שם</div><div style="font-weight:700;">מטרה</div><div style="font-weight:700;">משך שמירה</div>
+        <div style={group}>חיוניות — אינן דורשות הסכמה</div>
+        <div style={mono}>bellish-consent</div><div>זוכרת את הבחירה שלכם לגבי עוגיות, כדי שההודעה לא תוצג שוב. נשמרת בדפדפן שלכם בלבד ואינה מועברת לשום מקום.</div><div>עד למחיקה</div>
+        <div style={mono}>tabnav (אחסון מקומי)</div><div>שומרת את העדפות התצוגה שהגדרתם בסרגל הנגישות (ניגודיות, גודל טקסט וכו׳).</div><div>עד למחיקה</div>
+        <div style={group}>סטטיסטיקה — רק לאחר שאישרתם</div>
+        <div style={mono}>_ga, _ga_*</div><div>Google Analytics 4 — נתונים סטטיסטיים מצרפיים ואנונימיים על אופן השימוש באתר (עמודים שנצפו, סוג המכשיר, אזור משוער), ועל הקישורים, הכפתורים והטפסים שבהם נעשה שימוש — למשל, שטופס נשלח או שנלחץ הקישור ל־WhatsApp, ולעולם לא מה שכתבתם או הזנתם. כתובות IP אינן נשמרות. הספק: Google Ireland Ltd.</div><div>עד שנתיים</div>
+        <div style={mono}>Google Preferred Sources</div><div>הכפתור ״add bellish as a preferred source on Google״ (הוספת bellish כמקור מועדף ב־Google) בתחתית העמוד. בעת טעינתו, Google עשויה לשמור או לקרוא עוגיות בדומיין שלה (news.google.com). הספק: Google LLC.</div><div>נקבע על ידי Google</div>
+      </div>
+      <p style={note}>איננו משתמשים בעוגיות פרסום, רימרקטינג או מעקב של רשתות חברתיות. הגופנים מאוחסנים באתר זה; לא נעשה שימוש בשירות גופנים של צד שלישי. עד שתאשרו, לא נטען אף סקריפט של Google.</p>
+      <button type="button" data-consent-open="true" style={manage}>ניהול הסכמה</button>
+    </div>
+
+    <h2 style={h2}>איך פועלת ההסכמה</h2>
+    <div style={body}>
+      <p>בביקור הראשון מוצגת הודעה עם הכפתורים ״אישור״ ו״סירוב״, בעיצוב זהה. עד שתבחרו — ואם תסרבו — לא נטען שום סקריפט סטטיסטיקה או סקריפט אחר של Google, ושום דבר שאינו חיוני אינו נשמר במכשיר שלכם (Google Consent Mode v2, ברירת מחדל ״denied״). הסירוב אינו משפיע על השימוש שלכם באתר. הבחירה שלכם נשמרת למשך 12 חודשים, ולאחר מכן נשאל שוב.</p>
+      <p>ניתן לשנות או לבטל את ההסכמה בכל עת באמצעות הכפתור ״ניהול הסכמה״ שלמעלה, או ״הגדרות עוגיות״ בתחתית כל עמוד. ביטול ההסכמה עוצר את המדידה הסטטיסטית ומוחק את העוגיות שלה מהדפדפן; מידע שכבר נאסף על סמך הסכמה תקפה אינו מושפע מכך.</p>
+    </div>
+
+    <h2 style={h2} id="your-data">מידע שאתם שולחים לנו</h2>
+    <div style={body}>
+      <p>כשאתם פונים אלינו דרך הטפסים באתר, באימייל, בטלפון או ב־WhatsApp, או מגישים מועמדות למשרה, אנו מקבלים את הפרטים שבחרתם למסור (שם, פרטי התקשרות, הודעה, קורות חיים). אנו משתמשים בהם רק כדי להשיב לכם, לנהל את הפרויקט או את הליך הגיוס שבו עסקה פנייתכם, ולשמור את הרשומות שהחוק מחייב. איננו שומרים מידע זה מעבר לנדרש למטרות אלה, ואנו מוחקים אותו לפי בקשה. מועמדויות למשרות, לרבות קורות חיים וקישורים לתיקי עבודות, נשמרות עד 12 חודשים ולאחר מכן נמחקות.</p>
+      <p>איננו מוכרים מידע אישי. אנו משתפים אותו רק עם ספקי שירות המסייעים לנו בניהול הסטודיו (למשל אחסון דואר אלקטרוני, Google Workspace) ומחויבים להגן עליו, או כשהחוק מחייב זאת. הודעות הנשלחות בטופסי יצירת הקשר והקריירה מועברות אלינו באמצעות Formspree, Inc. חלק מהספקים האלה, ובהם Formspree (ארה״ב) ו־Google, מעבדים מידע מחוץ לישראל; אנו עובדים עם ספקים המתחייבים בחוזה להגן עליו.</p>
+    </div>
+
+    <h2 style={h2}>הזכויות שלכם</h2>
+    <div style={body}>
+      <p>באפשרותכם לבקש לעיין במידע האישי שאנו מחזיקים עליכם, לתקן אותו, למחוק אותו, או לבטל הסכמה שנתתם. כתבו אל <a href="mailto:office@bellish.co.il" style={link}>office@bellish.co.il</a>; נשיב בתוך 30 יום. ניתן גם להגיש תלונה לרשות להגנת הפרטיות, ולתושבי האזור הכלכלי האירופי ובריטניה — לרשות להגנת מידע המקומית.</p>
+    </div>
+
+    <h2 style={h2}>ניהול עוגיות בדפדפן</h2>
+    <div style={body}>
+      <p>כל הדפדפנים מאפשרים לצפות בעוגיות, למחוק ולחסום אותן דרך ההגדרות (בדרך כלל תחת ״פרטיות״ או ״נתוני אתרים״). חסימה של אחסון חיוני עלולה למנוע מהודעת ההסכמה לזכור את הבחירה שלכם.</p>
+    </div>
+
+    <h2 style={h2}>שינויים במדיניות</h2>
+    <p style={last}>אנו בוחנים עמוד זה מחדש בכל פעם שהכלים שלנו או הדין משתנים. התאריך בראש העמוד מציין את הגרסה העדכנית.</p>
+    </Fragment>
+  ) : (
+    <Fragment>
+    <div style={eyebrow}>Legal · Last updated 30 October 2026</div>
+    <h1 style={h1}>cookie &amp; privacy policy</h1>
+    <p style={intro}>This page explains which cookies bellish.co.il uses, what personal data we collect when you contact us, the choices you have, and your rights. We collect as little as possible: no advertising cookies, no profiling, and no analytics unless you say yes.</p>
+
+    <h2 style={h2}>who we are</h2>
+    <div style={body}>
+      <p>Bellish Architects (<span lang="he">בליש אדריכלים</span>) operates this website and is responsible for the personal data described here. Offices: Tarshish 4, Kidmat HaGalil, Tiberias; Big Fashion Tower, Floor 5, Ramat HaSharon. Privacy enquiries: <a href="mailto:office@bellish.co.il" style={link}>office@bellish.co.il</a>.</p>
+    </div>
+
+    <h2 style={h2}>the law that applies</h2>
+    <div style={body}>
+      <p>We process personal data in accordance with Israel's Protection of Privacy Law, 5741-1981, including Amendment 13 (in force since 14 August 2025), the Privacy Protection (Data Security) Regulations, 5777-2017, and the guidance of the Israeli Privacy Protection Authority, which treats data collected through cookies as personal data and recommends an opt-in model for non-essential cookies.</p>
+      <p>If you visit from the European Economic Area or the United Kingdom, we also honour the GDPR / UK GDPR and the ePrivacy rules: non-essential cookies are set only after your prior consent.</p>
+    </div>
+
+    <h2 style={h2}>what cookies are</h2>
+    <div style={body}>
+      <p>Cookies are small text files a website stores on your device. Related technologies, such as browser local storage and tracking pixels, work in a similar way. Below, "cookie" covers all of them.</p>
+    </div>
+
+    <h2 style={h2}>cookies in use</h2>
+    <div id="cookie-declaration-mount" style="margin-bottom:56px;">
+      <div class="ctable" style={ctable}>
+        <div style="font-weight:700;">Name</div><div style="font-weight:700;">Purpose</div><div style="font-weight:700;">Duration</div>
+        <div style={group}>Essential — no consent needed</div>
+        <div style={mono}>bellish-consent</div><div>Remembers your cookie choice so the banner isn't shown again. Stored in your browser only, never transmitted.</div><div>Until cleared</div>
+        <div style={mono}>tabnav (local storage)</div><div>Saves the display preferences you set in the accessibility toolbar (contrast, text size, etc.).</div><div>Until cleared</div>
+        <div style={group}>Analytics — only after you accept</div>
+        <div style={mono}>_ga, _ga_*</div><div>Google Analytics 4 — aggregated, anonymised statistics about how the site is used (pages viewed, device type, approximate region), and which links, buttons and forms are used — for example that a form was sent or the WhatsApp link was clicked, never what you wrote or entered. IP addresses are not stored. Provider: Google Ireland Ltd.</div><div>Up to 2 years</div>
+        <div style={mono}>Google Preferred Sources</div><div>The “add bellish as a preferred source on Google” button in the footer. Google may set or read cookies on its own domain (news.google.com) when it loads. Provider: Google LLC.</div><div>Set by Google</div>
+      </div>
+      <p style={note}>We do not use advertising, remarketing or social-media tracking cookies. Fonts are hosted on this website; no third-party font service is used. Until you accept, no Google script is loaded at all.</p>
+      <button type="button" data-consent-open="true" style={manage}>Manage consent</button>
+    </div>
+
+    <h2 style={h2}>how consent works</h2>
+    <div style={body}>
+      <p>On your first visit a banner offers "Accept" and "Decline", styled identically. Until you choose — and if you decline — no analytics or other Google script is loaded and nothing non-essential is stored on your device (Google Consent Mode v2, default "denied"). Declining has no effect on your use of the site. Your choice is kept for 12 months, after which we ask again.</p>
+      <p>You can change or withdraw your consent at any time with the "Manage consent" button above or "Cookie settings" at the bottom of every page. Withdrawing stops the analytics and removes its cookies from your browser; data already collected under a valid consent is not affected.</p>
+    </div>
+
+    <h2 style={h2} id="your-data">information you send us</h2>
+    <div style={body}>
+      <p>When you contact us through the forms on this site, by email, phone or WhatsApp, or apply for a position, we receive the details you choose to share (name, contact details, message, CV). We use them only to respond to you, manage the project or recruitment process you asked about, and keep the records the law requires. We keep this information no longer than necessary for those purposes and delete it on request. Job applications, including CVs and portfolio links, are kept for up to 12 months and then deleted.</p>
+      <p>We do not sell personal data. We share it only with service providers who help us run the studio (e.g. email hosting, Google Workspace) and who are bound to protect it, or when the law requires. Messages sent through the contact and careers forms are delivered to us by Formspree, Inc. Some of these providers, including Formspree (USA) and Google, process data outside Israel; we use providers that commit contractually to protecting it.</p>
+    </div>
+
+    <h2 style={h2}>your rights</h2>
+    <div style={body}>
+      <p>You may ask to access the personal data we hold about you, correct it, delete it, or withdraw a consent you gave. Write to <a href="mailto:office@bellish.co.il" style={link}>office@bellish.co.il</a>; we respond within 30 days. You may also lodge a complaint with the Israeli Privacy Protection Authority or, for EEA/UK residents, your local data-protection authority.</p>
+    </div>
+
+    <h2 style={h2}>managing cookies in your browser</h2>
+    <div style={body}>
+      <p>All browsers let you view, delete and block cookies through their settings (usually under Privacy or Site Data). Blocking essential storage may prevent the consent banner from remembering your choice.</p>
+    </div>
+
+    <h2 style={h2}>changes to this policy</h2>
+    <p style={last}>We review this page whenever our tools or the law change. The date at the top shows the current version.</p>
+    </Fragment>
+  )}
+  </section>
+
+    </main>
+    <Footer />
+  </div>
+</Base>
+
+<style is:global>
+/* Cookie table: reflow at 320px (WCAG 1.4.10) without changing 375px and up. */
+@media (max-width:360px){
+  .ctable{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto !important; gap:10px 14px !important;}
+  .ctable > div{overflow-wrap:anywhere;}
+}
+</style>

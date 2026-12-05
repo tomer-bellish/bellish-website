@@ -1,0 +1,244 @@
+---
+// Studio page, English (/studio/) and Hebrew (/he/studio/).
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { team, properName } from '../data/team';
+import { type Lang, localePath, UI } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const he = lang === 'he';
+const L = (p: string) => localePath(p, lang);
+// TODO(owner): Hebrew spelling of team names (shown in Latin letters for now) and roles.
+const ROLE_HE: Record<string, string> = {
+  'Founder & Architect': 'מייסד ואדריכל',
+  'Founder & Urban Planner': 'מייסדת ומתכננת ערים',
+  'Financial Manager': 'מנהל כספים',
+  'Architecture Practical Engineer': 'הנדסאי/ת אדריכלות',
+};
+const role = (r: string) => (he ? ROLE_HE[r] ?? r : r);
+const T = he ? {
+  title: 'הסטודיו — בליש אדריכלים',
+  description: 'הכירו את בליש אדריכלים — משרד אדריכלות ותכנון ערים לבנייה רוויה: מגורים, עירוב שימושים, משרדים, התחדשות עירונית ומלונאות.',
+  eyebrow: 'הסטודיו', h1: 'b studio',
+  lead: 'משרד אדריכלות צעיר ודינמי, שמתכנן בנייני מגורים, משרדים ובניינים בעירוב שימושים — עם דגש על חדשנות, קיימות ומינימליזם.',
+  est: 'נוסד ב-2020 — ישראל', h2: 'משרד קטן, עם נשימה ארוכה.',
+  body: 'אנחנו מאמינים שאדריכלות איכותית משפרת את איכות החיים ותורמת גם לסביבה. הצוות שלנו משקיע מחשבה עמוקה בכל פרויקט, ומשתמש בטכנולוגיות מתקדמות ובחומרים בני קיימא כדי ליצור פתרונות שמשלבים אסתטיקה ופונקציונליות — מרחבים שמעודדים חוויות טובות ומזמינים קהילות לצמוח בתוכם.',
+  whatWeDo: '(מה אנחנו עושים)',
+  disciplines: ['בנייני מגורים', 'תכנון עירוני ותוכניות אב', 'מסחר ומלונאות', 'בתים פרטיים'],
+  stats: ['פרויקטים שהושלמו', 'אנשי צוות', 'סניפים'],
+  team: 'הצוות שלנו', israel: 'ישראל',
+  portrait: (n: string) => `${n}, בליש אדריכלים`, soon: (n: string) => `${n}, בליש אדריכלים — דיוקן בקרוב`,
+  alfi: 'אלפי — אבטחה', alfiRole: 'אבטחה',
+  open: 'משרות פתוחות', join: ['הצטרפו', 'לסטודיו'], careers: 'למשרות',
+  how: 'איך אנחנו עובדים',
+  steps: [
+    ['להקשיב למקום', 'כל תכנון מתחיל בשטח — כיוון, אור, שיפוע, השכנים, הנוף שנשמר והנוף שממוסגר.'],
+    ['לתכנן בדיאלוג', 'אנחנו עובדים בצמוד ללקוח, עם מודלים ושרטוטים, ומחדדים את התכנון עד שהוא מתאים לחיים שהוא אמור להכיל.'],
+    ['לבנות בהקפדה', 'חומרים כנים, פרטים פתורים ונוכחות באתר לאורך הביצוע, כדי שהבניין הגמור יהיה נאמן לשרטוט.'],
+  ],
+  cta: 'יש לכם פרויקט בראש?', touch: 'צרו קשר',
+} : {
+  title: 'Studio — Bellish Architects',
+  description: 'Meet Bellish Architects — a boutique studio working across residential, office, and commercial architecture with care and a long attention span.',
+  eyebrow: 'The Studio', h1: 'b studio',
+  lead: 'A young, dynamic architecture studio designing residential, office, and mix-uses buildings — with an emphasis on innovation, sustainability, and minimalism.',
+  est: 'Est. 2020 — Israel', h2: 'a small practice, with a long attention span.',
+  body: 'We believe quality architecture not only enhances quality of life but also contributes to the environment. Our team invests deep thought into every project, using advanced technologies and sustainable materials to create solutions that blend aesthetics with functionality — spaces that encourage positive experiences and invite communities to thrive within them.',
+  whatWeDo: '(what we do)',
+  disciplines: ['residential buildings', 'urban planning & master plans', 'commercial & hospitality', 'private houses'],
+  stats: ['Completed projects', 'Team members', 'Branches'],
+  team: 'our team', israel: 'Israel',
+  portrait: (n: string) => `Portrait of ${n}, Bellish Architects`, soon: (n: string) => `${n}, Bellish Architects — portrait coming soon`,
+  alfi: 'Alfi — Security', alfiRole: 'Security',
+  open: 'Open positions', join: ['join the', 'studio'], careers: 'see careers',
+  how: 'How we work',
+  steps: [
+    ['listen to the site', 'Every design begins on the ground — orientation, light, slope, the neighbours, the view you keep and the one you frame.'],
+    ['design in dialogue', 'We work closely with each client through models and drawings, refining the plan until it fits the life it is meant to hold.'],
+    ['build with care', 'Honest materials, resolved details, and a presence on site through construction so the finished house is true to the drawing.'],
+  ],
+  cta: 'have a project in mind?', touch: 'get in touch',
+};
+
+const teamCount = String(team.length).padStart(2, '0');
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": UI[lang].home,
+        "item": "https://bellish.co.il" + L('/')
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": he ? "הסטודיו" : "Studio",
+        "item": "https://bellish.co.il" + L('/studio/')
+      }
+    ]
+  }
+];
+---
+<Base
+  title={T.title}
+  description={T.description}
+  path={L('/studio/')}
+  jsonLd={jsonLd}
+>
+  <div style="background:#F5F4F2; color:#111110; min-height:100vh;">
+    <Header current="studio" />
+    <main id="main">
+
+  <!-- PAGE INTRO -->
+  <section class="reveal" style="padding:clamp(64px,11vw,96px) clamp(20px,5vw,48px) 88px; max-width:1320px; margin:0 auto;">
+    <div style="font-family:'Archivo',sans-serif; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#71706B; margin-bottom:26px;">{T.eyebrow}</div>
+    <h1 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(44px,7vw,108px); line-height:0.9; letter-spacing:-0.045em; text-transform:lowercase; margin-bottom:48px;" lang="en">{T.h1}</h1>
+    <p style="font-family:'Archivo',sans-serif; font-weight:500; font-size:clamp(22px,2.8vw,36px); line-height:1.32; letter-spacing:-0.02em; max-width:980px; text-wrap:pretty;">{T.lead}</p>
+  </section>
+
+  <!-- STUDIO STATEMENT (dark, no image) -->
+  <section class="reveal" style="background:#111110; color:#F0EFEB; padding:clamp(72px,12vw,128px) clamp(20px,5vw,48px);">
+    <div style="max-width:1320px; margin:0 auto;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:24px; flex-wrap:wrap; font-size:11.5px; letter-spacing:0.2em; text-transform:uppercase; color:#86857F; margin-bottom:48px;">
+        <span>{T.eyebrow}</span>
+        <span>{T.est}</span>
+      </div>
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(34px,5.4vw,80px); line-height:0.98; letter-spacing:-0.045em; text-transform:lowercase; max-width:15ch;">{T.h2}</h2>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:40px 72px; margin-top:clamp(48px,7vw,80px); align-items:start;">
+        <p style="font-family:'Archivo',sans-serif; font-size:16px; line-height:1.75; color:#B6B5AF; max-width:480px;">{T.body}</p>
+
+        <!-- discipline index -->
+        <div>
+          <div style="font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:#7D7C79; margin-bottom:8px;">{T.whatWeDo}</div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid #262624; padding:20px 0;">
+            <span style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(20px,2.2vw,28px); letter-spacing:-0.03em; text-transform:lowercase;">{T.disciplines[0]}</span>
+            <span style="font-family:monospace; font-size:12px; color:#7D7C79;">01</span>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid #262624; padding:20px 0;">
+            <span style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(20px,2.2vw,28px); letter-spacing:-0.03em; text-transform:lowercase;">{T.disciplines[1]}</span>
+            <span style="font-family:monospace; font-size:12px; color:#7D7C79;">02</span>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid #262624; padding:20px 0;">
+            <span style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(20px,2.2vw,28px); letter-spacing:-0.03em; text-transform:lowercase;">{T.disciplines[2]}</span>
+            <span style="font-family:monospace; font-size:12px; color:#7D7C79;">03</span>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid #262624; border-bottom:1px solid #262624; padding:20px 0;">
+            <span style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(20px,2.2vw,28px); letter-spacing:-0.03em; text-transform:lowercase;">{T.disciplines[3]}</span>
+            <span style="font-family:monospace; font-size:12px; color:#7D7C79;">04</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- stats -->
+      <div style="display:flex; gap:80px; margin-top:88px; padding-top:36px; border-top:1px solid #262624; flex-wrap:wrap;">
+        <div><div style="font-family:'Archivo',sans-serif; font-size:clamp(44px,5vw,64px); font-weight:800; letter-spacing:-0.04em; line-height:1;">120+</div><div style="font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#86857F; margin-top:10px;">{T.stats[0]}</div></div>
+        <div><div style="font-family:'Archivo',sans-serif; font-size:clamp(44px,5vw,64px); font-weight:800; letter-spacing:-0.04em; line-height:1;">{teamCount}</div><div style="font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#86857F; margin-top:10px;">{T.stats[1]}</div></div>
+        <div><div style="font-family:'Archivo',sans-serif; font-size:clamp(44px,5vw,64px); font-weight:800; letter-spacing:-0.04em; line-height:1;">02</div><div style="font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:#86857F; margin-top:10px;">{T.stats[2]}</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="reveal" style="padding:clamp(64px,11vw,120px) clamp(20px,5vw,48px); max-width:1320px; margin:0 auto;">
+    <div style="display:flex; align-items:baseline; justify-content:space-between; border-bottom:1px solid #D8D7D2; padding-bottom:18px; margin-bottom:56px; gap:24px; flex-wrap:wrap;">
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(28px,3vw,44px); letter-spacing:-0.035em; text-transform:lowercase;">{T.team}</h2>
+      <span style="font-size:11.5px; letter-spacing:0.14em; text-transform:uppercase; color:#71706B;">{T.israel}</span>
+    </div>
+    <div class="team-grid" style="display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px;">
+
+      {team.map((m) => (
+        <div>
+          <div style="position:relative; aspect-ratio:4/5; overflow:hidden; background:#E7E6E2; background-image:repeating-linear-gradient(135deg,#DEDDD8 0 1px,transparent 1px 13px); display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
+            {m.photo
+              ? <img src={`/assets/${m.photo}`} alt={T.portrait(properName(m.name))} loading="lazy" width="900" height="1125" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;" />
+              : <div role="img" aria-label={T.soon(properName(m.name))} style="position:absolute; inset:0; background:url(/assets/team-placeholder.webp) center / cover no-repeat;"></div>}
+          </div>
+          <h3 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:22px; letter-spacing:-0.03em; text-transform:lowercase;" lang="en">{m.name}</h3>
+          <div style="font-size:11.5px; letter-spacing:0.12em; text-transform:uppercase; color:#71706B; margin-top:8px;">{role(m.role)}</div>
+        </div>
+      ))}
+
+      <!-- alfi: not in the team count -->
+      <div>
+        <div style="position:relative; aspect-ratio:4/5; overflow:hidden; background:#E7E6E2; margin-bottom:20px;">
+          <img src="/assets/team-alfi.jpg" alt={T.alfi} width="1122" height="1402" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;">
+        </div>
+        <h3 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:22px; letter-spacing:-0.03em; text-transform:lowercase;" lang="en">alfi</h3>
+        <div style="font-size:11.5px; letter-spacing:0.12em; text-transform:uppercase; color:#71706B; margin-top:8px;">{T.alfiRole}</div>
+      </div>
+
+      <!-- join card -->
+      <a href={L('/career/')} class="joincard h-studio-1" style="display:flex; flex-direction:column; justify-content:space-between; aspect-ratio:4/5; padding:28px; background:#111110; color:#F0EFEB;">
+        <div style="font-size:11.5px; letter-spacing:0.14em; text-transform:uppercase; color:#86857F;">{T.open}</div>
+        <div>
+          <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(24px,2.2vw,32px); line-height:0.98; letter-spacing:-0.035em; text-transform:lowercase;">{T.join[0]}<br>{T.join[1]}</div>
+          <div style="display:flex; align-items:center; gap:10px; margin-top:20px; font-size:13px; font-weight:500;">{T.careers} <span class="ja" style="font-size:16px; transition:transform .3s ease;">{UI[lang].arrow}</span></div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="reveal" style="padding:clamp(64px,11vw,120px) clamp(20px,5vw,48px) 40px; max-width:1320px; margin:0 auto;">
+    <div style="font-family:'Archivo',sans-serif; font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#71706B; margin-bottom:56px;">{T.how}</div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:48px;">
+      <div style="border-top:1px solid #111110; padding-top:24px;">
+        <div style="font-family:monospace; font-size:12px; color:#70706C; margin-bottom:20px;">01</div>
+        <h3 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:24px; letter-spacing:-0.025em; text-transform:lowercase; margin-bottom:14px;">{T.steps[0][0]}</h3>
+        <p style="font-size:14.5px; line-height:1.65; color:#56554F;">{T.steps[0][1]}</p>
+      </div>
+      <div style="border-top:1px solid #111110; padding-top:24px;">
+        <div style="font-family:monospace; font-size:12px; color:#70706C; margin-bottom:20px;">02</div>
+        <h3 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:24px; letter-spacing:-0.025em; text-transform:lowercase; margin-bottom:14px;">{T.steps[1][0]}</h3>
+        <p style="font-size:14.5px; line-height:1.65; color:#56554F;">{T.steps[1][1]}</p>
+      </div>
+      <div style="border-top:1px solid #111110; padding-top:24px;">
+        <div style="font-family:monospace; font-size:12px; color:#70706C; margin-bottom:20px;">03</div>
+        <h3 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:24px; letter-spacing:-0.025em; text-transform:lowercase; margin-bottom:14px;">{T.steps[2][0]}</h3>
+        <p style="font-size:14.5px; line-height:1.65; color:#56554F;">{T.steps[2][1]}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARDS -->
+
+  <!-- CTA strip -->
+  <section class="reveal" style="border-top:1px solid #D8D7D2; padding:clamp(64px,10vw,100px) clamp(20px,5vw,48px);">
+    <div style="max-width:1320px; margin:0 auto; display:flex; align-items:end; justify-content:space-between; gap:40px; flex-wrap:wrap;">
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:clamp(32px,4.6vw,64px); line-height:0.96; letter-spacing:-0.04em; text-transform:lowercase;">{T.cta}</h2>
+      <a class="h-studio-2" href={L('/contact/')} style="display:flex; align-items:center; gap:12px; font-family:'Archivo',sans-serif; font-size:15px; font-weight:500; letter-spacing:-0.005em; border-bottom:1px solid #B9B8B2; padding-bottom:6px; white-space:nowrap;">{T.touch} <span style="font-size:18px;">{UI[lang].arrow}</span></a>
+    </div>
+  </section>
+
+    </main>
+    <Footer />
+  </div>
+</Base>
+
+<style is:global>
+.h-studio-1:hover { opacity:0.9 !important; }
+.h-studio-2:hover { border-bottom-color:#111110 !important; }
+.joincard:hover .ja { transform: translateX(5px); }
+[dir="rtl"] .joincard:hover .ja { transform: translateX(-5px); }
+@media (max-width:768px){
+.team-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:24px 16px !important; align-items:start !important;}
+  .team-grid > div{display:flex !important; flex-direction:column !important; min-width:0 !important;}
+  .team-grid > div > div:first-child{aspect-ratio:4/5 !important; height:auto !important; width:100% !important; flex:none !important; margin-bottom:14px !important;}
+  .team-grid h3{font-size:17px !important; line-height:1.2 !important;}
+  .team-grid > div > div:last-child{font-size:10.5px !important; letter-spacing:0.1em !important; line-height:1.35 !important; margin-top:6px !important; overflow-wrap:anywhere !important;}
+
+@media (max-width:420px){
+  .team-grid{gap:18px 12px !important;}
+  .team-grid h3{font-size:15.5px !important;}
+  .team-grid > div > div:last-child{font-size:10px !important;}
+}
+}
+</style>

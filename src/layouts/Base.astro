@@ -1,5 +1,6 @@
 ---
 import '../styles/base.css';
+import { langOf, localePath, UI } from '../i18n';
 
 interface Props {
   title: string;
@@ -16,18 +17,20 @@ interface Props {
   /** Pages that fade sections in on scroll (.reveal). Home animates on load instead. */
   reveal?: boolean;
   noindex?: boolean;
-  /** Page language. Hebrew pages are also right-to-left. */
-  lang?: 'en' | 'he';
-  /** hreflang alternates, e.g. [{ hreflang: 'en', path: '/services/x/' }, { hreflang: 'he', path: '/he/services/x/' }]. */
-  alternates?: { hreflang: string; path: string }[];
+  /** false = this page has no counterpart in the other language (no hreflang links). */
+  bilingual?: boolean;
 }
 
-const { title, description, path, ogTitle = title, jsonLd = [], bodyClass, reveal = true, noindex = false, lang = 'en', alternates = [] } = Astro.props;
+const { title, description, path, ogTitle = title, jsonLd = [], bodyClass, reveal = true, noindex = false, bilingual = true } = Astro.props;
+// Language comes from the URL: /he/… is Hebrew (right-to-left), everything else English.
+const lang = langOf(path);
+const alternates = bilingual && !noindex ? (['en', 'he'] as const).map((l) => ({ hreflang: l, path: localePath(path, l) })) : [];
 const preload = typeof Astro.props.preload === 'string' ? { href: Astro.props.preload } : Astro.props.preload;
 const site = 'https://bellish.co.il';
 const url = site + path;
 const ogImage = `${site}/assets/og-logo.png`;
-const tabnavConfig = JSON.stringify({ language: 'us-en', color: '#000000', buttonColor: '#000000', buttonSize: 'small', widgetSize: 'small', widgetLocation: 'right', buttonLocation: 'bottom' });
+const tabnavConfig = JSON.stringify({ language: 'us-en', // TODO: check whether tabnav offers a Hebrew UI language code
+  color: '#000000', buttonColor: '#000000', buttonSize: 'small', widgetSize: 'small', widgetLocation: 'right', buttonLocation: 'bottom' });
 ---
 <!DOCTYPE html>
 <html lang={lang} dir={lang === 'he' ? 'rtl' : undefined}>
@@ -50,7 +53,7 @@ const tabnavConfig = JSON.stringify({ language: 'us-en', color: '#000000', butto
   <link rel="apple-touch-icon" href="/assets/favicon.png">
   <link rel="canonical" href={url}>
   {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={site + a.path}>)}
-  {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={site + (alternates.find((a) => a.hreflang === 'en') ?? alternates[0]).path}>}
+  {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={site + alternates[0].path}>}
   <meta property="og:title" content={ogTitle}>
   <meta property="og:description" content={description}>
   <meta property="og:type" content="website">
@@ -73,7 +76,7 @@ const tabnavConfig = JSON.stringify({ language: 'us-en', color: '#000000', butto
 </head>
 <body class={bodyClass}>
   <noscript> JavaScript is required for <a href="https://tabnav.com/accessibility-widget">tabnav web accessibility widget</a> to work properly. </noscript>
-  <a href="#main" class="skip">{lang === 'he' ? 'דלגו לתוכן' : 'Skip to content'}</a>
+  <a href="#main" class="skip">{UI[lang].skip}</a>
   <slot />
   <script is:inline>
     (function () {

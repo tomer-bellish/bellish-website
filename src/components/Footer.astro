@@ -1,19 +1,23 @@
 ---
 import { services, servicePath } from '../data/services';
+import { langOf, localePath, UI } from '../i18n';
 
 interface Props {
   /** The projects and contact pages link Home in place of their own entry. */
   homeInsteadOf?: 'projects' | 'contact';
 }
 const { homeInsteadOf } = Astro.props;
-const home = { href: '/', label: 'Home' };
+const lang = langOf(Astro.url.pathname);
+const f = UI[lang].footer;
+const L = (p: string) => localePath(p, lang);
+const home = { href: L('/'), label: f.home };
 const navigate = [
-  homeInsteadOf === 'projects' ? home : { href: '/projects/', label: 'Projects' },
-  { href: '/studio/', label: 'Studio' },
-  { href: '/career/', label: 'Careers' },
-  homeInsteadOf === 'contact' ? home : { href: '/contact/', label: 'Contact' },
-  { href: '/cookie-policy/', label: 'Cookie Policy' },
-  { href: '/accessibility/', label: 'Accessibility' },
+  homeInsteadOf === 'projects' ? home : { href: L('/projects/'), label: f.projects },
+  { href: L('/studio/'), label: f.studio },
+  { href: L('/career/'), label: f.career },
+  homeInsteadOf === 'contact' ? home : { href: L('/contact/'), label: f.contact },
+  { href: L('/cookie-policy/'), label: f.cookies },
+  { href: L('/accessibility/'), label: f.accessibility },
 ];
 ---
 <footer class="site-footer">
@@ -21,25 +25,24 @@ const navigate = [
     <img src="/assets/logo.png" alt="Bellish" width="320" height="132">
     <div class="cols">
       <div>
-        <div class="label">Navigate</div>
+        <div class="label">{f.navigate}</div>
         {navigate.map((l) => <a href={l.href}>{l.label}</a>)}
-        <button type="button" class="linklike" data-consent-open>Cookie settings</button>
+        <button type="button" class="linklike" data-consent-open>{f.cookieSettings}</button>
       </div>
       <div>
-        <div class="label">Services</div>
-        {services.map((s) => <a href={servicePath(s.slug, 'en')}>{s.en.name}</a>)}
-        <a href="/he/services/residential-buildings/" lang="he" hreflang="he">בעברית</a>
+        <div class="label">{f.expertise}</div>
+        {services.map((s) => <a href={servicePath(s.slug, lang)}>{s[lang].name}</a>)}
       </div>
       <div>
-        <div class="label">Connect</div>
+        <div class="label">{f.connect}</div>
         <a href="https://www.instagram.com/bellisharchitects" target="_blank" rel="noopener">Instagram</a>
         <a href="https://wa.me/972546077729" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="mailto:office@bellish.co.il">Email</a>
+        <a href="mailto:office@bellish.co.il">{f.email}</a>
       </div>
     </div>
   </div>
   <div class="bottom">
     <span>© 2026 Bellish Architects. <span lang="he">בליש אדריכלים</span></span>
-    <span>Architects Firm</span>
+    <span>{f.tagline}</span>
   </div>
 </footer>

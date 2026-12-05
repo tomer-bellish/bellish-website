@@ -1,28 +1,27 @@
-// Service pages, in English (/services/<slug>/) and Hebrew (/he/services/<slug>/). Each language version links the
-// other with hreflang. Facts come from projects.ts, the Studio page and site.ts only.
-// DRAFT 2026-12-05 (branch seo-draft-2026-w49): everything marked TODO(owner) needs Tomer's confirmation before going live.
-
-export type Lang = 'en' | 'he';
+// Expertise pages ("תחומים"): /services/<slug>/ in English, /he/services/<slug>/ in Hebrew, plus the index /services/.
+// Positioning (owner, 2026-12-05): a studio for dense, multi-storey building — residential, mixed-use and commercial,
+// offices, urban renewal, hospitality. National, not tied to one city; no single client type.
+// Projects are named with what the site already shows, plus the number of units at most (not yet marketed).
+// DRAFT (branch seo-draft-2026-w49). TODO(owner) items need Tomer's confirmation before going live.
+import type { Lang } from '../i18n';
 
 export interface ServiceText {
   /** <title> */
   title: string;
   /** Meta description, 50–170 characters. */
   description: string;
-  /** Small line above the heading. */
   eyebrow: string;
-  /** Lowercase heading (English) / heading (Hebrew). */
   h1: string;
-  /** Short name used in links between service pages. */
+  /** Short name for links, the footer and the index. */
   name: string;
+  /** One line for the index page. */
+  summary: string;
   intro: string;
-  /** Numbered text sections. */
   sections: { label: string; paras: string[] }[];
-  /** "What we do at each stage". */
   stagesLabel: string;
   stages: { name: string; text: string }[];
   projectsLabel: string;
-  /** Project slug → one or two sentences about it, written for this service. */
+  /** Project slug → one short line (name, type, units). */
   projects: { slug: string; text: string }[];
   faqLabel: string;
   faq: { q: string; a: string }[];
@@ -37,285 +36,370 @@ export interface Service {
 
 export const servicePath = (slug: string, lang: Lang) => (lang === 'he' ? `/he/services/${slug}/` : `/services/${slug}/`);
 
-// TODO(owner): confirm the stage list matches what the studio actually offers (feasibility, zoning / תב"ע,
-// permits, detailed design, site supervision) — it is written from the recommendations, not from a price list.
+// TODO(owner): confirm the stage lists (feasibility, zoning / תב"ע, permit, detailed design, site supervision).
+
+const STUDIO_EN = 'Bellish Architects was founded in 2020 by architect Tomer Bellish and urban planner Jenine Bellish, and works from two offices: in the north, in Tiberias, and in the centre, on the Tel Aviv border.';
+const STUDIO_HE = 'בליש אדריכלים נוסד ב-2020 על ידי האדריכל תומר בליש ומתכננת הערים ג׳נין בליש, ופועל משני משרדים: בצפון, בטבריה, ובמרכז, בגבול תל אביב.';
+
+const STAGES_EN = {
+  feasibility: { name: 'Feasibility', text: 'Massing studies and area calculations that show what a site can hold before anyone commits to it.' },
+  zoning: { name: 'Zoning and statutory planning', text: 'Reading the plan that applies (תב״ע), and preparing changes or new plans when a project needs them.' },
+  permit: { name: 'Building permit', text: 'Permit drawings, and coordination with the planning committee and the consultants.' },
+  design: { name: 'Detailed design', text: 'Plans, facades, materials and details, developed with models and drawings.' },
+  supervision: { name: 'Site supervision', text: 'Architectural supervision during construction, so the finished building is true to the design.' },
+};
+const STAGES_HE = {
+  feasibility: { name: 'בדיקת היתכנות', text: 'בדיקות נפחים וחישובי שטחים שמראים מה המגרש יכול להכיל, לפני שמישהו מתחייב אליו.' },
+  zoning: { name: 'תכנון סטטוטורי ותב״ע', text: 'ניתוח התוכנית החלה על המגרש, והכנת שינויים או תוכניות חדשות כשהפרויקט צריך אותם.' },
+  permit: { name: 'היתר בנייה', text: 'תוכניות להיתר, ותיאום מול ועדות התכנון והיועצים.' },
+  design: { name: 'תכנון מפורט', text: 'תוכניות, חזיתות, חומרים ופרטים, בעבודה עם מודלים ושרטוטים.' },
+  supervision: { name: 'פיקוח עליון', text: 'ליווי אדריכלי בזמן הביצוע, כדי שהבניין הגמור יהיה נאמן לתכנון.' },
+};
 
 export const services: Service[] = [
-  // ───────────────────────────────────────────── Residential buildings
+  // ───────────────────────────────────────────── Residential buildings (בנייה רוויה)
   {
     slug: 'residential-buildings',
     updated: '2026-12-05',
     en: {
-      title: 'Residential Building Architects in Tiberias | Bellish Architects',
-      description: 'Bellish Architects designs apartment buildings for developers in Tiberias and the Galilee, from feasibility and zoning to permits and site supervision.',
-      eyebrow: 'Services — Residential buildings',
+      title: 'Residential Building Architects — Multi-Storey Housing | Bellish Architects',
+      description: 'Bellish Architects designs multi-storey residential buildings across Israel: apartment buildings, housing schemes and residential towers, from feasibility to site.',
+      eyebrow: 'Expertise — Residential buildings',
       h1: 'residential buildings',
       name: 'Residential buildings',
-      intro: 'We design apartment buildings for developers and landowners in Tiberias, the Galilee and northern Israel — from the first massing study on a plot to the last site visit before residents move in.',
+      summary: 'Multi-storey apartment buildings and housing schemes.',
+      intro: 'We design multi-storey residential buildings — apartment buildings and housing schemes where density, daily life and the city have to work together.',
       sections: [
         {
-          label: 'For developers',
+          label: 'Density, done well',
           paras: [
-            'Bellish Architects was founded in 2020 by architect Tomer Bellish and urban planner Jenine Bellish. The studio works from two offices, in Tiberias (Kidmat HaGalil) and on the Tel Aviv border, with a team of ten. Residential buildings are the core of our practice: multi-family buildings on urban plots, where the number of units, the building envelope the plan allows and the quality of every single apartment all have to work together.',
-            'Having an architect and an urban planner in the same studio means the statutory side of a project — what the plan allows today, and what it could allow — is part of the design conversation from the first day, not a separate report that arrives later.',
+            'Dense housing is where architecture touches the most people every day. A residential building has to deliver the number of units a plan allows and a project needs, and still give every apartment light, air, a view and a sense of home. We treat these as one problem, not a trade-off: the massing, the core, the apartment layouts and the facade are worked out together from the first sketch.',
+            'At street level, a residential building is also a piece of the city. Entrances, lobbies, the ground floor and the open space around the building decide how it meets its neighbours. We design them with the same care as the apartments above.',
           ],
         },
         {
-          label: 'Where we work',
+          label: 'Planning and architecture together',
           paras: [
-            'Most of our residential work is in Tiberias and in the towns and communities around the Sea of Galilee, the Lower Galilee and the Jordan Valley. Being based in the region, we design for its conditions: the heat, the slopes, and the views toward the lake that every apartment wants a share of. Our second office, on the Tel Aviv border, works with clients in the centre of the country.',
+            STUDIO_EN + ' Having an architect and an urban planner in one studio means the statutory side of a project — what the plan allows today, and what it could allow — is part of the design conversation from day one, not a separate report that arrives later.',
+            'We work across Israel, on projects of different sizes and for different kinds of clients. What they share is an ambition for buildings that last.',
           ],
         },
       ],
       stagesLabel: 'What we do at each stage',
-      stages: [
-        { name: 'Feasibility', text: 'Massing studies and unit counts for a plot, so a developer knows what can be built before buying or committing.' },
-        { name: 'Zoning and statutory planning', text: 'Reading the existing plan (תב״ע), and preparing changes or new plans where a project needs more than the plan allows.' },
-        { name: 'Building permit', text: 'Permit drawings, and coordination with the local planning committee and the project consultants.' },
-        { name: 'Detailed design', text: 'Apartment layouts, facades, materials, lobbies, parking and the ground floor, developed with models and drawings.' },
-        { name: 'Site supervision', text: 'Architectural supervision during construction, so the finished building is true to the drawings.' },
-      ],
+      stages: [STAGES_EN.feasibility, STAGES_EN.zoning, STAGES_EN.permit, STAGES_EN.design, STAGES_EN.supervision],
       projectsLabel: 'Selected residential projects',
       projects: [
-        { slug: 'wingate-10', text: 'Two residential buildings with 53 apartments in central Tiberias: 8,500 m² on a 2,000 m² plot that was long the family home of the developer’s parents. The studio developed two design alternatives for the site.' },
-        { slug: 'tel-hai-3', text: 'An 18-apartment building of 2,400 m² on Tel Hai Street, Tiberias, beside a historic house designated for preservation. The new volume rises above the old house and leans gently over it, with deep planted balconies facing the city and the Sea of Galilee.' },
+        { slug: 'wingate-10', text: 'Two residential buildings, 53 apartments.' },
+        { slug: 'tel-hai-3', text: 'A residential building of 18 apartments beside a historic house designated for preservation.' },
       ],
-      faqLabel: 'Questions developers ask',
+      faqLabel: 'Questions',
       faq: [
-        { q: 'Do you design residential buildings for developers?', a: 'Yes. Apartment buildings for developers and landowners are the core of our work, from feasibility and zoning through the building permit, detailed design and site supervision. Current projects include Wingate 10 (53 apartments) and Tel Hai 3 (18 apartments), both in Tiberias.' },
-        { q: 'Which areas do you work in?', a: 'Mainly Tiberias, the Galilee, the Sea of Galilee and the Jordan Valley, from our office in Kidmat HaGalil, Tiberias. We also work in central Israel from our second office on the Tel Aviv border.' },
-        { q: 'Can you help before the land is bought?', a: 'Yes. A feasibility study — what the plan allows, how many units fit, and how the building could sit on the plot — is often the first thing we prepare for a developer.' },
-        { q: 'Do you handle zoning changes (תב״ע)?', a: 'The studio was founded by an architect and an urban planner, so statutory planning is done in-house, side by side with the architectural design.' },
+        { q: 'Do you design multi-storey residential buildings?', a: 'Yes. Apartment buildings and housing schemes are at the core of our work, from feasibility and zoning through the building permit, detailed design and site supervision. Current projects include Wingate 10 (53 apartments) and Tel Hai 3 (18 apartments).' },
+        { q: 'Where in Israel do you work?', a: 'Across the country. The studio has two offices — in the north, in Tiberias, and in the centre, on the Tel Aviv border.' },
+        { q: 'Can you check what a site allows before we commit to it?', a: 'Yes. A feasibility study — what the plan allows, how many units fit and how a building could sit on the site — is often the first thing we prepare.' },
+        { q: 'Do you handle zoning changes (תב״ע)?', a: 'Yes. The studio was founded by an architect and an urban planner, so statutory planning is done in-house, side by side with the architectural design.' },
       ],
     },
     he: {
-      title: 'אדריכלים לבנייני מגורים בטבריה ובגליל | בליש אדריכלים',
-      description: 'בליש אדריכלים מתכננים בנייני מגורים ליזמים בטבריה ובגליל: מבדיקת היתכנות ותב״ע, דרך היתר בנייה ותכנון מפורט ועד פיקוח עליון.',
-      eyebrow: 'שירותים — בנייני מגורים',
-      h1: 'בנייני מגורים',
+      title: 'אדריכלים לבנייה רוויה ובנייני מגורים | בליש אדריכלים',
+      description: 'בליש אדריכלים מתכננים בנייני מגורים ובנייה רוויה בכל הארץ: בנייני דירות, מתחמי מגורים ומגדלים, מבדיקת היתכנות ועד פיקוח.',
+      eyebrow: 'תחומים — בנייני מגורים',
+      h1: 'בנייני מגורים ובנייה רוויה',
       name: 'בנייני מגורים',
-      intro: 'אנחנו מתכננים בנייני מגורים ליזמים ולבעלי קרקע בטבריה, בגליל ובצפון — מבדיקת הנפחים הראשונה על המגרש ועד ביקור האתר האחרון לפני שהדיירים נכנסים.',
+      summary: 'בנייני דירות רב-קומתיים ומתחמי מגורים.',
+      intro: 'אנחנו מתכננים בנייני מגורים רב-קומתיים — בנייני דירות ומתחמי מגורים שבהם הצפיפות, החיים היומיומיים והעיר צריכים לעבוד יחד.',
       sections: [
         {
-          label: 'ליזמים',
+          label: 'צפיפות, נכון',
           paras: [
-            'בליש אדריכלים נוסד ב-2020 על ידי האדריכל תומר בליש ומתכננת הערים ג׳נין בליש. המשרד פועל משני סניפים, בטבריה (קדמת הגליל) ובגבול תל אביב, עם צוות של עשרה אנשים. בנייני מגורים הם לב העבודה שלנו: בניינים רב-משפחתיים על מגרשים עירוניים, שבהם מספר יחידות הדיור, מעטפת הבנייה שהתוכנית מתירה ואיכות כל דירה ודירה צריכים לעבוד יחד.',
-            'אדריכל ומתכננת ערים באותו משרד פירושם שהצד הסטטוטורי של הפרויקט — מה התוכנית מתירה היום, ומה היא יכולה להתיר — הוא חלק משיחת התכנון כבר מהיום הראשון, ולא דוח נפרד שמגיע בהמשך.',
+            'בנייה רוויה היא המקום שבו האדריכלות נוגעת בהכי הרבה אנשים בכל יום. בניין מגורים צריך לספק את מספר יחידות הדיור שהתוכנית מתירה ושהפרויקט צריך, ועדיין לתת לכל דירה אור, אוויר, נוף ותחושת בית. אנחנו מתייחסים לזה כבעיה אחת ולא כפשרה: הנפח, הגרעין, תכנון הדירות והחזית נפתרים יחד מהסקיצה הראשונה.',
+            'בגובה הרחוב, בניין מגורים הוא גם חלק מהעיר. הכניסות, הלובי, קומת הקרקע והשטח הפתוח סביב הבניין קובעים איך הוא פוגש את השכנים שלו. אנחנו מתכננים אותם באותה הקפדה כמו את הדירות שמעליהם.',
           ],
         },
         {
-          label: 'איפה אנחנו עובדים',
+          label: 'תכנון ואדריכלות יחד',
           paras: [
-            'רוב עבודת המגורים שלנו היא בטבריה וביישובים סביב הכנרת, בגליל התחתון ובעמק הירדן. כמשרד שיושב באזור, אנחנו מתכננים לתנאים שלו: החום, הטופוגרפיה, והמבטים לכנרת שכל דירה רוצה ליהנות מהם. הסניף השני שלנו, בגבול תל אביב, עובד עם לקוחות במרכז הארץ.',
+            STUDIO_HE + ' אדריכל ומתכננת ערים באותו משרד פירושם שהצד הסטטוטורי של הפרויקט — מה התוכנית מתירה היום, ומה היא יכולה להתיר — הוא חלק משיחת התכנון כבר מהיום הראשון, ולא דוח נפרד שמגיע אחר כך.',
+            'אנחנו עובדים בכל הארץ, בפרויקטים בגדלים שונים ועם לקוחות מסוגים שונים. המשותף להם הוא השאיפה לבניינים שיחזיקו מעמד לאורך שנים.',
           ],
         },
       ],
       stagesLabel: 'מה אנחנו עושים בכל שלב',
-      stages: [
-        { name: 'בדיקת היתכנות', text: 'בדיקות נפחים ומספר יחידות דיור למגרש, כדי שהיזם יידע מה אפשר לבנות לפני רכישה או התחייבות.' },
-        { name: 'תכנון סטטוטורי ותב״ע', text: 'ניתוח התוכנית הקיימת, והכנת שינויים או תוכניות חדשות כשהפרויקט צריך יותר ממה שהתוכנית מתירה.' },
-        { name: 'היתר בנייה', text: 'תוכניות להיתר, ותיאום מול הוועדה המקומית לתכנון ולבנייה ויועצי הפרויקט.' },
-        { name: 'תכנון מפורט', text: 'תכנון הדירות, החזיתות, החומרים, הלובאים, החניה וקומת הקרקע, בעבודה עם מודלים ושרטוטים.' },
-        { name: 'פיקוח עליון', text: 'ליווי אדריכלי בזמן הבנייה, כדי שהבניין הגמור יהיה נאמן לתכנון.' },
-      ],
+      stages: [STAGES_HE.feasibility, STAGES_HE.zoning, STAGES_HE.permit, STAGES_HE.design, STAGES_HE.supervision],
       projectsLabel: 'פרויקטים נבחרים',
       projects: [
-        { slug: 'wingate-10', text: 'שני בנייני מגורים עם 53 דירות במרכז טבריה: 8,500 מ״ר על מגרש של 2,000 מ״ר, שבמשך שנים היה בית המשפחה של הורי היזם. המשרד פיתח לאתר שתי חלופות תכנון.' },
-        { slug: 'tel-hai-3', text: 'בניין של 18 דירות ו-2,400 מ״ר ברחוב תל חי בטבריה, לצד בית היסטורי המיועד לשימור. הנפח החדש מתרומם מעל הבית הישן ונשען מעליו בעדינות, עם מרפסות עמוקות ומגוננות הפונות אל העיר ואל הכנרת.' },
+        { slug: 'wingate-10', text: 'שני בנייני מגורים, 53 יחידות דיור.' },
+        { slug: 'tel-hai-3', text: 'בניין מגורים של 18 יחידות דיור, לצד בית היסטורי המיועד לשימור.' },
       ],
-      faqLabel: 'שאלות שיזמים שואלים',
+      faqLabel: 'שאלות',
       faq: [
-        { q: 'האם אתם מתכננים בנייני מגורים ליזמים?', a: 'כן. בנייני מגורים ליזמים ולבעלי קרקע הם לב העבודה שלנו, מבדיקת היתכנות ותב״ע, דרך היתר בנייה ותכנון מפורט ועד פיקוח עליון. בין הפרויקטים הנוכחיים: Wingate 10 (53 דירות) ו-Tel Hai 3 (18 דירות), שניהם בטבריה.' },
-        { q: 'באילו אזורים אתם עובדים?', a: 'בעיקר בטבריה, בגליל, סביב הכנרת ובעמק הירדן, מהמשרד שלנו בקדמת הגליל. אנחנו עובדים גם במרכז הארץ מהסניף השני, בגבול תל אביב.' },
-        { q: 'אפשר להיעזר בכם לפני רכישת הקרקע?', a: 'כן. בדיקת היתכנות — מה התוכנית מתירה, כמה יחידות דיור נכנסות, ואיך הבניין יכול לשבת על המגרש — היא לעיתים קרובות הדבר הראשון שאנחנו מכינים ליזם.' },
-        { q: 'האם אתם מטפלים בשינויי תב״ע?', a: 'המשרד נוסד על ידי אדריכל ומתכננת ערים, ולכן התכנון הסטטוטורי נעשה בתוך המשרד, לצד התכנון האדריכלי.' },
+        { q: 'האם אתם מתכננים בנייה רוויה ובנייני מגורים רב-קומתיים?', a: 'כן. בנייני דירות ומתחמי מגורים הם לב העבודה שלנו, מבדיקת היתכנות ותב״ע, דרך היתר בנייה ותכנון מפורט ועד פיקוח עליון. בין הפרויקטים הנוכחיים: Wingate 10 (53 יח״ד) ו-Tel Hai 3 (18 יח״ד).' },
+        { q: 'באילו אזורים בארץ אתם עובדים?', a: 'בכל הארץ. למשרד שני סניפים — בצפון, בטבריה, ובמרכז, בגבול תל אביב.' },
+        { q: 'אפשר לבדוק מה המגרש מאפשר לפני שמתחייבים?', a: 'כן. בדיקת היתכנות — מה התוכנית מתירה, כמה יחידות דיור נכנסות ואיך בניין יכול לשבת על המגרש — היא לעיתים קרובות הדבר הראשון שאנחנו מכינים.' },
+        { q: 'האם אתם מטפלים בשינויי תב״ע?', a: 'כן. המשרד נוסד על ידי אדריכל ומתכננת ערים, ולכן התכנון הסטטוטורי נעשה בתוך המשרד, לצד התכנון האדריכלי.' },
       ],
     },
   },
 
-  // ───────────────────────────────────────────── Mixed-use & offices
+  // ───────────────────────────────────────────── Mixed-use & commercial
   {
-    slug: 'mixed-use-offices',
+    slug: 'mixed-use',
     updated: '2026-12-05',
     en: {
-      title: 'Mixed-Use & Office Building Architects, Tiberias | Bellish Architects',
-      description: 'Bellish Architects designs mixed-use and office buildings in Tiberias and the Galilee: active retail ground floors, flexible offices, city-centre sites.',
-      eyebrow: 'Services — Mixed-use & offices',
-      h1: 'mixed-use & offices',
-      name: 'Mixed-use & offices',
-      intro: 'We design office and mixed-use buildings for developers and property owners: shops at street level and flexible, well-lit workspace above, on city-centre plots in Tiberias and the Galilee.',
+      title: 'Mixed-Use & Commercial Architecture | Bellish Architects',
+      description: 'Bellish Architects designs mixed-use and commercial buildings in Israel: retail at street level, offices or homes above, and buildings that bring life to the street.',
+      eyebrow: 'Expertise — Mixed-use & commercial',
+      h1: 'mixed-use & commercial',
+      name: 'Mixed-use & commercial',
+      summary: 'Retail, offices and housing in one building.',
+      intro: 'We design mixed-use and commercial buildings: retail at street level, offices or homes above, and buildings that make the street around them busier and better.',
       sections: [
         {
-          label: 'Buildings that work at street level',
+          label: 'More than one use, one building',
           paras: [
-            'A mixed-use building has two audiences: the people who work upstairs, and everyone who walks past. We design the ground floor as part of the street — open, inviting retail frontage that encourages pedestrian movement — and the upper floors as flexible floor plates that tenants can divide and change over time.',
-            'In a city like Tiberias, where the historic centre is being renewed, a well-designed commercial building does more than add floor area. It brings people and activity back to the street, and sets a standard for the buildings that follow it.',
+            'A mixed-use building serves several audiences at once: the people who live or work upstairs, the shops and their customers, and everyone who walks past. Each needs its own entrance, its own way through the building and its own services — and the whole still has to read as one calm, clear building.',
+            'We design the ground floor as part of the city: open, active frontages that invite people in, and a clear line between public and private. The upper floors are planned to stay flexible, so the building can adapt as its tenants and the city change.',
           ],
         },
         {
-          label: 'Who we work with',
+          label: 'Where planning decides the building',
           paras: [
-            'Developers, property owners and businesses building their own premises. Founded in 2020 by architect Tomer Bellish and urban planner Jenine Bellish, the studio combines architecture and urban planning — which matters on mixed-use sites, where the land uses a plan allows decide what can go where, and in what proportion. We work from Tiberias (Kidmat HaGalil) and from a second office on the Tel Aviv border.',
+            'On mixed-use sites, the land uses a plan allows — and in what proportion — decide what can go where before any design begins. ' + STUDIO_EN + ' With planning and architecture in one studio, we can test the mix of uses for a site early, and shape the building around the answer.',
           ],
         },
       ],
       stagesLabel: 'What we do at each stage',
       stages: [
-        { name: 'Feasibility and mix', text: 'Testing which uses a plot and its plan allow — retail, offices, housing — how much of each, and how they stack.' },
-        { name: 'Zoning and statutory planning', text: 'Reading the existing plan, and preparing changes to land uses or building rights where the project needs them.' },
-        { name: 'Building permit', text: 'Permit drawings, and coordination with the local planning committee and the consultants.' },
+        { name: 'Feasibility and mix', text: 'Which uses a site and its plan allow — retail, offices, housing — how much of each, and how they stack.' },
+        STAGES_EN.zoning, STAGES_EN.permit,
         { name: 'Detailed design', text: 'Cores and circulation, separate entrances for each use, servicing, parking, facades and materials.' },
-        { name: 'Site supervision', text: 'Architectural supervision during construction.' },
+        STAGES_EN.supervision,
       ],
       projectsLabel: 'Selected projects',
       projects: [
-        { slug: 'p-office', text: 'A new commercial and office building of 1,100 m² on a 900 m² plot on Alhadif Street, along the main urban axis of Tiberias. An open retail ground floor strengthens the link between the street and the building; the upper levels hold flexible, well-lit offices, in clean modern lines with locally inspired materials.' },
-        { slug: 'g-hotel', text: 'A 40-room boutique hotel inside one of Tiberias’ most historic buildings — another city-centre project where a new use brings activity back to the street.' },
+        { slug: 'p-office', text: 'A commercial and office building: shops at street level, offices above.' },
+        { slug: 'g-hotel', text: 'A 40-room boutique hotel inside a historic building.' },
       ],
-      faqLabel: 'Questions developers ask',
+      faqLabel: 'Questions',
       faq: [
-        { q: 'Do you design mixed-use buildings with retail and offices?', a: 'Yes. P Office on Alhadif Street in Tiberias combines an open retail ground floor with flexible offices on the upper levels. We design the full building, from feasibility and permits to detailed design.' },
-        { q: 'Can you check what a plot allows before design starts?', a: 'Yes. With an urban planner in the studio, we can read the plan for a site and show which mix of uses and how much floor area it supports, before any design work begins.' },
-        { q: 'Where are you based?', a: 'Our main office is in Kidmat HaGalil, Tiberias, and our second office is on the Tel Aviv border (Big Fashion Tower, Ramat HaSharon). Most of our commercial work is in Tiberias and the Galilee.' },
-        { q: 'Do you also design residential and hospitality buildings?', a: 'Yes. Residential buildings for developers are the core of our work, and we design boutique hotels as well — see our residential buildings and hospitality pages.' },
+        { q: 'Do you design mixed-use buildings?', a: 'Yes — buildings that combine retail, offices, housing or hospitality. P Office, for example, combines a retail ground floor with offices on the upper levels.' },
+        { q: 'Can you check which uses a site allows?', a: 'Yes. With an urban planner in the studio, we read the plan for a site and show which mix of uses and how much floor area it supports, before design begins.' },
+        { q: 'Where do you work?', a: 'Across Israel, from our offices in the north (Tiberias) and in the centre (on the Tel Aviv border).' },
       ],
     },
     he: {
-      title: 'אדריכלים לבנייני משרדים ועירוב שימושים בטבריה | בליש אדריכלים',
-      description: 'בליש אדריכלים מתכננים בנייני משרדים ועירוב שימושים בטבריה ובגליל: מסחר פעיל בקומת הקרקע, משרדים גמישים ומגרשים במרכז העיר.',
-      eyebrow: 'שירותים — עירוב שימושים ומשרדים',
-      h1: 'עירוב שימושים ומשרדים',
-      name: 'עירוב שימושים ומשרדים',
-      intro: 'אנחנו מתכננים בנייני משרדים ובניינים בעירוב שימושים ליזמים ולבעלי נכסים: מסחר בגובה הרחוב ומשרדים גמישים ומוארים מעליו, על מגרשים במרכז העיר בטבריה ובגליל.',
+      title: 'אדריכלים לעירוב שימושים ומסחר | בליש אדריכלים',
+      description: 'בליש אדריכלים מתכננים בנייני עירוב שימושים ומסחר בישראל: מסחר בגובה הרחוב, משרדים או מגורים מעליו, ובניינים שמכניסים חיים לרחוב.',
+      eyebrow: 'תחומים — עירוב שימושים ומסחר',
+      h1: 'עירוב שימושים ומסחר',
+      name: 'עירוב שימושים ומסחר',
+      summary: 'מסחר, משרדים ומגורים בבניין אחד.',
+      intro: 'אנחנו מתכננים בנייני עירוב שימושים ומסחר: מסחר בגובה הרחוב, משרדים או מגורים מעליו, ובניינים שהופכים את הרחוב שסביבם לפעיל וטוב יותר.',
       sections: [
         {
-          label: 'בניינים שעובדים בגובה הרחוב',
+          label: 'כמה שימושים, בניין אחד',
           paras: [
-            'לבניין בעירוב שימושים יש שני קהלים: מי שעובד בקומות העליונות, וכל מי שעובר ברחוב. אנחנו מתכננים את קומת הקרקע כחלק מהרחוב — חזית מסחרית פתוחה ומזמינה שמעודדת תנועת הולכי רגל — ואת הקומות העליונות כקומות גמישות שהשוכרים יכולים לחלק ולשנות לאורך השנים.',
-            'בעיר כמו טבריה, שבה המרכז ההיסטורי עובר התחדשות, בניין מסחרי מתוכנן היטב עושה יותר מלהוסיף שטח. הוא מחזיר אנשים ופעילות לרחוב, וקובע רף לבניינים שיבואו אחריו.',
+            'בניין בעירוב שימושים משרת כמה קהלים בבת אחת: מי שגר או עובד בקומות העליונות, החנויות והלקוחות שלהן, וכל מי שעובר ברחוב. לכל אחד מהם צריכה להיות כניסה משלו, דרך משלו בתוך הבניין ושירותים משלו — והכול עדיין צריך להיקרא כבניין אחד, רגוע וברור.',
+            'אנחנו מתכננים את קומת הקרקע כחלק מהעיר: חזיתות פתוחות ופעילות שמזמינות פנימה, וקו ברור בין הציבורי לפרטי. הקומות העליונות מתוכננות להישאר גמישות, כדי שהבניין יוכל להשתנות יחד עם השוכרים ועם העיר.',
           ],
         },
         {
-          label: 'עם מי אנחנו עובדים',
+          label: 'כשהתכנון קובע את הבניין',
           paras: [
-            'יזמים, בעלי נכסים ועסקים שבונים לעצמם. המשרד נוסד ב-2020 על ידי האדריכל תומר בליש ומתכננת הערים ג׳נין בליש, ומשלב אדריכלות ותכנון ערים — וזה חשוב במגרשים בעירוב שימושים, שבהם השימושים שהתוכנית מתירה קובעים מה ייכנס לאן ובאיזה היקף. אנחנו עובדים מטבריה (קדמת הגליל) ומסניף שני בגבול תל אביב.',
+            'במגרשים בעירוב שימושים, השימושים שהתוכנית מתירה — ובאיזה היקף — קובעים מה ייכנס לאן עוד לפני שמתחילים לתכנן. ' + STUDIO_HE + ' עם תכנון ואדריכלות באותו משרד, אנחנו יכולים לבדוק את תמהיל השימושים מוקדם, ולעצב את הבניין סביב התשובה.',
           ],
         },
       ],
       stagesLabel: 'מה אנחנו עושים בכל שלב',
       stages: [
-        { name: 'היתכנות ותמהיל', text: 'בדיקה אילו שימושים המגרש והתוכנית מתירים — מסחר, משרדים, מגורים — כמה מכל אחד, ואיך הם נערמים זה על זה.' },
-        { name: 'תכנון סטטוטורי ותב״ע', text: 'ניתוח התוכנית הקיימת, והכנת שינויים בייעודי הקרקע או בזכויות הבנייה כשהפרויקט צריך אותם.' },
-        { name: 'היתר בנייה', text: 'תוכניות להיתר, ותיאום מול הוועדה המקומית והיועצים.' },
+        { name: 'היתכנות ותמהיל', text: 'אילו שימושים המגרש והתוכנית מתירים — מסחר, משרדים, מגורים — כמה מכל אחד, ואיך הם נערמים זה על זה.' },
+        STAGES_HE.zoning, STAGES_HE.permit,
         { name: 'תכנון מפורט', text: 'גרעינים ותנועה, כניסות נפרדות לכל שימוש, שירותים, חניה, חזיתות וחומרים.' },
-        { name: 'פיקוח עליון', text: 'ליווי אדריכלי בזמן הבנייה.' },
+        STAGES_HE.supervision,
       ],
       projectsLabel: 'פרויקטים נבחרים',
       projects: [
-        { slug: 'p-office', text: 'בניין מסחר ומשרדים חדש של 1,100 מ״ר על מגרש של 900 מ״ר ברחוב אלחדיף, לאורך הציר העירוני המרכזי של טבריה. קומת קרקע מסחרית ופתוחה מחזקת את הקשר בין הרחוב לבניין, ובקומות העליונות משרדים גמישים ומוארים, בקווים נקיים ובחומרים בהשראה מקומית.' },
-        { slug: 'g-hotel', text: 'מלון בוטיק של 40 חדרים באחד הבניינים ההיסטוריים של טבריה — עוד פרויקט במרכז העיר שבו שימוש חדש מחזיר פעילות לרחוב.' },
+        { slug: 'p-office', text: 'בניין מסחר ומשרדים: חנויות בגובה הרחוב, משרדים מעליהן.' },
+        { slug: 'g-hotel', text: 'מלון בוטיק של 40 חדרים בתוך מבנה היסטורי.' },
       ],
-      faqLabel: 'שאלות שיזמים שואלים',
+      faqLabel: 'שאלות',
       faq: [
-        { q: 'האם אתם מתכננים בניינים בעירוב שימושים, עם מסחר ומשרדים?', a: 'כן. P Office ברחוב אלחדיף בטבריה משלב קומת קרקע מסחרית פתוחה עם משרדים גמישים בקומות העליונות. אנחנו מתכננים את הבניין כולו, מבדיקת היתכנות והיתרים ועד תכנון מפורט.' },
-        { q: 'אפשר לבדוק מה המגרש מתיר לפני שמתחילים לתכנן?', a: 'כן. עם מתכננת ערים במשרד, אנחנו יכולים לקרוא את התוכנית החלה על המגרש ולהראות איזה תמהיל שימושים וכמה שטח היא מאפשרת, עוד לפני שמתחילים בתכנון.' },
-        { q: 'איפה המשרד?', a: 'המשרד הראשי בקדמת הגליל, טבריה, והסניף השני בגבול תל אביב (מגדל ביג פאשן, רמת השרון). רוב העבודה המסחרית שלנו בטבריה ובגליל.' },
-        { q: 'אתם מתכננים גם בנייני מגורים ומלונות?', a: 'כן. בנייני מגורים ליזמים הם לב העבודה שלנו, ואנחנו מתכננים גם מלונות בוטיק — ראו את עמודי בנייני המגורים והמלונאות.' },
+        { q: 'האם אתם מתכננים בניינים בעירוב שימושים?', a: 'כן — בניינים שמשלבים מסחר, משרדים, מגורים או מלונאות. P Office, למשל, משלב קומת קרקע מסחרית עם משרדים בקומות העליונות.' },
+        { q: 'אפשר לבדוק אילו שימושים המגרש מתיר?', a: 'כן. עם מתכננת ערים במשרד, אנחנו קוראים את התוכנית החלה על המגרש ומראים איזה תמהיל שימושים וכמה שטח היא מאפשרת, לפני שמתחילים לתכנן.' },
+        { q: 'באילו אזורים אתם עובדים?', a: 'בכל הארץ, מהמשרדים שלנו בצפון (טבריה) ובמרכז (בגבול תל אביב).' },
+      ],
+    },
+  },
+
+  // ───────────────────────────────────────────── Offices
+  {
+    slug: 'offices',
+    updated: '2026-12-05',
+    en: {
+      title: 'Office Building Architects | Bellish Architects',
+      description: 'Bellish Architects designs office buildings in Israel: flexible, well-lit workspace, clear cores and a ground floor that connects the building to the city.',
+      eyebrow: 'Expertise — Offices',
+      h1: 'offices',
+      name: 'Offices',
+      summary: 'Office buildings with flexible, well-lit floors.',
+      intro: 'We design office buildings: flexible, well-lit floors that tenants can shape over time, and a ground floor that connects the building to the street.',
+      sections: [
+        {
+          label: 'Floors that keep working',
+          paras: [
+            'An office building outlives its first tenants. We plan floor plates, cores and structure so a floor can be one open space today and several separate offices tomorrow, with daylight reaching deep into the plan and services that are easy to change.',
+            'The entrance and the ground floor give an office building its address. Lobbies, shared spaces and, where the plan allows, shops or cafés at street level make the building part of the city instead of a closed box.',
+          ],
+        },
+        {
+          label: 'The studio',
+          paras: [
+            STUDIO_EN + ' We design office buildings on their own and as part of mixed-use schemes, and take them from feasibility and zoning through the permit to the building site.',
+          ],
+        },
+      ],
+      stagesLabel: 'What we do at each stage',
+      stages: [STAGES_EN.feasibility, STAGES_EN.zoning, STAGES_EN.permit, STAGES_EN.design, STAGES_EN.supervision],
+      projectsLabel: 'Selected projects',
+      projects: [
+        { slug: 'p-office', text: 'A commercial and office building: shops at street level, flexible offices above.' },
+      ],
+      faqLabel: 'Questions',
+      faq: [
+        { q: 'Do you design office buildings?', a: 'Yes, as stand-alone buildings and as part of mixed-use schemes — for example P Office, with shops at street level and offices above.' },
+        { q: 'Can office floors be divided between tenants?', a: 'That is how we plan them: floor plates, cores and services are designed so a floor can be let as one space or divided into several offices.' },
+        { q: 'Where do you work?', a: 'Across Israel, from our offices in the north (Tiberias) and in the centre (on the Tel Aviv border).' },
+      ],
+    },
+    he: {
+      title: 'אדריכלים לבנייני משרדים | בליש אדריכלים',
+      description: 'בליש אדריכלים מתכננים בנייני משרדים בישראל: קומות גמישות ומוארות, גרעינים ברורים וקומת קרקע שמחברת את הבניין לעיר.',
+      eyebrow: 'תחומים — משרדים',
+      h1: 'משרדים',
+      name: 'משרדים',
+      summary: 'בנייני משרדים עם קומות גמישות ומוארות.',
+      intro: 'אנחנו מתכננים בנייני משרדים: קומות גמישות ומוארות שהשוכרים יכולים לעצב לאורך זמן, וקומת קרקע שמחברת את הבניין לרחוב.',
+      sections: [
+        {
+          label: 'קומות שממשיכות לעבוד',
+          paras: [
+            'בניין משרדים מחזיק מעמד יותר מהשוכרים הראשונים שלו. אנחנו מתכננים את הקומות, הגרעינים והקונסטרוקציה כך שקומה יכולה להיות היום חלל פתוח אחד ומחר כמה משרדים נפרדים, עם אור יום שחודר עמוק פנימה ומערכות שקל לשנות.',
+            'הכניסה וקומת הקרקע הן הכתובת של בניין משרדים. לובי, מרחבים משותפים, ובמקום שהתוכנית מאפשרת — חנויות או בתי קפה בגובה הרחוב, הופכים את הבניין לחלק מהעיר ולא לקופסה סגורה.',
+          ],
+        },
+        {
+          label: 'הסטודיו',
+          paras: [
+            STUDIO_HE + ' אנחנו מתכננים בנייני משרדים כבניינים עצמאיים וכחלק מפרויקטים בעירוב שימושים, ומלווים אותם מבדיקת היתכנות ותב״ע, דרך ההיתר ועד אתר הבנייה.',
+          ],
+        },
+      ],
+      stagesLabel: 'מה אנחנו עושים בכל שלב',
+      stages: [STAGES_HE.feasibility, STAGES_HE.zoning, STAGES_HE.permit, STAGES_HE.design, STAGES_HE.supervision],
+      projectsLabel: 'פרויקטים נבחרים',
+      projects: [
+        { slug: 'p-office', text: 'בניין מסחר ומשרדים: חנויות בגובה הרחוב, משרדים גמישים מעליהן.' },
+      ],
+      faqLabel: 'שאלות',
+      faq: [
+        { q: 'האם אתם מתכננים בנייני משרדים?', a: 'כן, כבניינים עצמאיים וכחלק מפרויקטים בעירוב שימושים — למשל P Office, עם חנויות בגובה הרחוב ומשרדים מעליהן.' },
+        { q: 'אפשר לחלק קומת משרדים בין כמה שוכרים?', a: 'כך אנחנו מתכננים אותן: הקומות, הגרעינים והמערכות מתוכננים כך שקומה יכולה להיות מושכרת כחלל אחד או להתחלק לכמה משרדים.' },
+        { q: 'באילו אזורים אתם עובדים?', a: 'בכל הארץ, מהמשרדים שלנו בצפון (טבריה) ובמרכז (בגבול תל אביב).' },
       ],
     },
   },
 
   // ───────────────────────────────────────────── Urban renewal
-  // TODO(owner): does the studio have a TAMA 38 or pinui binui project (current or past) that can be named here?
-  // Until then the page offers the service and shows Wingate 10 / Tel Hai 3 as infill and heritage examples.
-  // TODO(owner): check the wording on TAMA 38 and the tracks replacing it is current for Tiberias.
+  // TODO(owner): is there a TAMA 38 / pinui binui project (current or past) to name? Until then the page offers the
+  // service and shows Tel Hai 3 (beside a preserved house) as the related example.
+  // TODO(owner): check the TAMA 38 wording is current (the national plan has been winding down in favour of local plans).
   {
     slug: 'urban-renewal',
     updated: '2026-12-05',
     en: {
       title: 'Urban Renewal Architects — TAMA 38 & Pinui Binui | Bellish Architects',
-      description: 'Urban renewal architecture and planning in Tiberias and the Galilee: TAMA 38, pinui binui, city-centre infill and new buildings beside preserved ones.',
-      eyebrow: 'Services — Urban renewal',
+      description: 'Urban renewal architecture and planning in Israel: TAMA 38, pinui binui, densification in existing neighbourhoods and new buildings beside preserved ones.',
+      eyebrow: 'Expertise — Urban renewal',
       h1: 'urban renewal',
       name: 'Urban renewal',
-      intro: 'We design new buildings inside the existing city: replacing older low-rise buildings with residential schemes, adding to and rebuilding existing buildings, and building next to structures designated for preservation.',
+      summary: 'TAMA 38, pinui binui and building in existing neighbourhoods.',
+      intro: 'We design new buildings inside the existing city: replacing older buildings with new housing, adding to and rebuilding existing buildings, and building next to structures designated for preservation.',
       sections: [
         {
           label: 'Architecture and planning under one roof',
           paras: [
-            'Urban renewal projects are decided as much by planning as by design. The number of units, the rights a plan grants and the process with residents and the local committee shape the building long before a facade is drawn. Bellish Architects was founded by an architect, Tomer Bellish, and an urban planner, Jenine Bellish; on renewal projects both disciplines work at the same table, for developers and for municipalities.',
+            'Urban renewal projects are decided as much by planning as by design. The number of units, the rights a plan grants and the process with residents and the planning committee shape the building long before a facade is drawn. ' + STUDIO_EN + ' On renewal projects, both disciplines work at the same table.',
           ],
         },
         {
-          label: 'Tiberias and the north',
+          label: 'Old and new',
           paras: [
-            'Tiberias has an old centre, a long history and a large stock of older buildings — and a growing need for new housing close to the lake and to the city’s services. Our main office is in Kidmat HaGalil, Tiberias. Our projects in the city include a 53-apartment scheme on a plot that was a single family home, a residential building beside a listed historic house, and a commercial building meant to help revitalise the historic centre.',
+            'Renewal happens where people already live. A new building has to answer to its street, its neighbours and, often, to buildings worth keeping. We look for designs that add density and quality without erasing what makes a place recognisable — keeping old and new legible, side by side.',
           ],
         },
       ],
       stagesLabel: 'What we do',
       stages: [
-        { name: 'Strengthening and addition (TAMA 38)', text: 'Adding floors and apartments to existing buildings, and the demolition-and-rebuild track, under the national and municipal plans that apply.' },
+        { name: 'Strengthening and addition (TAMA 38)', text: 'Adding floors and apartments to existing buildings, and the demolition-and-rebuild track, under the national and local plans that apply.' },
         { name: 'Pinui binui', text: 'Replacing older buildings, or groups of buildings, with new residential schemes — including the statutory planning these projects need.' },
-        { name: 'Infill and densification', text: 'New residential buildings on central plots that were once occupied by single houses.' },
-        { name: 'Building beside heritage', text: 'New buildings next to, or above, structures designated for preservation, keeping old and new distinct.' },
+        { name: 'Densification', text: 'New residential buildings on plots in existing neighbourhoods.' },
+        { name: 'Building beside heritage', text: 'New buildings next to, or above, structures designated for preservation.' },
         { name: 'Urban planning and master plans', text: 'Statutory plans and master plans for sites and neighbourhoods.' },
       ],
       projectsLabel: 'Related projects',
       projects: [
-        { slug: 'wingate-10', text: 'Two buildings with 53 apartments on a 2,000 m² plot in central Tiberias that was long a single family home — city-centre densification, on a site rich with memory.' },
-        { slug: 'tel-hai-3', text: 'An 18-apartment building beside a historic house designated for preservation. The conserved house keeps its character; the new volume rises above it and leans gently over it, so each period stays legible.' },
-        { slug: 'p-office', text: 'A retail and office building on Alhadif Street, designed to help revitalise the historic centre of Tiberias.' },
+        { slug: 'tel-hai-3', text: 'A residential building of 18 apartments beside a historic house designated for preservation.' },
+        { slug: 'wingate-10', text: 'Two residential buildings, 53 apartments.' },
       ],
-      faqLabel: 'Questions about urban renewal',
+      faqLabel: 'Questions',
       faq: [
-        { q: 'Do you design TAMA 38 and pinui binui projects?', a: 'Yes. We offer architecture and statutory planning for strengthening-and-addition, demolition-and-rebuild and pinui binui projects, for developers and municipalities, mainly in Tiberias and the Galilee.' },
-        { q: 'Can you design a new building next to a preserved one?', a: 'Yes. In Tel Hai 3, Tiberias, an 18-apartment building rises beside a historic house designated for preservation, keeping the old house intact and the two periods clearly distinct.' },
-        { q: 'Do you work with municipalities?', a: 'Yes. Alongside buildings, the studio prepares urban plans and master plans, led by urban planner Jenine Bellish.' },
-        { q: 'Where do you work?', a: 'Mainly in Tiberias, the Galilee and northern Israel, from our office in Kidmat HaGalil, and in central Israel from our second office on the Tel Aviv border.' },
+        { q: 'Do you design TAMA 38 and pinui binui projects?', a: 'Yes. We offer architecture and statutory planning for strengthening-and-addition, demolition-and-rebuild and pinui binui projects.' },
+        { q: 'Can you design a new building next to a preserved one?', a: 'Yes. Tel Hai 3, a residential building of 18 apartments, stands beside a historic house designated for preservation and keeps the two periods clearly distinct.' },
+        { q: 'Do you prepare urban plans and master plans?', a: 'Yes. Alongside buildings, the studio prepares statutory and master plans, led by urban planner Jenine Bellish.' },
+        { q: 'Where do you work?', a: 'Across Israel, from our offices in the north (Tiberias) and in the centre (on the Tel Aviv border).' },
       ],
     },
     he: {
       title: 'אדריכלים להתחדשות עירונית — תמ״א 38 ופינוי בינוי | בליש אדריכלים',
-      description: 'אדריכלות ותכנון להתחדשות עירונית בטבריה ובגליל: תמ״א 38, פינוי בינוי, ציפוף במרכז העיר ובנייה חדשה לצד מבנים לשימור.',
-      eyebrow: 'שירותים — התחדשות עירונית',
+      description: 'אדריכלות ותכנון להתחדשות עירונית בישראל: תמ״א 38, פינוי בינוי, ציפוף בשכונות קיימות ובנייה חדשה לצד מבנים לשימור.',
+      eyebrow: 'תחומים — התחדשות עירונית',
       h1: 'התחדשות עירונית',
       name: 'התחדשות עירונית',
-      intro: 'אנחנו מתכננים בניינים חדשים בתוך העיר הקיימת: החלפת בניינים ישנים ונמוכים בפרויקטים של מגורים, תוספות ובנייה מחדש של בניינים קיימים, ובנייה לצד מבנים המיועדים לשימור.',
+      summary: 'תמ״א 38, פינוי בינוי ובנייה בשכונות קיימות.',
+      intro: 'אנחנו מתכננים בניינים חדשים בתוך העיר הקיימת: החלפת בניינים ישנים במגורים חדשים, תוספות ובנייה מחדש של בניינים קיימים, ובנייה לצד מבנים המיועדים לשימור.',
       sections: [
         {
           label: 'אדריכלות ותכנון תחת קורת גג אחת',
           paras: [
-            'פרויקטים של התחדשות עירונית מוכרעים בתכנון לא פחות מאשר בעיצוב. מספר יחידות הדיור, הזכויות שהתוכנית מעניקה והתהליך מול הדיירים והוועדה המקומית מעצבים את הבניין הרבה לפני ששרטטו חזית. בליש אדריכלים נוסד על ידי אדריכל, תומר בליש, ומתכננת ערים, ג׳נין בליש; בפרויקטים של התחדשות שני התחומים עובדים סביב אותו שולחן, עבור יזמים ועבור רשויות.',
+            'פרויקטים של התחדשות עירונית מוכרעים בתכנון לא פחות מאשר בעיצוב. מספר יחידות הדיור, הזכויות שהתוכנית מעניקה והתהליך מול הדיירים וועדות התכנון מעצבים את הבניין הרבה לפני ששרטטו חזית. ' + STUDIO_HE + ' בפרויקטים של התחדשות, שני התחומים עובדים סביב אותו שולחן.',
           ],
         },
         {
-          label: 'טבריה והצפון',
+          label: 'ישן וחדש',
           paras: [
-            'לטבריה מרכז עתיק, היסטוריה ארוכה ומלאי גדול של בניינים ישנים — וצורך גובר בדיור חדש קרוב לכנרת ולשירותי העיר. המשרד הראשי שלנו בקדמת הגליל, טבריה. בין הפרויקטים שלנו בעיר: 53 דירות על מגרש שהיה בית משפחה אחד, בניין מגורים לצד בית היסטורי לשימור, ובניין מסחרי שנועד לסייע בהחייאת המרכז ההיסטורי.',
+            'התחדשות קורית במקום שבו אנשים כבר גרים. בניין חדש צריך לענות לרחוב שלו, לשכנים שלו, ולעיתים קרובות גם לבניינים ששווה לשמור. אנחנו מחפשים תכנון שמוסיף צפיפות ואיכות בלי למחוק את מה שהופך מקום למוכר — כך שהישן והחדש נשארים קריאים, זה לצד זה.',
           ],
         },
       ],
       stagesLabel: 'מה אנחנו עושים',
       stages: [
-        { name: 'חיזוק ותוספת (תמ״א 38)', text: 'תוספת קומות ודירות לבניינים קיימים, ומסלול הריסה ובנייה מחדש, במסגרת התוכניות הארציות והעירוניות החלות.' },
+        { name: 'חיזוק ותוספת (תמ״א 38)', text: 'תוספת קומות ודירות לבניינים קיימים, ומסלול הריסה ובנייה מחדש, במסגרת התוכניות הארציות והמקומיות החלות.' },
         { name: 'פינוי בינוי', text: 'החלפת בניינים ישנים, או מתחמים, בפרויקטים חדשים של מגורים — כולל התכנון הסטטוטורי שהפרויקטים האלה דורשים.' },
-        { name: 'ציפוף ובנייה במרקם', text: 'בנייני מגורים חדשים על מגרשים מרכזיים שבעבר עמדו עליהם בתים צמודי קרקע.' },
-        { name: 'בנייה לצד מורשת', text: 'בניינים חדשים ליד מבנים לשימור או מעליהם, תוך הפרדה ברורה בין הישן לחדש.' },
+        { name: 'ציפוף', text: 'בנייני מגורים חדשים על מגרשים בשכונות קיימות.' },
+        { name: 'בנייה לצד מורשת', text: 'בניינים חדשים ליד מבנים לשימור או מעליהם.' },
         { name: 'תכנון עירוני ותוכניות אב', text: 'תוכניות סטטוטוריות ותוכניות אב למגרשים ולשכונות.' },
       ],
       projectsLabel: 'פרויקטים קשורים',
       projects: [
-        { slug: 'wingate-10', text: 'שני בניינים עם 53 דירות על מגרש של 2,000 מ״ר במרכז טבריה, שבמשך שנים היה בית משפחה אחד — ציפוף במרכז העיר, על מגרש עמוס זיכרונות.' },
-        { slug: 'tel-hai-3', text: 'בניין של 18 דירות לצד בית היסטורי המיועד לשימור. הבית המשומר שומר על אופיו, והנפח החדש מתרומם מעליו ונשען עליו בעדינות, כך ששתי התקופות נשארות קריאות.' },
-        { slug: 'p-office', text: 'בניין מסחר ומשרדים ברחוב אלחדיף, שתוכנן כדי לסייע בהחייאת המרכז ההיסטורי של טבריה.' },
+        { slug: 'tel-hai-3', text: 'בניין מגורים של 18 יחידות דיור, לצד בית היסטורי המיועד לשימור.' },
+        { slug: 'wingate-10', text: 'שני בנייני מגורים, 53 יחידות דיור.' },
       ],
-      faqLabel: 'שאלות על התחדשות עירונית',
+      faqLabel: 'שאלות',
       faq: [
-        { q: 'האם אתם מתכננים פרויקטים של תמ״א 38 ופינוי בינוי?', a: 'כן. אנחנו מציעים אדריכלות ותכנון סטטוטורי לפרויקטים של חיזוק ותוספת, הריסה ובנייה מחדש ופינוי בינוי, עבור יזמים ורשויות, בעיקר בטבריה ובגליל.' },
-        { q: 'אפשר לתכנן בניין חדש ליד מבנה לשימור?', a: 'כן. ב-Tel Hai 3 בטבריה, בניין של 18 דירות מתרומם לצד בית היסטורי המיועד לשימור, תוך שמירה על הבית הישן והפרדה ברורה בין שתי התקופות.' },
-        { q: 'האם אתם עובדים עם רשויות מקומיות?', a: 'כן. לצד תכנון בניינים, המשרד מכין תוכניות עירוניות ותוכניות אב, בהובלת מתכננת הערים ג׳נין בליש.' },
-        { q: 'באילו אזורים אתם עובדים?', a: 'בעיקר בטבריה, בגליל ובצפון, מהמשרד שלנו בקדמת הגליל, ובמרכז הארץ מהסניף השני בגבול תל אביב.' },
+        { q: 'האם אתם מתכננים פרויקטים של תמ״א 38 ופינוי בינוי?', a: 'כן. אנחנו מציעים אדריכלות ותכנון סטטוטורי לפרויקטים של חיזוק ותוספת, הריסה ובנייה מחדש ופינוי בינוי.' },
+        { q: 'אפשר לתכנן בניין חדש ליד מבנה לשימור?', a: 'כן. Tel Hai 3, בניין מגורים של 18 יח״ד, עומד לצד בית היסטורי המיועד לשימור ושומר על הפרדה ברורה בין שתי התקופות.' },
+        { q: 'האם אתם מכינים תוכניות עירוניות ותוכניות אב?', a: 'כן. לצד תכנון בניינים, המשרד מכין תוכניות סטטוטוריות ותוכניות אב, בהובלת מתכננת הערים ג׳נין בליש.' },
+        { q: 'באילו אזורים אתם עובדים?', a: 'בכל הארץ, מהמשרדים שלנו בצפון (טבריה) ובמרכז (בגבול תל אביב).' },
       ],
     },
   },
@@ -325,88 +409,104 @@ export const services: Service[] = [
     slug: 'hospitality',
     updated: '2026-12-05',
     en: {
-      title: 'Boutique Hotel & Hospitality Architects, Tiberias | Bellish Architects',
-      description: 'Bellish Architects designs boutique hotels and hospitality projects in Tiberias and the Galilee, including hotels inside historic, preserved buildings.',
-      eyebrow: 'Services — Hospitality',
+      title: 'Hotel & Hospitality Architects | Bellish Architects',
+      description: 'Bellish Architects designs hotels and hospitality projects in Israel, from boutique hotels in historic buildings to new hospitality buildings.',
+      eyebrow: 'Expertise — Hospitality',
       h1: 'hospitality',
       name: 'Hospitality',
-      intro: 'We design boutique hotels and hospitality projects in Tiberias, around the Sea of Galilee and across the Galilee — including hotels inside historic buildings.',
+      summary: 'Hotels, including hotels in historic buildings.',
+      intro: 'We design hotels and hospitality projects — from boutique hotels inside historic buildings to new buildings made for guests.',
       sections: [
         {
-          label: 'Hotels with a sense of place',
+          label: 'A sense of place',
           paras: [
-            'Tiberias and the Sea of Galilee draw visitors for their history and their landscape, and a hotel here should let guests feel both. We design hospitality projects that start from what a site already has — an old building, a view, local stone — and add contemporary rooms, public spaces and services around it.',
-            'For developers and hotel operators, a hotel is also a business plan. The number of rooms, the mix of room types, the back-of-house and the guest’s path through the building all have to work before the interiors are designed; we resolve them together with the architecture, from the first feasibility study.',
+            'A good hotel lets its guests feel where they are. We design hospitality projects that start from what a site already has — an old building, a view, local materials — and add contemporary rooms, public spaces and services around it.',
+            'A hotel is also a business plan. The number of rooms, the mix of room types, the back-of-house and the guest’s path through the building all have to work before the interiors are designed; we resolve them together with the architecture, from the first feasibility study.',
           ],
         },
         {
           label: 'Heritage and hospitality',
           paras: [
-            'Historic buildings make memorable hotels, but they come with rules: preservation requirements, existing structure, and limits on what can change. Founded by an architect and an urban planner, the studio works through the planning side of these projects as well as the design — the same approach we take on new residential buildings beside preserved houses in Tiberias.',
+            'Historic buildings make memorable hotels, but they come with rules: preservation requirements, an existing structure and limits on what can change. ' + STUDIO_EN + ' The studio works through the planning side of these projects as well as the design.',
           ],
         },
       ],
       stagesLabel: 'What we do at each stage',
       stages: [
-        { name: 'Feasibility and room programme', text: 'How many rooms a building or plot can hold, in which sizes and layouts, and what else the hotel needs.' },
-        { name: 'Planning and permits', text: 'Zoning, building permits, and preservation requirements where the building is listed.' },
+        { name: 'Feasibility and room programme', text: 'How many rooms a building or site can hold, in which sizes and layouts, and what else the hotel needs.' },
+        { name: 'Planning and permits', text: 'Zoning, building permits, and preservation requirements where a building is listed.' },
         { name: 'Design', text: 'The building, public spaces and room types, with materials and custom details.' },
-        { name: 'Site supervision', text: 'Architectural supervision during construction.' },
+        STAGES_EN.supervision,
       ],
       projectsLabel: 'Selected projects',
       projects: [
-        { slug: 'g-hotel', text: 'A 40-room boutique hotel of 2,700 m² inside one of Tiberias’ most historic buildings, on an 800 m² plot in a prime urban setting. Rooms range from compact urban rooms to large suites that reflect the original structure; new interventions use local stone, natural textures and custom detailing. The project is at the concept stage.' },
-        { slug: 'tel-hai-3', text: 'An 18-apartment building beside a listed historic house in Tiberias: the same care for old and new, applied to housing.' },
+        { slug: 'g-hotel', text: 'A 40-room boutique hotel inside a historic building.' },
       ],
-      faqLabel: 'Questions about hotel projects',
+      faqLabel: 'Questions',
       faq: [
-        { q: 'Do you design boutique hotels?', a: 'Yes. G Hotel is a 40-room boutique hotel inside a historic building in Tiberias, with room types from compact rooms to large suites.' },
-        { q: 'Can a historic building become a hotel?', a: 'Often, yes — it depends on the building, its preservation status and the plan that applies. In G Hotel, the design keeps the spirit of the original building and adds contemporary interventions in local stone and natural materials.' },
-        { q: 'When should an architect join a hotel project?', a: 'As early as possible. The number and mix of rooms, the back-of-house and the planning constraints decide whether a hotel works, and they are cheapest to change at the feasibility stage.' },
-        { q: 'Which areas do you work in?', a: 'Tiberias, the Sea of Galilee and the Galilee from our office in Kidmat HaGalil, and central Israel from our office on the Tel Aviv border.' },
+        { q: 'Do you design hotels?', a: 'Yes — boutique hotels and hospitality projects, including hotels inside historic buildings such as G Hotel, with 40 rooms.' },
+        { q: 'When should an architect join a hotel project?', a: 'As early as possible. The number and mix of rooms, the back-of-house and the planning constraints decide whether a hotel works, and they are easiest to change at the feasibility stage.' },
+        { q: 'Where do you work?', a: 'Across Israel, from our offices in the north (Tiberias) and in the centre (on the Tel Aviv border).' },
       ],
     },
     he: {
-      title: 'אדריכלים למלונות בוטיק ואירוח בטבריה | בליש אדריכלים',
-      description: 'בליש אדריכלים מתכננים מלונות בוטיק ופרויקטים של אירוח בטבריה ובגליל, כולל מלונות בתוך מבנים היסטוריים לשימור.',
-      eyebrow: 'שירותים — מלונאות ואירוח',
+      title: 'אדריכלים למלונות ואירוח | בליש אדריכלים',
+      description: 'בליש אדריכלים מתכננים מלונות ופרויקטים של אירוח בישראל, ממלונות בוטיק במבנים היסטוריים ועד בנייני מלונאות חדשים.',
+      eyebrow: 'תחומים — מלונאות',
       h1: 'מלונאות ואירוח',
-      name: 'מלונאות ואירוח',
-      intro: 'אנחנו מתכננים מלונות בוטיק ופרויקטים של אירוח בטבריה, סביב הכנרת וברחבי הגליל — כולל מלונות בתוך מבנים היסטוריים.',
+      name: 'מלונאות',
+      summary: 'מלונות, כולל מלונות במבנים היסטוריים.',
+      intro: 'אנחנו מתכננים מלונות ופרויקטים של אירוח — ממלונות בוטיק בתוך מבנים היסטוריים ועד בניינים חדשים שנבנו בשביל האורחים.',
       sections: [
         {
-          label: 'מלונות עם תחושת מקום',
+          label: 'תחושת מקום',
           paras: [
-            'טבריה והכנרת מושכות מבקרים בזכות ההיסטוריה והנוף שלהן, ומלון כאן צריך לתת לאורחים להרגיש את שניהם. אנחנו מתכננים פרויקטים של אירוח שמתחילים ממה שכבר יש באתר — מבנה ישן, נוף, אבן מקומית — ומוסיפים סביבו חדרים, מרחבים ציבוריים ושירותים עכשוויים.',
-            'ליזמים ולמפעילי מלונות, מלון הוא גם תוכנית עסקית. מספר החדרים, תמהיל סוגי החדרים, אזורי השירות ומסלול האורח בבניין צריכים לעבוד לפני שמתכננים את הפנים; אנחנו פותרים אותם יחד עם האדריכלות, כבר מבדיקת ההיתכנות הראשונה.',
+            'מלון טוב נותן לאורחים להרגיש איפה הם נמצאים. אנחנו מתכננים פרויקטים של אירוח שמתחילים ממה שכבר יש באתר — מבנה ישן, נוף, חומרים מקומיים — ומוסיפים סביבו חדרים, מרחבים ציבוריים ושירותים עכשוויים.',
+            'מלון הוא גם תוכנית עסקית. מספר החדרים, תמהיל סוגי החדרים, אזורי השירות ומסלול האורח בבניין צריכים לעבוד לפני שמתכננים את הפנים; אנחנו פותרים אותם יחד עם האדריכלות, כבר מבדיקת ההיתכנות הראשונה.',
           ],
         },
         {
           label: 'מורשת ואירוח',
           paras: [
-            'מבנים היסטוריים הופכים למלונות בלתי נשכחים, אבל הם מגיעים עם כללים: דרישות שימור, מבנה קיים, ומגבלות על מה שאפשר לשנות. המשרד, שנוסד על ידי אדריכל ומתכננת ערים, מטפל גם בצד התכנוני של פרויקטים כאלה ולא רק בעיצוב — אותה גישה שאנחנו מיישמים בבנייני מגורים חדשים לצד בתים לשימור בטבריה.',
+            'מבנים היסטוריים הופכים למלונות בלתי נשכחים, אבל הם מגיעים עם כללים: דרישות שימור, מבנה קיים ומגבלות על מה שאפשר לשנות. ' + STUDIO_HE + ' המשרד מטפל גם בצד התכנוני של פרויקטים כאלה, ולא רק בעיצוב.',
           ],
         },
       ],
       stagesLabel: 'מה אנחנו עושים בכל שלב',
       stages: [
-        { name: 'היתכנות ופרוגרמת חדרים', text: 'כמה חדרים בניין או מגרש יכולים להכיל, באילו גדלים ובאילו תצורות, ומה עוד המלון צריך.' },
+        { name: 'היתכנות ופרוגרמת חדרים', text: 'כמה חדרים מבנה או מגרש יכולים להכיל, באילו גדלים ותצורות, ומה עוד המלון צריך.' },
         { name: 'תכנון והיתרים', text: 'תב״ע, היתרי בנייה, ודרישות שימור כשהמבנה מיועד לשימור.' },
-        { name: 'תכנון', text: 'הבניין, המרחבים הציבוריים וסוגי החדרים, כולל חומרים ופרטים בהתאמה אישית.' },
-        { name: 'פיקוח עליון', text: 'ליווי אדריכלי בזמן הבנייה.' },
+        { name: 'תכנון', text: 'הבניין, המרחבים הציבוריים וסוגי החדרים, כולל חומרים ופרטים בהתאמה.' },
+        STAGES_HE.supervision,
       ],
       projectsLabel: 'פרויקטים נבחרים',
       projects: [
-        { slug: 'g-hotel', text: 'מלון בוטיק של 40 חדרים ו-2,700 מ״ר באחד הבניינים ההיסטוריים של טבריה, על מגרש של 800 מ״ר במיקום עירוני מרכזי. החדרים נעים מחדרים עירוניים קומפקטיים ועד סוויטות גדולות המשקפות את המבנה המקורי; ההתערבויות החדשות עשויות אבן מקומית, טקסטורות טבעיות ופרטים בהתאמה אישית. הפרויקט בשלב הרעיון.' },
-        { slug: 'tel-hai-3', text: 'בניין של 18 דירות לצד בית היסטורי לשימור בטבריה: אותה הקפדה על הישן והחדש, הפעם במגורים.' },
+        { slug: 'g-hotel', text: 'מלון בוטיק של 40 חדרים בתוך מבנה היסטורי.' },
       ],
-      faqLabel: 'שאלות על פרויקטים של מלונאות',
+      faqLabel: 'שאלות',
       faq: [
-        { q: 'האם אתם מתכננים מלונות בוטיק?', a: 'כן. G Hotel הוא מלון בוטיק של 40 חדרים בתוך מבנה היסטורי בטבריה, עם סוגי חדרים מחדרים קומפקטיים ועד סוויטות גדולות.' },
-        { q: 'אפשר להפוך מבנה היסטורי למלון?', a: 'לעיתים קרובות כן — זה תלוי במבנה, במעמד השימור שלו ובתוכנית החלה עליו. ב-G Hotel התכנון שומר על רוח המבנה המקורי ומוסיף התערבויות עכשוויות באבן מקומית ובחומרים טבעיים.' },
-        { q: 'מתי כדאי לצרף אדריכל לפרויקט מלונאות?', a: 'כמה שיותר מוקדם. מספר החדרים והתמהיל שלהם, אזורי השירות והמגבלות התכנוניות קובעים אם המלון עובד, והכי זול לשנות אותם בשלב ההיתכנות.' },
-        { q: 'באילו אזורים אתם עובדים?', a: 'בטבריה, סביב הכנרת ובגליל מהמשרד שלנו בקדמת הגליל, ובמרכז הארץ מהסניף שלנו בגבול תל אביב.' },
+        { q: 'האם אתם מתכננים מלונות?', a: 'כן — מלונות בוטיק ופרויקטים של אירוח, כולל מלונות בתוך מבנים היסטוריים, כמו G Hotel עם 40 חדרים.' },
+        { q: 'מתי כדאי לצרף אדריכל לפרויקט מלונאות?', a: 'כמה שיותר מוקדם. מספר החדרים והתמהיל שלהם, אזורי השירות והמגבלות התכנוניות קובעים אם המלון עובד, והכי קל לשנות אותם בשלב ההיתכנות.' },
+        { q: 'באילו אזורים אתם עובדים?', a: 'בכל הארץ, מהמשרדים שלנו בצפון (טבריה) ובמרכז (בגבול תל אביב).' },
       ],
     },
   },
 ];
+
+/** The /services/ index page ("expertise" / "תחומים"). */
+export const servicesIndex = {
+  en: {
+    title: 'Expertise — Residential, Mixed-Use, Offices & Urban Renewal | Bellish Architects',
+    description: 'What Bellish Architects designs: multi-storey residential buildings, mixed-use and commercial, offices, urban renewal and hospitality, across Israel.',
+    eyebrow: 'Expertise',
+    h1: 'what we design',
+    intro: 'An architecture and urban-planning studio for dense, multi-storey building: housing, mixed-use, offices, urban renewal and hospitality.',
+  },
+  he: {
+    title: 'תחומים — מגורים, עירוב שימושים, משרדים והתחדשות עירונית | בליש אדריכלים',
+    description: 'מה בליש אדריכלים מתכננים: בנייה רוויה ובנייני מגורים, עירוב שימושים ומסחר, משרדים, התחדשות עירונית ומלונאות, בכל הארץ.',
+    eyebrow: 'תחומים',
+    h1: 'מה אנחנו מתכננים',
+    intro: 'משרד אדריכלות ותכנון ערים לבנייה רוויה ורב-קומתית: מגורים, עירוב שימושים, משרדים, התחדשות עירונית ומלונאות.',
+  },
+};

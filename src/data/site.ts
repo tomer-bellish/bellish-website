@@ -17,7 +17,7 @@ export const organization = {
     },
     { '@type': 'Person', name: 'Jenine Bellish', alternateName: ["ג'נין בליש", 'גנין בליש', "מתכננת ערים ג'נין בליש"], jobTitle: 'Urban Planner' },
   ],
-  description: 'A young, dynamic architecture studio designing residential, office, and commercial buildings — with an emphasis on innovation, sustainability, and minimalism.',
+  description: 'An architecture and urban-planning studio for dense, multi-storey building in Israel: residential buildings, mixed-use and commercial, offices, urban renewal and hospitality.',
   url: `${SITE}/`,
   logo: `${SITE}/assets/logo.png`,
   image: `${SITE}/assets/lili-house-hero-1920.webp`,
@@ -28,11 +28,11 @@ export const organization = {
     { '@type': 'PostalAddress', streetAddress: 'Big Fashion Tower, Floor 5', addressLocality: 'Ramat HaSharon', addressCountry: 'IL' },
   ],
   foundingDate: '2020',
-  areaServed: ['Tiberias', 'Galilee', 'Northern District, Israel', 'Sea of Galilee', 'Jordan Valley'],
+  areaServed: { '@type': 'Country', name: 'Israel' },
   sameAs: ['https://www.instagram.com/bellisharchitects', GOOGLE_BUSINESS_PROFILE_URL, LINKEDIN_URL].filter(Boolean),
   knowsAbout: [
-    'Residential buildings', 'Mixed-use buildings', 'Office buildings', 'Urban renewal', 'TAMA 38', 'Pinui binui',
-    'Boutique hotels', 'Urban planning', 'Architecture', 'Residential architecture', 'Commercial architecture', 'Interior design',
+    'Multi-storey residential buildings', 'Mixed-use buildings', 'Commercial buildings', 'Office buildings', 'Urban renewal',
+    'TAMA 38', 'Pinui binui', 'Hotels', 'Urban planning', 'Architecture',
   ],
 };
 

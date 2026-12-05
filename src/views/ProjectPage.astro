@@ -1,0 +1,57 @@
+---
+// Project page, English (/project/<slug>/) and Hebrew (/he/project/<slug>/).
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ProjectBody from '../components/ProjectBody.astro';
+import { srcset } from '../lib/images';
+import { displayName, region, type Project } from '../data/projects';
+import { projectText } from '../data/projectText';
+import { SITE } from '../data/site';
+import { type Lang, localePath, UI } from '../i18n';
+
+interface Props { project: Project; lang: Lang }
+const { project: p, lang } = Astro.props;
+const he = lang === 'he';
+const pt = projectText(p, lang);
+const name = displayName(p);
+const title = he ? `${name} — ${pt.eyebrow.split('—')[1]?.trim() ?? ''} | בליש אדריכלים` : `${name} — ${region(p)} | Bellish Architects`;
+const description = pt.description;
+const path = localePath(`/project/${p.slug}/`, lang);
+const crumbs = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: UI[lang].home, item: SITE + localePath('/', lang) },
+    { '@type': 'ListItem', position: 2, name: he ? 'פרויקטים' : 'Projects', item: SITE + localePath('/projects/', lang) },
+    { '@type': 'ListItem', position: 3, name, item: SITE + path },
+  ],
+};
+const creativeWork = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name,
+  description,
+  url: SITE + path,
+  image: `${SITE}/assets/${p.hero}`,
+  locationCreated: { '@type': 'Place', name: pt.location },
+  dateCreated: p.year,
+  creator: { '@type': 'Organization', name: 'Bellish Architects', url: SITE },
+};
+---
+<Base
+  title={title}
+  description={description}
+  path={path}
+  jsonLd={[crumbs, creativeWork]}
+  preload={{ href: `/assets/${p.hero}`, srcset: srcset(p.hero), sizes: '100vw' }}
+>
+  <script is:inline slot="head" src="/assets/lightbox.js" defer></script>
+  <div style="background:#F5F4F2; color:#111110; min-height:100vh;">
+    <Header current="projects" />
+    <main id="main" data-project={p.slug} data-project-type={p.type} data-project-status={p.status} data-project-region={region(p)}>
+      <ProjectBody project={p} lang={lang} />
+    </main>
+    <Footer />
+  </div>
+</Base>
