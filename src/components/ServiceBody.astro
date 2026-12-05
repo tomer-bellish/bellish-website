@@ -124,4 +124,6 @@ const others = services.filter((s) => s.slug !== service.slug);
   [dir="rtl"] .svc-h1, [dir="rtl"] .svc-cta, [dir="rtl"] .svc-stage, [dir="rtl"] .svc-q, [dir="rtl"] .svc-intro { letter-spacing: 0; }
   [dir="rtl"] .svc-h1 { line-height: 1.05; }
   [dir="rtl"] .svc-label, [dir="rtl"] .svc-p { letter-spacing: 0; }
+  /* Monospace has no good Hebrew fallback: Hebrew labels use the body font. */
+  [dir="rtl"] .svc-label { font-family: inherit; font-size: 14px; }
 </style>
