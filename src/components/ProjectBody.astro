@@ -1,6 +1,7 @@
 ---
 import { type Project, STATUS_COLORS, nextProject, place } from '../data/projects';
 import { srcset } from '../lib/images';
+import { services, servicePath } from '../data/services';
 
 interface Props { project: Project }
 const { project: p } = Astro.props;
@@ -36,6 +37,7 @@ const stat = "font-family:'Archivo',sans-serif; font-weight:800; font-size:20px;
 const imgStyle = 'width:100%; height:100%; object-fit:cover; display:block; cursor:zoom-in;';
 const detail = (k: string, v: string) => ({ k, v });
 const details = [detail('Location', p.location), detail('Client', p.client), detail('Size', p.size), detail('Status', p.status), ...(p.plot ? [detail('Plot', p.plot)] : [])];
+const related = (p.services ?? []).map((slug) => services.find((s) => s.slug === slug)!).filter(Boolean);
 const credits = [detail('Bellish design team', p.credits.team), detail('Collaborators', p.credits.collaborators), detail('Render', p.credits.render)];
 ---
 <!-- TITLE -->
@@ -67,6 +69,18 @@ const credits = [detail('Bellish design team', p.credits.team), detail('Collabor
           <p style="font-weight:500; font-size:clamp(20px,2.4vw,30px); line-height:1.4; letter-spacing:-0.02em; margin-bottom:36px; text-wrap:pretty;">{p.para1}</p>
           <p style="font-size:16px; line-height:1.75; color:#3A3A37; max-width:620px; margin-bottom:24px;">{p.para2}</p>
           <p style="font-size:16px; line-height:1.75; color:#3A3A37; max-width:620px;">{p.para3}</p>
+          {p.more?.map((m) => (
+            <>
+              <h2 style="font-weight:800; font-size:clamp(22px,2.4vw,30px); line-height:1.15; letter-spacing:-0.03em; margin:56px 0 20px; max-width:620px;">{m.heading}</h2>
+              {m.paras.map((para) => <p style="font-size:16px; line-height:1.75; color:#3A3A37; max-width:620px; margin-bottom:24px;">{para}</p>)}
+            </>
+          ))}
+          {related.length > 0 && (
+            <p style="font-size:14px; line-height:1.9; color:#56554F; max-width:620px; margin-top:32px;">
+              Related services:{' '}
+              {related.map((s, i) => <>{i > 0 && ' · '}<a href={servicePath(s.slug, 'en')} class="hov-line" style="color:#111110; border-bottom:1px solid #B9B8B2;">{s.en.name}</a></>)}
+            </p>
+          )}
         </div>
       </div>
     </section>
@@ -101,6 +115,22 @@ const credits = [detail('Bellish design team', p.credits.team), detail('Collabor
         </div>
       </div>
     </section>
+
+    {p.faq && p.faq.length > 0 && (
+      <section class="reveal" style="padding:0 clamp(20px,5vw,48px) clamp(64px,11vw,120px); max-width:1320px; margin:0 auto;">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:32px 64px; align-items:start;">
+          <h2 style="font-family:monospace; font-size:13px; font-weight:400; letter-spacing:0.06em; color:#71706B; padding-top:8px;">(04) — Questions &amp; answers</h2>
+          <div>
+            {p.faq.map((f) => (
+              <div style="border-top:1px solid #D8D7D2; padding:24px 0;">
+                <h3 style="font-weight:800; font-size:clamp(18px,1.8vw,22px); letter-spacing:-0.02em; line-height:1.25; margin-bottom:10px;">{f.q}</h3>
+                <p style="font-size:16px; line-height:1.75; color:#3A3A37; max-width:620px;">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
   </>
 ) : (
   <>

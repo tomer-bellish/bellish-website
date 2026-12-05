@@ -19,6 +19,9 @@
 html { scroll-behavior: smooth; overscroll-behavior-y: none; }
 body { overscroll-behavior-y: none; }
 body { background: #F5F4F2; color: #111110; font-family: 'Archivo', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+/* Hebrew pages (/he/…): Archivo has no Hebrew glyphs, so Latin text stays in Archivo and Hebrew falls back to the
+   visitor's system Hebrew font. No web font is loaded from a third party (cookie policy). */
+html[lang="he"] body { font-family: 'Archivo', 'Segoe UI', 'Arial Hebrew', 'Noto Sans Hebrew', Arial, sans-serif; }
 ::selection { background: #111110; color: #F5F4F2; }
 a { color: inherit; text-decoration: none; }
 [hidden] { display: none !important; }

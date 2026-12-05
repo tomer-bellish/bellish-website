@@ -16,9 +16,13 @@ interface Props {
   /** Pages that fade sections in on scroll (.reveal). Home animates on load instead. */
   reveal?: boolean;
   noindex?: boolean;
+  /** Page language. Hebrew pages are also right-to-left. */
+  lang?: 'en' | 'he';
+  /** hreflang alternates, e.g. [{ hreflang: 'en', path: '/services/x/' }, { hreflang: 'he', path: '/he/services/x/' }]. */
+  alternates?: { hreflang: string; path: string }[];
 }
 
-const { title, description, path, ogTitle = title, jsonLd = [], bodyClass, reveal = true, noindex = false } = Astro.props;
+const { title, description, path, ogTitle = title, jsonLd = [], bodyClass, reveal = true, noindex = false, lang = 'en', alternates = [] } = Astro.props;
 const preload = typeof Astro.props.preload === 'string' ? { href: Astro.props.preload } : Astro.props.preload;
 const site = 'https://bellish.co.il';
 const url = site + path;
@@ -26,7 +30,7 @@ const ogImage = `${site}/assets/og-logo.png`;
 const tabnavConfig = JSON.stringify({ language: 'us-en', color: '#000000', buttonColor: '#000000', buttonSize: 'small', widgetSize: 'small', widgetLocation: 'right', buttonLocation: 'bottom' });
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang} dir={lang === 'he' ? 'rtl' : undefined}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,6 +49,8 @@ const tabnavConfig = JSON.stringify({ language: 'us-en', color: '#000000', butto
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="/assets/favicon.png">
   <link rel="canonical" href={url}>
+  {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={site + a.path}>)}
+  {alternates.length > 0 && <link rel="alternate" hreflang="x-default" href={site + (alternates.find((a) => a.hreflang === 'en') ?? alternates[0]).path}>}
   <meta property="og:title" content={ogTitle}>
   <meta property="og:description" content={description}>
   <meta property="og:type" content="website">
@@ -54,6 +60,7 @@ const tabnavConfig = JSON.stringify({ language: 'us-en', color: '#000000', butto
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Bellish Architects">
   <meta property="og:site_name" content="Bellish Architects">
+  <meta property="og:locale" content={lang === 'he' ? 'he_IL' : 'en_US'}>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content={ogImage}>
   {jsonLd.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />)}
@@ -66,7 +73,7 @@ const tabnavConfig = JSON.stringify({ language: 'us-en', color: '#000000', butto
 </head>
 <body class={bodyClass}>
   <noscript> JavaScript is required for <a href="https://tabnav.com/accessibility-widget">tabnav web accessibility widget</a> to work properly. </noscript>
-  <a href="#main" class="skip">Skip to content</a>
+  <a href="#main" class="skip">{lang === 'he' ? 'דלגו לתוכן' : 'Skip to content'}</a>
   <slot />
   <script is:inline>
     (function () {

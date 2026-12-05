@@ -100,7 +100,7 @@ const jsonLd = [
           <div style="position:relative; aspect-ratio:4/5; overflow:hidden; background:#E7E6E2; background-image:repeating-linear-gradient(135deg,#DEDDD8 0 1px,transparent 1px 13px); display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
             {m.photo
               ? <img src={`/assets/${m.photo}`} alt={`Portrait of ${properName(m.name)}, Bellish Architects`} loading="lazy" width="900" height="1125" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;" />
-              : <img src="/assets/team-placeholder.webp" alt="" aria-hidden="true" loading="lazy" width="900" height="1125" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;" />}
+              : <div role="img" aria-label={`${properName(m.name)}, Bellish Architects — portrait coming soon`} style="position:absolute; inset:0; background:url(/assets/team-placeholder.webp) center / cover no-repeat;"></div>}
           </div>
           <h3 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:22px; letter-spacing:-0.03em; text-transform:lowercase;">{m.name}</h3>
           <div style="font-size:11.5px; letter-spacing:0.12em; text-transform:uppercase; color:#71706B; margin-top:8px;">{m.role}</div>

@@ -1,5 +1,9 @@
 export const SITE = 'https://bellish.co.il';
 
+// TODO(owner): paste the Google Business Profile and LinkedIn URLs here; empty strings are left out of sameAs.
+const GOOGLE_BUSINESS_PROFILE_URL = '';
+const LINKEDIN_URL = '';
+
 /** Home page JSON-LD. Hebrew alternate names are what Hebrew searches match on. */
 export const organization = {
   '@context': 'https://schema.org',
@@ -23,8 +27,13 @@ export const organization = {
     { '@type': 'PostalAddress', streetAddress: 'Tarshish 4, Kidmat HaGalil', addressLocality: 'Tiberias', addressCountry: 'IL' },
     { '@type': 'PostalAddress', streetAddress: 'Big Fashion Tower, Floor 5', addressLocality: 'Ramat HaSharon', addressCountry: 'IL' },
   ],
-  sameAs: ['https://www.instagram.com/bellisharchitects'],
-  knowsAbout: ['Architecture', 'Residential architecture', 'Office buildings', 'Commercial architecture', 'Interior design'],
+  foundingDate: '2020',
+  areaServed: ['Tiberias', 'Galilee', 'Northern District, Israel', 'Sea of Galilee', 'Jordan Valley'],
+  sameAs: ['https://www.instagram.com/bellisharchitects', GOOGLE_BUSINESS_PROFILE_URL, LINKEDIN_URL].filter(Boolean),
+  knowsAbout: [
+    'Residential buildings', 'Mixed-use buildings', 'Office buildings', 'Urban renewal', 'TAMA 38', 'Pinui binui',
+    'Boutique hotels', 'Urban planning', 'Architecture', 'Residential architecture', 'Commercial architecture', 'Interior design',
+  ],
 };
 
 /** BreadcrumbList JSON-LD: Home → …crumbs. */

@@ -1,4 +1,6 @@
 ---
+import { services, servicePath } from '../data/services';
+
 interface Props {
   /** The projects and contact pages link Home in place of their own entry. */
   homeInsteadOf?: 'projects' | 'contact';
@@ -22,6 +24,11 @@ const navigate = [
         <div class="label">Navigate</div>
         {navigate.map((l) => <a href={l.href}>{l.label}</a>)}
         <button type="button" class="linklike" data-consent-open>Cookie settings</button>
+      </div>
+      <div>
+        <div class="label">Services</div>
+        {services.map((s) => <a href={servicePath(s.slug, 'en')}>{s.en.name}</a>)}
+        <a href="/he/services/residential-buildings/" lang="he" hreflang="he">בעברית</a>
       </div>
       <div>
         <div class="label">Connect</div>

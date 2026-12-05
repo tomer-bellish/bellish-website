@@ -27,12 +27,17 @@ const creativeWork = {
   dateCreated: p.year,
   creator: { '@type': 'Organization', name: 'Bellish Architects', url: SITE },
 };
+const faqPage = p.faq?.length ? {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: p.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+} : null;
 ---
 <Base
   title={title}
   description={description}
   path={path}
-  jsonLd={[breadcrumbs({ name: 'Projects', path: '/projects/' }, { name, path }), creativeWork]}
+  jsonLd={[breadcrumbs({ name: 'Projects', path: '/projects/' }, { name, path }), creativeWork, ...(faqPage ? [faqPage] : [])]}
   preload={{ href: `/assets/${p.hero}`, srcset: srcset(p.hero), sizes: '100vw' }}
 >
   <script is:inline slot="head" src="/assets/lightbox.js" defer></script>

@@ -3,11 +3,11 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import { organization } from '../data/site';
 
-const description = 'Bellish Architects is a young architecture studio in Tiberias and Tel Aviv, designing private homes, residential, office and hospitality buildings.';
+const description = 'Bellish Architects designs residential buildings, mixed-use, offices, hotels and urban renewal for developers in Tiberias, the Galilee and the north.';
 const ease = 'animation:fadeUp .9s cubic-bezier(.22,.61,.36,1)';
 ---
 <Base
-  title="Bellish Architects — Residential, Office & Commercial Architecture"
+  title="Bellish Architects — Residential & Mixed-Use, Tiberias"
   description={description}
   path="/"
   jsonLd={[organization]}
@@ -30,6 +30,7 @@ const ease = 'animation:fadeUp .9s cubic-bezier(.22,.61,.36,1)';
         <div data-anim style={`${ease} forwards; max-width:920px;`}>
           <div style="font-size:12px; letter-spacing:0.26em; text-transform:uppercase; color:rgba(245,244,242,0.66); margin-bottom:22px;">Architects Firm</div>
           <h1 style="font-weight:800; font-size:clamp(38px,6vw,88px); line-height:0.9; letter-spacing:-0.045em; text-transform:lowercase; color:#FBFBF9;">Designing timeless spaces for those who seek the exceptional.</h1>
+          <p class="intro">An architecture and urban-planning studio in Tiberias and Tel Aviv. We design <a href="/services/residential-buildings/">residential buildings</a>, <a href="/services/mixed-use-offices/">mixed-use and office buildings</a>, <a href="/services/hospitality/">hotels</a> and <a href="/services/urban-renewal/">urban renewal</a> projects for developers and municipalities across the Galilee and northern Israel.</p>
         </div>
         <a href="/projects/" class="cta" data-anim style={`${ease} .12s forwards;`}>view selected works <span style="font-size:18px;">→</span></a>
       </div>
@@ -45,6 +46,9 @@ const ease = 'animation:fadeUp .9s cubic-bezier(.22,.61,.36,1)';
 <style is:global>
   .cta { display: flex; align-items: center; gap: 14px; font-size: 15px; font-weight: 500; letter-spacing: -0.005em; color: #F5F4F2; border-bottom: 1px solid rgba(245,244,242,0.35); padding-bottom: 6px; white-space: nowrap; }
   .cta:hover { border-bottom-color: #F5F4F2; }
+  .intro { margin-top: clamp(18px,2.4vw,28px); max-width: 640px; font-size: clamp(14px,1.25vw,17px); line-height: 1.6; letter-spacing: -0.005em; color: rgba(245,244,242,0.86); text-wrap: pretty; }
+  .intro a { color: #FBFBF9; border-bottom: 1px solid rgba(245,244,242,0.45); }
+  .intro a:hover { border-bottom-color: #FBFBF9; }
   @media (prefers-reduced-motion: reduce) { [data-anim] { animation: none !important; } }
   @media (max-width: 768px) { .hero-img { object-position: 55% 42% !important; } }
 </style>
