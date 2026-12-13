@@ -27,6 +27,9 @@ This folder is the clone of `github.com/tomer-bellish/bellish-website`.
 - New project: entry in `src/data/projects.ts` (first image = hero, `updated` = today, `description` = one complete
   sentence of 120–155 characters for Google) + WebP images in `public/assets/`, then `npm run images` to write the
   smaller sizes (WebP q92, only where lighter than the original; existing files are kept). Nothing else to edit.
+- Statutory plans are type **Masterplan** (added 13.12.2026): the office is the plan editor, not the architect, so the
+  first image is the land-use plan unless the owner asks otherwise, and others' renders and photos are credited in
+  `credits.render`. Order on the projects page: one plan per page of six (second card) while other projects last.
 - Team: `src/data/team.ts`. Contact details: `src/data/site.ts` (JSON-LD), the contact page and the footer.
 - Open positions: `src/data/jobs.ts` only (list, role count, form options, page description). "updated <month>" is
   the build month; a scheduled run in `deploy.yml` rebuilds on the 1st of each month to keep it current.
