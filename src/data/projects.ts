@@ -975,7 +975,7 @@ export const STATUS_COLORS: Record<Status, string> = {
 
 /** 'kv house' → 'KV House', 'inside/out house' → 'Inside/Out House'. */
 export const displayName = (p: Project) =>
-  p.title.replace(/\b\w+/g, (w) => (w.length <= 2 || w === 'kkl' ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)));
+  p.title.replace(/\b\w+/g, (w) => ((w.length <= 2 && w !== 'la') || w === 'kkl' ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)));
 
 export const place = (p: Project) => p.place ?? p.location.replace(/, Israel$/, '');
 

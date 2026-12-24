@@ -1,19 +1,17 @@
 ---
-// Site header. The language comes from the URL; the switch links to the same page in the other language.
-import { langOf, localePath, otherLang, UI } from '../i18n';
+// Site header. The language comes from the URL. The language switch is in the footer (owner, 24.12.2026).
+import { langOf, localePath, UI } from '../i18n';
 
 interface Props {
   variant?: 'light' | 'hero';
-  current?: 'projects' | 'expertise' | 'studio' | 'career' | 'contact';
+  current?: 'projects' | 'studio' | 'career' | 'contact';
 }
 const { variant = 'light', current } = Astro.props;
 const path = Astro.url.pathname;
 const lang = langOf(path);
 const t = UI[lang];
-const other = otherLang(lang);
 const links = [
   { key: 'projects', href: '/projects/', label: t.nav.projects },
-  { key: 'expertise', href: '/services/', label: t.nav.expertise },
   { key: 'studio', href: '/studio/', label: t.nav.studio },
   { key: 'career', href: '/career/', label: t.nav.career },
   { key: 'contact', href: '/contact/', label: t.nav.contact },
@@ -22,7 +20,6 @@ const links = [
 <header class:list={['site-header', variant]}>
   <a href={localePath('/', lang)} class="logo"><img src="/assets/logo.png" alt={lang === 'he' ? 'בליש — דף הבית' : 'Bellish'} width="320" height="132"></a>
   <div class="header-end">
-    <a href={localePath(path, other)} class="lang-switch" hreflang={other} lang={other} data-lang-switch={other}>{t.switchLabel}<span class="sr-only">{t.switchAria}</span></a>
     <button class="nav-toggle" aria-label={t.menu} aria-expanded="false" aria-controls="site-nav" data-base={variant === 'hero' ? '#F5F4F2' : '#111110'}>☰</button>
   </div>
   <nav class="nav-links" id="site-nav" aria-label={lang === 'he' ? 'ראשי' : 'Main'}>

@@ -29,6 +29,35 @@
     return location.pathname.split('/')[1] || 'home';
   }
 
+  /* Where inside the site a project link was clicked (plan part D, items 8-9): 'home', 'projects',
+     'service', 'project', 'studio', 'next', 'header' or 'footer'. Kept for one page view in sessionStorage,
+     so the project page can report it with view_project. Nothing is stored without consent. */
+  function placeOf(el) {
+    if (el.hasAttribute('data-next-project')) return 'next';
+    if (el.closest('footer')) return 'footer';
+    if (el.closest('header, nav')) return 'header';
+    var p = location.pathname.replace(/^\/he(?=\/|$)/, '').split('/')[1] || 'home';
+    if (p === 'project') return 'project';
+    if (p === 'home' || p === 'projects' || p === 'studio') return p;
+    return 'other';
+  }
+  function projectSlug(href) {
+    var m = /^(?:https:\/\/bellish\.co\.il)?(?:\/he)?\/project\/([^\/?#]+)/.exec(href);
+    return m ? m[1] : null;
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest && e.target.closest('a[href]');
+    if (!t || !granted()) return;
+    var slug = projectSlug(t.getAttribute('href') || '');
+    if (!slug) return;
+    var place = placeOf(t);
+    try { sessionStorage.setItem('bellish_from', place); } catch (err) { /* storage blocked: skip */ }
+    if (t.classList.contains('pcard')) {
+      var cards = Array.prototype.filter.call(document.querySelectorAll('.pcard'), function (c) { return !c.hidden; });
+      track('select_project', { project_name: slug, link_location: place, card_position: cards.indexOf(t) + 1 });
+    }
+  }, true);
+
   // ---- Clicks: contact channels (key events), directions, Instagram, next project, roles, Preferred Sources
   document.addEventListener('click', function (e) {
     var t = e.target && e.target.closest && e.target.closest('a, button');
@@ -54,7 +83,11 @@
     var main = document.querySelector('main[data-project]');
     if (main) {
       whenGranted(function () {
+        var from = null;
+        try { from = sessionStorage.getItem('bellish_from'); sessionStorage.removeItem('bellish_from'); } catch (err) { /* skip */ }
+        if (!from) from = !document.referrer ? 'direct' : document.referrer.indexOf(location.origin) === 0 ? 'other' : 'external';
         track('view_project', {
+          link_location: from,
           project_name: main.getAttribute('data-project'),
           project_type: main.getAttribute('data-project-type'),
           project_status: main.getAttribute('data-project-status'),

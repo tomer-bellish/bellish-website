@@ -89,7 +89,7 @@ const CARD_SIZES = '(max-width: 1000px) 100vw, 50vw';
               <div style="display:flex; align-items:baseline; justify-content:space-between; gap:16px;">
                 <div>
                   <div style="display:flex; align-items:center; gap:10px;">
-                    <h2 class="ptitle" lang="en" style="font-weight:800; font-size:26px; line-height:0.98; letter-spacing:-0.03em; text-transform:lowercase;">{name}</h2>
+                    <h2 class="ptitle pname" lang="en" style="font-weight:800; font-size:26px; line-height:0.98; letter-spacing:-0.03em; text-transform:lowercase;">{name}</h2>
                     <span class="status-dot" role="img" title={statusLabel(p.status, lang)} aria-label={`${T.status}: ${statusLabel(p.status, lang)}`} style={`flex:none; width:10px; height:10px; border-radius:50%; background:${STATUS_COLORS[p.status]}; animation:statusPulse 2s ease-in-out 2;`}></span>
                   </div>
                   <div style="display:flex; gap:20px; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:#71706B; margin-top:10px;">

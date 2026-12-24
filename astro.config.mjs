@@ -16,5 +16,18 @@ export default defineConfig({
     '/projects/kkg-warehouse/': '/projects/',
     '/projects/av-house/': '/projects/',
     '/project/lili-house/': '/project/wingate-10/', // renamed 2.12.2026
+    // Expertise pages, live 24.12.2026 only; removed by the owner the same day.
+    '/services/': '/projects/',
+    '/services/residential-buildings/': '/projects/',
+    '/services/mixed-use/': '/projects/',
+    '/services/offices/': '/projects/',
+    '/services/urban-renewal/': '/projects/',
+    '/services/hospitality/': '/projects/',
+    '/he/services/': '/he/projects/',
+    '/he/services/residential-buildings/': '/he/projects/',
+    '/he/services/mixed-use/': '/he/projects/',
+    '/he/services/offices/': '/he/projects/',
+    '/he/services/urban-renewal/': '/he/projects/',
+    '/he/services/hospitality/': '/he/projects/',
   },
 });

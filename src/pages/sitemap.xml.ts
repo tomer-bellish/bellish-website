@@ -1,5 +1,4 @@
 import { projects } from '../data/projects';
-import { services, servicePath } from '../data/services';
 import { SITE } from '../data/site';
 import { localePath } from '../i18n';
 
@@ -9,8 +8,6 @@ const PAGES: [string, string, string][] = [
   ['/', '2026-12-05', '1.0'],
   ['/projects/', '2026-12-05', '0.9'],
   ...projects.map((p): [string, string, string] => [`/project/${p.slug}/`, p.updated, '0.8']),
-  ['/services/', '2026-12-05', '0.8'],
-  ...services.map((s): [string, string, string] => [servicePath(s.slug, 'en'), s.updated, '0.8']),
   ['/studio/', '2026-12-05', '0.6'],
   ['/career/', '2026-07-08', '0.5'],
   ['/contact/', '2026-07-08', '0.6'],

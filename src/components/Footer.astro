@@ -1,6 +1,5 @@
 ---
-import { services, servicePath } from '../data/services';
-import { langOf, localePath, UI } from '../i18n';
+import { langOf, localePath, otherLang, UI } from '../i18n';
 
 interface Props {
   /** The projects and contact pages link Home in place of their own entry. */
@@ -10,6 +9,8 @@ const { homeInsteadOf } = Astro.props;
 const lang = langOf(Astro.url.pathname);
 const f = UI[lang].footer;
 const L = (p: string) => localePath(p, lang);
+const other = otherLang(lang);
+const path = Astro.url.pathname;
 const home = { href: L('/'), label: f.home };
 const navigate = [
   homeInsteadOf === 'projects' ? home : { href: L('/projects/'), label: f.projects },
@@ -30,14 +31,14 @@ const navigate = [
         <button type="button" class="linklike" data-consent-open>{f.cookieSettings}</button>
       </div>
       <div>
-        <div class="label">{f.expertise}</div>
-        {services.map((s) => <a href={servicePath(s.slug, lang)}>{s[lang].name}</a>)}
-      </div>
-      <div>
         <div class="label">{f.connect}</div>
         <a href="https://www.instagram.com/bellisharchitects" target="_blank" rel="noopener">Instagram</a>
         <a href="https://wa.me/972546077729" target="_blank" rel="noopener">WhatsApp</a>
         <a href="mailto:office@bellish.co.il">{f.email}</a>
+      </div>
+      <div>
+        <div class="label">{f.language}</div>
+        <a href={localePath(path, other)} hreflang={other} lang={other} data-lang-switch={other}>{UI[lang].switchLabel}<span class="sr-only">{UI[lang].switchAria}</span></a>
       </div>
     </div>
   </div>

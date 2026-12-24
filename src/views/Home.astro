@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import { organization } from '../data/site';
-import { type Lang, localePath } from '../i18n';
+import { type Lang, localePath, otherLang, UI } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -14,7 +14,7 @@ const T = {
     description: 'Bellish Architects designs multi-storey residential buildings, mixed-use, offices, urban renewal and hotels across Israel, from Tiberias and Tel Aviv.',
     eyebrow: 'Architects Firm',
     h1: 'Designing timeless spaces for those who seek the exceptional.',
-    intro: ['An architecture and urban-planning studio for dense, multi-storey building. We design ', 'residential buildings', ', ', 'mixed-use', ' and ', 'office', ' buildings, ', 'urban renewal', ' and ', 'hotels', ' across Israel.'],
+    intro: 'An architecture and urban-planning studio for dense, multi-storey building. We design residential buildings, mixed-use and office buildings, urban renewal and hotels across Israel.',
     cta: 'view selected works', arrow: '→', featured: '01 — featured · wingate 10, 2025', est: 'est. 2020', heroAlt: 'Wingate 10',
   },
   he: {
@@ -23,11 +23,10 @@ const T = {
     eyebrow: 'משרד אדריכלים',
     // Owner, 24.12.2026: the Hebrew page keeps the English headline.
     h1: 'Designing timeless spaces for those who seek the exceptional.',
-    intro: ['משרד אדריכלות ותכנון ערים לבנייה רוויה ורב-קומתית. אנחנו מתכננים ', 'בנייני מגורים', ', ', 'עירוב שימושים', ', ', 'משרדים', ', ', 'התחדשות עירונית', ' ו', 'מלונאות', ', בכל הארץ.'],
-    cta: 'לעבודות נבחרות', arrow: '←', featured: '01 — פרויקט נבחר · wingate 10, 2025', est: 'נוסד ב-2020', heroAlt: 'Wingate 10',
+    intro: 'משרד אדריכלות ותכנון ערים לבנייה רוויה ורב-קומתית. אנחנו מתכננים בנייני מגורים, עירוב שימושים, משרדים, התחדשות עירונית ומלונאות, בכל הארץ.',
+    cta: 'לעבודות נבחרות', arrow: '←', featured: '01 — פרויקט נבחר · Wingate 10, 2025', est: 'נוסד ב-2020', heroAlt: 'Wingate 10',
   },
 }[lang];
-const links = ['/services/residential-buildings/', '/services/mixed-use/', '/services/offices/', '/services/urban-renewal/', '/services/hospitality/'];
 const description = T.description;
 const ease = 'animation:fadeUp .9s cubic-bezier(.22,.61,.36,1)';
 ---
@@ -55,13 +54,17 @@ const ease = 'animation:fadeUp .9s cubic-bezier(.22,.61,.36,1)';
         <div data-anim style={`${ease} forwards; max-width:920px;`}>
           <div style="font-size:12px; letter-spacing:0.26em; text-transform:uppercase; color:rgba(245,244,242,0.66); margin-bottom:22px;">{T.eyebrow}</div>
           <h1 style="font-weight:800; font-size:clamp(38px,6vw,88px); line-height:0.9; letter-spacing:-0.045em; text-transform:lowercase; color:#FBFBF9;" lang={lang === 'he' ? 'en' : undefined} dir={lang === 'he' ? 'ltr' : undefined} class:list={{ 'en-in-rtl': lang === 'he' }}>{T.h1}</h1>
-          <p class="intro">{T.intro.map((part, i) => (i % 2 === 1 ? <a href={L(links[(i - 1) / 2])}>{part}</a> : part))}</p>
+          <p class="intro">{T.intro}</p>
         </div>
         <a href={L('/projects/')} class="cta" data-anim style={`${ease} .12s forwards;`}>{T.cta} <span style="font-size:18px;">{T.arrow}</span></a>
       </div>
       <div data-anim style={`${ease} .22s forwards; display:flex; flex-wrap:wrap; gap:6px 16px; justify-content:space-between; align-items:center; margin-top:clamp(24px,4vw,40px); padding-top:22px; border-top:1px solid rgba(245,244,242,0.16); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(245,244,242,0.6);`}>
         <span>{T.featured}</span>
-        <span>{T.est}</span>
+        <span style="display:flex; gap:24px; align-items:center;">
+          <span>{T.est}</span>
+          {/* The home page has no footer, so its language switch sits in this bottom line (owner: switch at the bottom only). */}
+          <a href={localePath('/', otherLang(lang))} hreflang={otherLang(lang)} lang={otherLang(lang)} data-lang-switch={otherLang(lang)} class="home-lang">{UI[lang].switchLabel}<span class="sr-only">{UI[lang].switchAria}</span></a>
+        </span>
       </div>
     </div>
 
@@ -73,7 +76,8 @@ const ease = 'animation:fadeUp .9s cubic-bezier(.22,.61,.36,1)';
   .cta:hover { border-bottom-color: #F5F4F2; }
   .intro { margin-top: clamp(18px,2.4vw,28px); max-width: 640px; font-size: clamp(14px,1.25vw,17px); line-height: 1.6; letter-spacing: -0.005em; color: rgba(245,244,242,0.86); text-wrap: pretty; }
   .intro a { color: #FBFBF9; border-bottom: 1px solid rgba(245,244,242,0.45); }
-  .intro a:hover { border-bottom-color: #FBFBF9; }
+  .home-lang { color: #F5F4F2; border-bottom: 1px solid rgba(245,244,242,0.35); padding-bottom: 2px; }
+  .home-lang:hover { border-bottom-color: #F5F4F2; }
   @media (prefers-reduced-motion: reduce) { [data-anim] { animation: none !important; } }
   @media (max-width: 768px) { .hero-img { object-position: 55% 42% !important; } }
 </style>

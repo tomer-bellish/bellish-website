@@ -2,16 +2,16 @@
 
 > Architecture and urban-planning studio for dense, multi-storey building in Israel, founded in 2020
 > by architect Tomer Bellish and urban planner Jenine Bellish. Designs residential buildings,
-> mixed-use and commercial buildings, offices, urban renewal (TAMA 38, pinui binui) and hotels.
+> mixed-use and commercial buildings, offices, urban renewal (pinui binui) and hotels.
 > Offices in Tiberias (Kidmat HaGalil) and Ramat HaSharon (on the Tel Aviv border). 120+ projects.
 > The website is in English and Hebrew (Hebrew pages under /he/).
 
 ## Expertise
-- [Residential buildings](https://bellish.co.il/services/residential-buildings/): multi-storey apartment buildings and housing schemes ([עברית](https://bellish.co.il/he/services/residential-buildings/))
-- [Mixed-use and commercial](https://bellish.co.il/services/mixed-use/): retail, offices and housing in one building ([עברית](https://bellish.co.il/he/services/mixed-use/))
-- [Offices](https://bellish.co.il/services/offices/): office buildings ([עברית](https://bellish.co.il/he/services/offices/))
-- [Urban renewal](https://bellish.co.il/services/urban-renewal/): TAMA 38, pinui binui, building beside preserved buildings ([עברית](https://bellish.co.il/he/services/urban-renewal/))
-- [Hospitality](https://bellish.co.il/services/hospitality/): hotels, including hotels in historic buildings ([עברית](https://bellish.co.il/he/services/hospitality/))
+- Residential buildings: multi-storey apartment buildings and housing schemes
+- Mixed-use and commercial: retail, offices and housing in one building
+- Offices: office buildings
+- Urban renewal: pinui binui, building beside preserved buildings
+- Hospitality: hotels, including hotels in historic buildings
 - Urban planning and master plans
 
 ## Selected projects
@@ -19,7 +19,8 @@
 - [Tel Hai 3](https://bellish.co.il/project/tel-hai-3/): residential building, 18 apartments, beside a historic house designated for preservation
 - [P Office](https://bellish.co.il/project/p-office/): commercial and office building
 - [G Hotel](https://bellish.co.il/project/g-hotel/): 40-room boutique hotel in a historic building
-- [All projects](https://bellish.co.il/projects/)
+- [All projects](https://bellish.co.il/projects/) ([עברית](https://bellish.co.il/he/projects/))
+- [Studio and team](https://bellish.co.il/studio/) ([עברית](https://bellish.co.il/he/studio/))
 
 ## Contact
 - Website: https://bellish.co.il · Email: office@bellish.co.il · Phone: +972-4-602-9585

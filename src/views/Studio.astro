@@ -1,4 +1,5 @@
 ---
+import { NAME_HE } from '../data/namesHe';
 // Studio page, English (/studio/) and Hebrew (/he/studio/).
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
@@ -11,11 +12,6 @@ const { lang } = Astro.props;
 const he = lang === 'he';
 const L = (p: string) => localePath(p, lang);
 // Team names in Hebrew on /he/studio/ (spellings confirmed by the owner, 24.12.2026).
-const NAME_HE: Record<string, string> = {
-  'tomer bellish': 'תומר בליש', 'jenine bellish': 'ג׳נין בליש', 'gil amsalem': 'גיל אמסלם',
-  'carmit ezra': 'כרמית עזרא', 'adi sabo': 'עדי סבו', 'yarden ben hamo': 'ירדן בן חמו',
-  'efrat yakuti': 'אפרת יקותי', 'hadar hatav': 'הדר חטב', 'eitan shalom': 'איתן שלום', 'yaniv frid': 'יניב פריד',
-};
 const displayName = (n: string) => (he ? NAME_HE[n] ?? properName(n) : properName(n));
 const ROLE_HE: Record<string, string> = {
   'Founder & Architect': 'מייסד ואדריכל',

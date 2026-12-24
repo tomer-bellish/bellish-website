@@ -1,5 +1,6 @@
 ---
-import { type Project, STATUS_COLORS, nextProject } from '../data/projects';
+import { type Project, STATUS_COLORS, displayName, nextProject } from '../data/projects';
+import { creditsHe } from '../data/namesHe';
 import { projectText } from '../data/projectText';
 import { srcset } from '../lib/images';
 import { type Lang, localePath, typeLabel, statusLabel, UI } from '../i18n';
@@ -47,14 +48,15 @@ const stat = "font-family:'Archivo',sans-serif; font-weight:800; font-size:20px;
 const imgStyle = 'width:100%; height:100%; object-fit:cover; display:block; cursor:zoom-in;';
 const detail = (k: string, v: string) => ({ k, v });
 const details = [detail(T.location, pt.location), detail(T.client, pt.client), detail(T.size, size), detail(T.status, status), ...(plot ? [detail(T.plot, plot)] : [])];
-const credits = [detail(T.team, p.credits.team), detail(T.collaborators, p.credits.collaborators), detail(T.render, p.credits.render)];
+const cr = (s: string) => (he ? creditsHe(s) : s);
+const credits = [detail(T.team, cr(p.credits.team)), detail(T.collaborators, cr(p.credits.collaborators)), detail(T.render, cr(p.credits.render))];
 ---
 <!-- TITLE -->
 <section class="reveal" style="padding:48px clamp(20px,5vw,48px) 56px; max-width:1320px; margin:0 auto;">
   <a href={L('/projects/')} class="hov-ink" style="display:inline-flex; align-items:center; gap:10px; font-size:13px; font-weight:500; color:#56554F; margin-bottom:64px;"><span style="font-size:16px;">{UI[lang].back}</span> {T.all}</a>
   <div style="font-size:12px; letter-spacing:0.2em; text-transform:uppercase; color:#71706B; margin-bottom:24px;">{pt.eyebrow}</div>
   <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap;">
-    <h1 style="font-weight:800; font-size:clamp(52px,9vw,140px); line-height:0.86; letter-spacing:-0.05em; text-transform:lowercase;" lang="en">{p.title}</h1>
+    <h1 style="font-weight:800; font-size:clamp(52px,9vw,140px); line-height:0.86; letter-spacing:-0.05em; text-transform:lowercase;" lang="en" class="pname">{he ? displayName(p) : p.title}</h1>
     <div style="display:flex; flex-wrap:wrap; gap:20px 40px; padding-bottom:10px;">
       <div><div style={`${label} margin-bottom:6px;`}>{T.year}</div><div style={stat}>{p.year}</div></div>
       <div><div style={`${label} margin-bottom:6px;`}>{T.size}</div><div style={stat}>{size}</div></div>
@@ -135,7 +137,7 @@ const credits = [detail(T.team, p.credits.team), detail(T.collaborators, p.credi
   <div style="max-width:1320px; margin:0 auto; display:flex; align-items:end; justify-content:space-between; gap:40px; flex-wrap:wrap;">
     <div>
       <div style={`${label} margin-bottom:18px;`}>{T.next}</div>
-      <a href={L(`/project/${next.slug}/`)} lang="en" class="hov-fade" data-next-project={p.slug} style="font-weight:800; font-size:clamp(36px,5vw,72px); line-height:0.92; letter-spacing:-0.04em; text-transform:lowercase;">{next.title} {UI[lang].arrow}</a>
+      <a href={L(`/project/${next.slug}/`)} lang="en" class="hov-fade pname" data-next-project={p.slug} style="font-weight:800; font-size:clamp(36px,5vw,72px); line-height:0.92; letter-spacing:-0.04em; text-transform:lowercase;">{he ? displayName(next) : next.title} {UI[lang].arrow}</a>
     </div>
     <a href={L('/projects/')} class="hov-line" style="font-size:14px; font-weight:500; color:#56554F; border-bottom:1px solid #B9B8B2; padding-bottom:6px; white-space:nowrap;">{T.back}</a>
   </div>

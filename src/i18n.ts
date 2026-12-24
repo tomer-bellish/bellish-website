@@ -22,13 +22,13 @@ export const tr = <T>(lang: Lang, pair: { en: T; he: T }): T => pair[lang];
 /** Strings shared by the header, footer and several pages. */
 export const UI = {
   en: {
-    nav: { projects: 'projects', expertise: 'expertise', studio: 'studio', career: 'careers', contact: 'contact' },
-    switchLabel: 'עב',
+    nav: { projects: 'projects', studio: 'studio', career: 'careers', contact: 'contact' },
+    switchLabel: 'עברית',
     switchAria: ' — עברית, Hebrew version of this page',
     skip: 'Skip to content',
     menu: 'Menu',
     footer: {
-      navigate: 'Navigate', expertise: 'Expertise', connect: 'Connect',
+      navigate: 'Navigate', connect: 'Connect', language: 'Language',
       home: 'Home', projects: 'Projects', studio: 'Studio', career: 'Careers', contact: 'Contact',
       cookies: 'Cookie Policy', accessibility: 'Accessibility', cookieSettings: 'Cookie settings', email: 'Email',
       tagline: 'Architects Firm',
@@ -38,13 +38,13 @@ export const UI = {
     home: 'Home',
   },
   he: {
-    nav: { projects: 'פרויקטים', expertise: 'תחומים', studio: 'הסטודיו', career: 'קריירה', contact: 'צור קשר' },
-    switchLabel: 'EN',
+    nav: { projects: 'פרויקטים', studio: 'הסטודיו', career: 'קריירה', contact: 'צור קשר' },
+    switchLabel: 'English',
     switchAria: ' — English, English version of this page',
     skip: 'דלגו לתוכן',
     menu: 'תפריט',
     footer: {
-      navigate: 'ניווט', expertise: 'תחומים', connect: 'קשר',
+      navigate: 'ניווט', connect: 'קשר', language: 'שפה',
       home: 'דף הבית', projects: 'פרויקטים', studio: 'הסטודיו', career: 'קריירה', contact: 'צור קשר',
       cookies: 'מדיניות עוגיות ופרטיות', accessibility: 'הצהרת נגישות', cookieSettings: 'הגדרות עוגיות', email: 'אימייל',
       tagline: 'משרד אדריכלים',
