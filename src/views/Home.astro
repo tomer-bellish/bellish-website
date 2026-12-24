@@ -21,7 +21,8 @@ const T = {
     title: 'בליש אדריכלים — בנייה רוויה, עירוב שימושים והתחדשות עירונית',
     description: 'בליש אדריכלים מתכננים בנייני מגורים רב-קומתיים, עירוב שימושים, משרדים, התחדשות עירונית ומלונות בכל הארץ, ממשרדים בטבריה ובתל אביב.',
     eyebrow: 'משרד אדריכלים',
-    h1: 'מתכננים מרחבים על-זמניים, למי שמבקש את יוצא הדופן.',
+    // Owner, 24.12.2026: the Hebrew page keeps the English headline.
+    h1: 'Designing timeless spaces for those who seek the exceptional.',
     intro: ['משרד אדריכלות ותכנון ערים לבנייה רוויה ורב-קומתית. אנחנו מתכננים ', 'בנייני מגורים', ', ', 'עירוב שימושים', ', ', 'משרדים', ', ', 'התחדשות עירונית', ' ו', 'מלונאות', ', בכל הארץ.'],
     cta: 'לעבודות נבחרות', arrow: '←', featured: '01 — פרויקט נבחר · wingate 10, 2025', est: 'נוסד ב-2020', heroAlt: 'Wingate 10',
   },
@@ -53,7 +54,7 @@ const ease = 'animation:fadeUp .9s cubic-bezier(.22,.61,.36,1)';
       <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:40px; flex-wrap:wrap;">
         <div data-anim style={`${ease} forwards; max-width:920px;`}>
           <div style="font-size:12px; letter-spacing:0.26em; text-transform:uppercase; color:rgba(245,244,242,0.66); margin-bottom:22px;">{T.eyebrow}</div>
-          <h1 style="font-weight:800; font-size:clamp(38px,6vw,88px); line-height:0.9; letter-spacing:-0.045em; text-transform:lowercase; color:#FBFBF9;">{T.h1}</h1>
+          <h1 style="font-weight:800; font-size:clamp(38px,6vw,88px); line-height:0.9; letter-spacing:-0.045em; text-transform:lowercase; color:#FBFBF9;" lang={lang === 'he' ? 'en' : undefined} dir={lang === 'he' ? 'ltr' : undefined} class:list={{ 'en-in-rtl': lang === 'he' }}>{T.h1}</h1>
           <p class="intro">{T.intro.map((part, i) => (i % 2 === 1 ? <a href={L(links[(i - 1) / 2])}>{part}</a> : part))}</p>
         </div>
         <a href={L('/projects/')} class="cta" data-anim style={`${ease} .12s forwards;`}>{T.cta} <span style="font-size:18px;">{T.arrow}</span></a>

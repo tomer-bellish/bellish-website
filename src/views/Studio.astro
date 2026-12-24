@@ -10,7 +10,13 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const he = lang === 'he';
 const L = (p: string) => localePath(p, lang);
-// TODO(owner): Hebrew spelling of team names (shown in Latin letters for now) and roles.
+// Team names in Hebrew on /he/studio/ (spellings confirmed by the owner, 24.12.2026).
+const NAME_HE: Record<string, string> = {
+  'tomer bellish': 'תומר בליש', 'jenine bellish': 'ג׳נין בליש', 'gil amsalem': 'גיל אמסלם',
+  'carmit ezra': 'כרמית עזרא', 'adi sabo': 'עדי סבו', 'yarden ben hamo': 'ירדן בן חמו',
+  'efrat yakuti': 'אפרת יקותי', 'hadar hatav': 'הדר חטב', 'eitan shalom': 'איתן שלום', 'yaniv frid': 'יניב פריד',
+};
+const displayName = (n: string) => (he ? NAME_HE[n] ?? properName(n) : properName(n));
 const ROLE_HE: Record<string, string> = {
   'Founder & Architect': 'מייסד ואדריכל',
   'Founder & Urban Planner': 'מייסדת ומתכננת ערים',
@@ -22,7 +28,7 @@ const T = he ? {
   title: 'הסטודיו — בליש אדריכלים',
   description: 'הכירו את בליש אדריכלים — משרד אדריכלות ותכנון ערים לבנייה רוויה: מגורים, עירוב שימושים, משרדים, התחדשות עירונית ומלונאות.',
   eyebrow: 'הסטודיו', h1: 'b studio',
-  lead: 'משרד אדריכלות צעיר ודינמי, שמתכנן בנייני מגורים, משרדים ובניינים בעירוב שימושים — עם דגש על חדשנות, קיימות ומינימליזם.',
+  lead: 'משרד לאדריכלות ותכנון ערים שמתכנן בנייה רוויה בכל הארץ: בנייני מגורים, עירוב שימושים ומסחר, משרדים, התחדשות עירונית ומלונאות, לצד בתים פרטיים נבחרים. משרדים בטבריה ובתל אביב.',
   est: 'נוסד ב-2020 — ישראל', h2: 'משרד קטן, עם נשימה ארוכה.',
   body: 'אנחנו מאמינים שאדריכלות איכותית משפרת את איכות החיים ותורמת גם לסביבה. הצוות שלנו משקיע מחשבה עמוקה בכל פרויקט, ומשתמש בטכנולוגיות מתקדמות ובחומרים בני קיימא כדי ליצור פתרונות שמשלבים אסתטיקה ופונקציונליות — מרחבים שמעודדים חוויות טובות ומזמינים קהילות לצמוח בתוכם.',
   whatWeDo: '(מה אנחנו עושים)',
@@ -41,9 +47,9 @@ const T = he ? {
   cta: 'יש לכם פרויקט בראש?', touch: 'צרו קשר',
 } : {
   title: 'Studio — Bellish Architects',
-  description: 'Meet Bellish Architects — a boutique studio working across residential, office, and commercial architecture with care and a long attention span.',
+  description: 'Meet Bellish Architects, an architecture and urban-planning studio for multi-storey buildings: residential, mixed-use, offices, urban renewal and hospitality.',
   eyebrow: 'The Studio', h1: 'b studio',
-  lead: 'A young, dynamic architecture studio designing residential, office, and mix-uses buildings — with an emphasis on innovation, sustainability, and minimalism.',
+  lead: 'An architecture and urban-planning studio designing multi-storey buildings across Israel: residential buildings, mixed-use and commercial, offices, urban renewal and hospitality, plus selected private houses. Offices in Tiberias and Tel Aviv.',
   est: 'Est. 2020 — Israel', h2: 'a small practice, with a long attention span.',
   body: 'We believe quality architecture not only enhances quality of life but also contributes to the environment. Our team invests deep thought into every project, using advanced technologies and sustainable materials to create solutions that blend aesthetics with functionality — spaces that encourage positive experiences and invite communities to thrive within them.',
   whatWeDo: '(what we do)',
@@ -57,7 +63,7 @@ const T = he ? {
   steps: [
     ['listen to the site', 'Every design begins on the ground — orientation, light, slope, the neighbours, the view you keep and the one you frame.'],
     ['design in dialogue', 'We work closely with each client through models and drawings, refining the plan until it fits the life it is meant to hold.'],
-    ['build with care', 'Honest materials, resolved details, and a presence on site through construction so the finished house is true to the drawing.'],
+    ['build with care', 'Honest materials, resolved details, and a presence on site through construction so the finished building is true to the drawing.'],
   ],
   cta: 'have a project in mind?', touch: 'get in touch',
 };
@@ -157,10 +163,10 @@ const jsonLd = [
         <div>
           <div style="position:relative; aspect-ratio:4/5; overflow:hidden; background:#E7E6E2; background-image:repeating-linear-gradient(135deg,#DEDDD8 0 1px,transparent 1px 13px); display:flex; align-items:center; justify-content:center; margin-bottom:20px;">
             {m.photo
-              ? <img src={`/assets/${m.photo}`} alt={T.portrait(properName(m.name))} loading="lazy" width="900" height="1125" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;" />
-              : <div role="img" aria-label={T.soon(properName(m.name))} style="position:absolute; inset:0; background:url(/assets/team-placeholder.webp) center / cover no-repeat;"></div>}
+              ? <img src={`/assets/${m.photo}`} alt={T.portrait(displayName(m.name))} loading="lazy" width="900" height="1125" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block;" />
+              : <div role="img" aria-label={T.soon(displayName(m.name))} style="position:absolute; inset:0; background:url(/assets/team-placeholder.webp) center / cover no-repeat;"></div>}
           </div>
-          <h3 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:22px; letter-spacing:-0.03em; text-transform:lowercase;" lang="en">{m.name}</h3>
+          <h3 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:22px; letter-spacing:-0.03em; text-transform:lowercase;" lang={he && NAME_HE[m.name] ? undefined : 'en'}>{he ? NAME_HE[m.name] ?? m.name : m.name}</h3>
           <div style="font-size:11.5px; letter-spacing:0.12em; text-transform:uppercase; color:#71706B; margin-top:8px;">{role(m.role)}</div>
         </div>
       ))}
@@ -170,7 +176,7 @@ const jsonLd = [
         <div style="position:relative; aspect-ratio:4/5; overflow:hidden; background:#E7E6E2; margin-bottom:20px;">
           <img src="/assets/team-alfi.jpg" alt={T.alfi} width="1122" height="1402" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;">
         </div>
-        <h3 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:22px; letter-spacing:-0.03em; text-transform:lowercase;" lang="en">alfi</h3>
+        <h3 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:22px; letter-spacing:-0.03em; text-transform:lowercase;" lang={he ? undefined : 'en'}>{he ? 'אלפי' : 'alfi'}</h3>
         <div style="font-size:11.5px; letter-spacing:0.12em; text-transform:uppercase; color:#71706B; margin-top:8px;">{T.alfiRole}</div>
       </div>
 

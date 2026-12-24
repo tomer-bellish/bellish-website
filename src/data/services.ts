@@ -2,7 +2,7 @@
 // Positioning (owner, 2026-12-05): a studio for dense, multi-storey building — residential, mixed-use and commercial,
 // offices, urban renewal, hospitality. National, not tied to one city; no single client type.
 // Projects are named with what the site already shows, plus the number of units at most (not yet marketed).
-// DRAFT (branch seo-draft-2026-w49). TODO(owner) items need Tomer's confirmation before going live.
+// Service pages, EN + HE (live from 24.12.2026).
 import type { Lang } from '../i18n';
 
 export interface ServiceText {
@@ -36,7 +36,7 @@ export interface Service {
 
 export const servicePath = (slug: string, lang: Lang) => (lang === 'he' ? `/he/services/${slug}/` : `/services/${slug}/`);
 
-// TODO(owner): confirm the stage lists (feasibility, zoning / תב"ע, permit, detailed design, site supervision).
+// Stage lists confirmed by the owner, 24.12.2026.
 
 const STUDIO_EN = 'Bellish Architects was founded in 2020 by architect Tomer Bellish and urban planner Jenine Bellish, and works from two offices: in the north, in Tiberias, and in the centre, on the Tel Aviv border.';
 const STUDIO_HE = 'בליש אדריכלים נוסד ב-2020 על ידי האדריכל תומר בליש ומתכננת הערים ג׳נין בליש, ופועל משני משרדים: בצפון, בטבריה, ובמרכז, בגבול תל אביב.';
@@ -310,19 +310,18 @@ export const services: Service[] = [
   },
 
   // ───────────────────────────────────────────── Urban renewal
-  // TODO(owner): is there a TAMA 38 / pinui binui project (current or past) to name? Until then the page offers the
-  // service and shows Tel Hai 3 (beside a preserved house) as the related example.
-  // TODO(owner): check the TAMA 38 wording is current (the national plan has been winding down in favour of local plans).
+  // Klil HaHoresh (on the live site since 13.12) is the urban renewal example; Tel Hai 3 shows building beside heritage.
+  // Owner, 24.12.2026: say urban renewal and pinui binui only, not TAMA 38 (being replaced by local plans).
   {
     slug: 'urban-renewal',
     updated: '2026-12-05',
     en: {
-      title: 'Urban Renewal Architects — TAMA 38 & Pinui Binui | Bellish Architects',
-      description: 'Urban renewal architecture and planning in Israel: TAMA 38, pinui binui, densification in existing neighbourhoods and new buildings beside preserved ones.',
+      title: 'Urban Renewal and Pinui Binui Architects | Bellish Architects',
+      description: 'Urban renewal architecture and planning in Israel: pinui binui, additions to existing buildings, densification and new buildings beside preserved ones.',
       eyebrow: 'Expertise — Urban renewal',
       h1: 'urban renewal',
       name: 'Urban renewal',
-      summary: 'TAMA 38, pinui binui and building in existing neighbourhoods.',
+      summary: 'Pinui binui, additions and building in existing neighbourhoods.',
       intro: 'We design new buildings inside the existing city: replacing older buildings with new housing, adding to and rebuilding existing buildings, and building next to structures designated for preservation.',
       sections: [
         {
@@ -340,7 +339,7 @@ export const services: Service[] = [
       ],
       stagesLabel: 'What we do',
       stages: [
-        { name: 'Strengthening and addition (TAMA 38)', text: 'Adding floors and apartments to existing buildings, and the demolition-and-rebuild track, under the national and local plans that apply.' },
+        { name: 'Strengthening and addition', text: 'Adding floors and apartments to existing buildings, and demolition and rebuilding, under the local plans that apply.' },
         { name: 'Pinui binui', text: 'Replacing older buildings, or groups of buildings, with new residential schemes — including the statutory planning these projects need.' },
         { name: 'Densification', text: 'New residential buildings on plots in existing neighbourhoods.' },
         { name: 'Building beside heritage', text: 'New buildings next to, or above, structures designated for preservation.' },
@@ -348,24 +347,25 @@ export const services: Service[] = [
       ],
       projectsLabel: 'Related projects',
       projects: [
+        { slug: 'klil-hahoresh', text: 'An urban renewal plan in Migdal HaEmek: 28 homes replaced by about 226 apartments, with commerce and public space.' },
         { slug: 'tel-hai-3', text: 'A residential building of 18 apartments beside a historic house designated for preservation.' },
         { slug: 'wingate-10', text: 'Two residential buildings, 53 apartments.' },
       ],
       faqLabel: 'Questions',
       faq: [
-        { q: 'Do you design TAMA 38 and pinui binui projects?', a: 'Yes. We offer architecture and statutory planning for strengthening-and-addition, demolition-and-rebuild and pinui binui projects.' },
+        { q: 'Do you design urban renewal and pinui binui projects?', a: 'Yes. We offer architecture and statutory planning for strengthening-and-addition, demolition-and-rebuild and pinui binui projects.' },
         { q: 'Can you design a new building next to a preserved one?', a: 'Yes. Tel Hai 3, a residential building of 18 apartments, stands beside a historic house designated for preservation and keeps the two periods clearly distinct.' },
         { q: 'Do you prepare urban plans and master plans?', a: 'Yes. Alongside buildings, the studio prepares statutory and master plans, led by urban planner Jenine Bellish.' },
         { q: 'Where do you work?', a: 'Across Israel, from our offices in the north (Tiberias) and in the centre (on the Tel Aviv border).' },
       ],
     },
     he: {
-      title: 'אדריכלים להתחדשות עירונית — תמ״א 38 ופינוי בינוי | בליש אדריכלים',
-      description: 'אדריכלות ותכנון להתחדשות עירונית בישראל: תמ״א 38, פינוי בינוי, ציפוף בשכונות קיימות ובנייה חדשה לצד מבנים לשימור.',
+      title: 'אדריכלים להתחדשות עירונית ופינוי בינוי | בליש אדריכלים',
+      description: 'אדריכלות ותכנון להתחדשות עירונית בישראל: פינוי בינוי, תוספות לבניינים קיימים, ציפוף בשכונות קיימות ובנייה חדשה לצד מבנים לשימור.',
       eyebrow: 'תחומים — התחדשות עירונית',
       h1: 'התחדשות עירונית',
       name: 'התחדשות עירונית',
-      summary: 'תמ״א 38, פינוי בינוי ובנייה בשכונות קיימות.',
+      summary: 'פינוי בינוי, תוספות ובנייה בשכונות קיימות.',
       intro: 'אנחנו מתכננים בניינים חדשים בתוך העיר הקיימת: החלפת בניינים ישנים במגורים חדשים, תוספות ובנייה מחדש של בניינים קיימים, ובנייה לצד מבנים המיועדים לשימור.',
       sections: [
         {
@@ -383,7 +383,7 @@ export const services: Service[] = [
       ],
       stagesLabel: 'מה אנחנו עושים',
       stages: [
-        { name: 'חיזוק ותוספת (תמ״א 38)', text: 'תוספת קומות ודירות לבניינים קיימים, ומסלול הריסה ובנייה מחדש, במסגרת התוכניות הארציות והמקומיות החלות.' },
+        { name: 'חיזוק ותוספת', text: 'תוספת קומות ודירות לבניינים קיימים, והריסה ובנייה מחדש, במסגרת התוכניות המקומיות החלות.' },
         { name: 'פינוי בינוי', text: 'החלפת בניינים ישנים, או מתחמים, בפרויקטים חדשים של מגורים — כולל התכנון הסטטוטורי שהפרויקטים האלה דורשים.' },
         { name: 'ציפוף', text: 'בנייני מגורים חדשים על מגרשים בשכונות קיימות.' },
         { name: 'בנייה לצד מורשת', text: 'בניינים חדשים ליד מבנים לשימור או מעליהם.' },
@@ -391,12 +391,13 @@ export const services: Service[] = [
       ],
       projectsLabel: 'פרויקטים קשורים',
       projects: [
+        { slug: 'klil-hahoresh', text: 'תכנית התחדשות עירונית במגדל העמק: 28 דירות מתחלפות בכ-226 דירות חדשות, עם מסחר ושטחי ציבור.' },
         { slug: 'tel-hai-3', text: 'בניין מגורים של 18 יחידות דיור, לצד בית היסטורי המיועד לשימור.' },
         { slug: 'wingate-10', text: 'שני בנייני מגורים, 53 יחידות דיור.' },
       ],
       faqLabel: 'שאלות',
       faq: [
-        { q: 'האם אתם מתכננים פרויקטים של תמ״א 38 ופינוי בינוי?', a: 'כן. אנחנו מציעים אדריכלות ותכנון סטטוטורי לפרויקטים של חיזוק ותוספת, הריסה ובנייה מחדש ופינוי בינוי.' },
+        { q: 'האם אתם מתכננים פרויקטים של התחדשות עירונית ופינוי בינוי?', a: 'כן. אנחנו מציעים אדריכלות ותכנון סטטוטורי לפרויקטים של חיזוק ותוספת, הריסה ובנייה מחדש ופינוי בינוי.' },
         { q: 'אפשר לתכנן בניין חדש ליד מבנה לשימור?', a: 'כן. Tel Hai 3, בניין מגורים של 18 יח״ד, עומד לצד בית היסטורי המיועד לשימור ושומר על הפרדה ברורה בין שתי התקופות.' },
         { q: 'האם אתם מכינים תוכניות עירוניות ותוכניות אב?', a: 'כן. לצד תכנון בניינים, המשרד מכין תוכניות סטטוטוריות ותוכניות אב, בהובלת מתכננת הערים ג׳נין בליש.' },
         { q: 'באילו אזורים אתם עובדים?', a: 'בכל הארץ, מהמשרדים שלנו בצפון (טבריה) ובמרכז (בגבול תל אביב).' },

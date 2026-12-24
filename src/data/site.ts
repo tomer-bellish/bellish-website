@@ -32,7 +32,7 @@ export const organization = {
   sameAs: ['https://www.instagram.com/bellisharchitects', GOOGLE_BUSINESS_PROFILE_URL, LINKEDIN_URL].filter(Boolean),
   knowsAbout: [
     'Multi-storey residential buildings', 'Mixed-use buildings', 'Commercial buildings', 'Office buildings', 'Urban renewal',
-    'TAMA 38', 'Pinui binui', 'Hotels', 'Urban planning', 'Architecture',
+    'Pinui binui', 'Hotels', 'Urban planning', 'Architecture',
   ],
 };
 

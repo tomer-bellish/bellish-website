@@ -68,6 +68,7 @@ const tabnavConfig = JSON.stringify({ language: 'us-en', // TODO: check whether 
   <meta name="twitter:image" content={ogImage}>
   {jsonLd.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />)}
   <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  {lang === 'he' && <link rel="preload" href="/fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>}
   {preload && <link rel="preload" as="image" href={preload.href} imagesrcset={preload.srcset} imagesizes={preload.srcset && preload.sizes} fetchpriority="high">}
   <slot name="head" />
   <!-- Site events for GA4; sends nothing without consent (cookie-consent.js). -->

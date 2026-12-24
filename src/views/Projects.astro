@@ -26,7 +26,8 @@ const crumbs = {
 };
 
 const PER_PAGE = 6;
-const types = [...new Set(projects.map((p) => p.type))];
+// Filter order chosen by the owner; a category without projects is not shown.
+const types = (['Residential', 'Masterplan', 'Hospitality', 'Offices', 'Private Houses'] as const).filter((t) => projects.some((p) => p.type === t));
 const itemList = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',

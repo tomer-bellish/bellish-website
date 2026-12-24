@@ -61,6 +61,7 @@ export const TYPE_HE: Record<string, string> = {
   'Residential': 'מגורים',
   'Offices': 'משרדים',
   'Hospitality': 'מלונאות',
+  'Masterplan': 'תכניות מתאר',
 };
 export const STATUS_HE: Record<string, string> = {
   'Idea': 'רעיון',
