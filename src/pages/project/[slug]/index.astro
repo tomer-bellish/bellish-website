@@ -13,7 +13,7 @@ export function getStaticPaths() {
 
 const { project: p } = Astro.props as { project: Project };
 const name = displayName(p);
-const title = `${name} — ${region(p)} | Bellish Architects`;
+const title = `${name}, ${region(p)} | Bellish Architects`;
 const description = p.description;
 const path = `/project/${p.slug}/`;
 const creativeWork = {

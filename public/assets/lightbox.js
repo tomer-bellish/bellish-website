@@ -1,4 +1,4 @@
-/* Bellish Architects — gallery lightbox with prev/next navigation.
+/* Bellish Architects: gallery lightbox with prev/next navigation.
    Creates #lightbox immediately (guards against the older inline lightbox). */
 (function () {
   if (window.__lbInit) return; window.__lbInit = true;

@@ -84,6 +84,11 @@ checkRef('og:image', OG_IMAGE);
 for (const css of readdirSync(join(DIST, '_astro')).filter((f) => f.endsWith('.css')))
   for (const m of readFileSync(join(DIST, '_astro', css), 'utf8').matchAll(/url\(['"]?([^)'"]+)/g)) checkRef(css, m[1]);
 
+// ---- Punctuation: no long dashes anywhere in the built pages, scripts or llms.txt (owner, 25.12.2026).
+for (const p of indexable) if (/[\u2013\u2014]/.test(p.html)) fail('text', `${p.path}: long dash (\u2013/\u2014) found; use a comma, colon, full stop or a plain hyphen`);
+for (const f of ['404.html', 'llms.txt', 'assets/cookie-consent.js', 'assets/track.js', 'assets/lightbox.js', 'assets/preferred-source.js'])
+  if (/[\u2013\u2014]/.test(readFileSync(join(DIST, f), 'utf8'))) fail('text', `${f}: long dash (\u2013/\u2014) found`);
+
 // ---- 2. SEO --------------------------------------------------------------------------------------
 const seen = { title: new Map(), description: new Map() };
 for (const p of indexable) {
@@ -96,7 +101,7 @@ for (const p of indexable) {
 
   const descs = meta(p.html, 'name', 'description').map((a) => (a.content || '').trim());
   if (descs.length !== 1) fail('seo', `${where}: needs exactly one meta description (found ${descs.length})`);
-  else if (descs[0].length < 50 || descs[0].length > 170) fail('seo', `${where}: description is ${descs[0].length} characters (keep it 50–170)`);
+  else if (descs[0].length < 50 || descs[0].length > 170) fail('seo', `${where}: description is ${descs[0].length} characters (keep it 50-170)`);
 
   for (const [kind, value] of [['title', titles[0]], ['description', descs[0]]]) {
     if (!value) continue;
@@ -202,7 +207,7 @@ try {
           id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.slice(0, 3).map((n) => n.target.join(' ')),
         })));
       axeRuns++;
-      for (const v of violations) fail('a11y', `${p.path} (${name}): ${v.id} [${v.impact}] ${v.help} — ${v.nodes.join(' | ')}`);
+      for (const v of violations) fail('a11y', `${p.path} (${name}): ${v.id} [${v.impact}] ${v.help}: ${v.nodes.join(' | ')}`);
       await context.close();
     }
   }

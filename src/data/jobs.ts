@@ -1,5 +1,5 @@
 // Open positions on /career/. The list, the "N roles · updated <month>" line, the form's Position options and the
-// page description all come from here — to change roles, edit this list only.
+// page description all come from here; to change roles, edit this list only.
 // "updated" is the month the site was built; deploy.yml rebuilds the site on the 1st of every month to keep it current.
 
 export interface Job {
@@ -23,5 +23,5 @@ const names = jobs.map((j) => j.title.toLowerCase());
 const list = names.length > 2 ? `${names.slice(0, -1).join(', ')}, and ${names.at(-1)}` : names.join(' and ');
 
 export const careerDescription = jobs.length
-  ? `Open positions at Bellish Architects — ${list}. Join a young, growing studio.`
+  ? `Open positions at Bellish Architects: ${list}. Join a young, growing studio.`
   : 'Careers at Bellish Architects: no open positions right now, but open applications are always welcome. Join a young, growing studio.';

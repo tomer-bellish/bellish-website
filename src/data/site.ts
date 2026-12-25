@@ -17,7 +17,7 @@ export const organization = {
     },
     { '@type': 'Person', name: 'Jenine Bellish', alternateName: ["ג'נין בליש", 'גנין בליש', "מתכננת ערים ג'נין בליש"], jobTitle: 'Urban Planner' },
   ],
-  description: 'An architecture and urban-planning studio for dense, multi-storey building in Israel: residential buildings, mixed-use and commercial, offices, urban renewal and hospitality.',
+  description: 'A young, dynamic architecture and urban-planning studio designing multi-storey buildings across Israel: residential, mixed-use and commercial, offices, urban renewal and hospitality, with an emphasis on innovation, sustainability, and minimalism.',
   url: `${SITE}/`,
   logo: `${SITE}/assets/logo.png`,
   image: `${SITE}/assets/lili-house-hero-1920.webp`,

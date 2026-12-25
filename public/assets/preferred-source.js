@@ -1,4 +1,4 @@
-// Google Preferred Sources — bellish.co.il
+// Google Preferred Sources: bellish.co.il
 (function () {
   var ps = null;
   (self.PREFERRED_SOURCE = self.PREFERRED_SOURCE || []).push(function (p) {

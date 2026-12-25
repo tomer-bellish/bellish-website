@@ -1,4 +1,4 @@
-/* Bellish Architects — site events for Google Analytics 4 (PLAN.md 4.1).
+/* Bellish Architects: site events for Google Analytics 4 (PLAN.md 4.1).
    Everything goes through window.__bellishConsent.track(), which sends nothing without consent.
    No personal data: only what was clicked or sent, never names, emails, phone numbers or message text.
    Forms, the gallery and the projects grid report their own events (FormScript, lightbox.js, projects page). */
