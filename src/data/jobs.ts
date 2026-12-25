@@ -25,28 +25,3 @@ const list = names.length > 2 ? `${names.slice(0, -1).join(', ')}, and ${names.a
 export const careerDescription = jobs.length
   ? `Open positions at Bellish Architects — ${list}. Join a young, growing studio.`
   : 'Careers at Bellish Architects: no open positions right now, but open applications are always welcome. Join a young, growing studio.';
-
-// Hebrew (/he/career/). The data keeps the English values: the form's Position option VALUES stay English
-// (they go to Formspree and GA4); only the visible text is translated.
-const TITLE_HE: Record<string, string> = {
-  'Architect': 'אדריכל/ית',
-  'Interior Designer': 'מעצב/ת פנים',
-  'Urban Planner': 'מתכנן/ת ערים',
-};
-const TYPE_HE: Record<Job['type'], string> = { 'Full-time': 'משרה מלאה', 'Part-time': 'משרה חלקית' };
-const OFFICE_HE: Record<string, string> = { 'Tel Aviv': 'תל אביב', 'Tiberias': 'טבריה' };
-
-/** Hebrew role name; falls back to the English title for a role not yet translated above. */
-export const jobTitleHe = (title: string) => TITLE_HE[title] ?? title;
-export const jobTypeHe = (type: Job['type']) => TYPE_HE[type] ?? type;
-export const jobOfficeHe = (office: string) => OFFICE_HE[office] ?? office;
-
-/** The build month in Hebrew, e.g. 'אוקטובר 2026'. */
-export const updatedMonthHe = new Date().toLocaleDateString('he-IL', { month: 'long', year: 'numeric', timeZone: 'Asia/Jerusalem' });
-
-const namesHe = jobs.map((j) => jobTitleHe(j.title));
-const listHe = namesHe.length > 1 ? `${namesHe.slice(0, -1).join(', ')} ו${namesHe.at(-1)}` : namesHe.join('');
-
-export const careerDescriptionHe = jobs.length
-  ? `משרות פתוחות בבליש אדריכלים: ${listHe}. הצטרפו לסטודיו צעיר וצומח לאדריכלות ותכנון.`
-  : 'קריירה בבליש אדריכלים: אין כרגע משרות פתוחות, אך נשמח תמיד לקבל פניות כלליות. הצטרפו לסטודיו צעיר וצומח.';

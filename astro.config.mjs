@@ -23,11 +23,5 @@ export default defineConfig({
     '/services/offices/': '/projects/',
     '/services/urban-renewal/': '/projects/',
     '/services/hospitality/': '/projects/',
-    '/he/services/': '/he/projects/',
-    '/he/services/residential-buildings/': '/he/projects/',
-    '/he/services/mixed-use/': '/he/projects/',
-    '/he/services/offices/': '/he/projects/',
-    '/he/services/urban-renewal/': '/he/projects/',
-    '/he/services/hospitality/': '/he/projects/',
   },
 });

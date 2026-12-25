@@ -89,15 +89,7 @@ const seen = { title: new Map(), description: new Map() };
 for (const p of indexable) {
   const where = p.path;
   const canonical = SITE + p.path;
-  if (p.path.startsWith('/he/')) {
-    if (!/<html[^>]*\slang="he"[^>]*\sdir="rtl"/.test(p.html)) fail('seo', `${where}: <html lang="he" dir="rtl"> missing`);
-  } else if (!/<html[^>]*\slang="en"/.test(p.html)) fail('seo', `${where}: <html lang="en"> missing`);
-  // hreflang: every alternate points to an indexable page that links back.
-  for (const a of tags(p.html, 'link').filter((a) => a.rel === 'alternate' && a.hreflang && a.hreflang !== 'x-default')) {
-    const other = indexable.find((q) => SITE + q.path === a.href);
-    if (!other) fail('seo', `${where}: hreflang ${a.hreflang} → ${a.href} is not an indexable page`);
-    else if (!tags(other.html, 'link').some((b) => b.rel === 'alternate' && b.href === canonical)) fail('seo', `${where}: ${a.href} does not link back with hreflang`);
-  }
+  if (!/<html[^>]*\slang="en"/.test(p.html)) fail('seo', `${where}: <html lang="en"> missing`);
 
   const titles = [...p.html.matchAll(/<title>([^<]*)<\/title>/g)].map((m) => decode(m[1]).trim());
   if (titles.length !== 1 || !titles[0]) fail('seo', `${where}: needs exactly one non-empty <title> (found ${titles.length})`);

@@ -90,22 +90,6 @@
   /* ---- Banner: non-modal dialog, Accept and Decline styled identically ---- */
   var banner = null;
 
-  /* Visible text: Hebrew on /he/ pages (<html lang="he">), English everywhere else. */
-  var TEXT = {
-    en: {
-      title: 'cookies',
-      body: 'With your consent we use Google Analytics to see how the site is used, and show Google’s “preferred source” button. Nothing is loaded unless you accept. ',
-      policy: 'Cookie policy', policyHref: '/cookie-policy/',
-      accept: 'Accept', decline: 'Decline'
-    },
-    he: {
-      title: 'עוגיות',
-      body: 'בהסכמתכם נשתמש ב־Google Analytics כדי לראות כיצד נעשה שימוש באתר, ונציג את כפתור ״המקור המועדף״ של Google. דבר לא ייטען אם לא תאשרו. ',
-      policy: 'מדיניות עוגיות', policyHref: '/he/cookie-policy/',
-      accept: 'אישור', decline: 'סירוב'
-    }
-  };
-
   function choose(v) {
     var was = stored;
     write(v);
@@ -133,10 +117,7 @@
 
   function show() {
     if (banner) { banner.focus(); return; }
-    var he = document.documentElement.lang === 'he';
-    var t = he ? TEXT.he : TEXT.en;
     banner = document.createElement('div');
-    if (he) { banner.setAttribute('dir', 'rtl'); banner.setAttribute('lang', 'he'); }
     banner.setAttribute('role', 'dialog');
     banner.setAttribute('aria-labelledby', 'consent-title');
     banner.setAttribute('aria-describedby', 'consent-text');
@@ -148,23 +129,23 @@
 
     var h = document.createElement('div');
     h.id = 'consent-title';
-    h.textContent = t.title;
+    h.textContent = 'cookies';
     h.style.cssText = 'font-weight:800;font-size:22px;letter-spacing:-0.03em;text-transform:lowercase;margin-bottom:10px;';
 
     var p = document.createElement('p');
     p.id = 'consent-text';
     p.style.cssText = 'font-size:13px;line-height:1.6;color:#A3A29C;margin:0 0 18px;';
-    p.appendChild(document.createTextNode(t.body));
+    p.appendChild(document.createTextNode('With your consent we use Google Analytics to see how the site is used, and show Google’s “preferred source” button. Nothing is loaded unless you accept. '));
     var a = document.createElement('a');
-    a.href = t.policyHref;
-    a.textContent = t.policy;
+    a.href = '/cookie-policy/';
+    a.textContent = 'Cookie policy';
     a.style.cssText = 'color:#F5F4F2;text-decoration:underline;';
     p.appendChild(a);
 
     var row = document.createElement('div');
     row.style.cssText = 'display:flex;gap:12px;flex-wrap:wrap;';
-    var accept = btn(t.accept);
-    var decline = btn(t.decline);
+    var accept = btn('Accept');
+    var decline = btn('Decline');
     accept.onclick = function () { choose('granted'); };
     decline.onclick = function () { choose('denied'); };
     row.appendChild(accept);

@@ -1,28 +1,20 @@
 ---
-// Site header. The language comes from the URL. The language switch is in the footer (owner, 24.12.2026).
-import { langOf, localePath, UI } from '../i18n';
-
 interface Props {
   variant?: 'light' | 'hero';
   current?: 'projects' | 'studio' | 'career' | 'contact';
 }
 const { variant = 'light', current } = Astro.props;
-const path = Astro.url.pathname;
-const lang = langOf(path);
-const t = UI[lang];
 const links = [
-  { key: 'projects', href: '/projects/', label: t.nav.projects },
-  { key: 'studio', href: '/studio/', label: t.nav.studio },
-  { key: 'career', href: '/career/', label: t.nav.career },
-  { key: 'contact', href: '/contact/', label: t.nav.contact },
+  { key: 'projects', href: '/projects/', label: 'projects' },
+  { key: 'studio', href: '/studio/', label: 'studio' },
+  { key: 'career', href: '/career/', label: 'careers' },
+  { key: 'contact', href: '/contact/', label: 'contact' },
 ];
 ---
 <header class:list={['site-header', variant]}>
-  <a href={localePath('/', lang)} class="logo"><img src="/assets/logo.png" alt={lang === 'he' ? 'בליש — דף הבית' : 'Bellish'} width="320" height="132"></a>
-  <div class="header-end">
-    <button class="nav-toggle" aria-label={t.menu} aria-expanded="false" aria-controls="site-nav" data-base={variant === 'hero' ? '#F5F4F2' : '#111110'}>☰</button>
-  </div>
-  <nav class="nav-links" id="site-nav" aria-label={lang === 'he' ? 'ראשי' : 'Main'}>
-    {links.map((l) => <a href={localePath(l.href, lang)} aria-current={l.key === current ? 'page' : undefined}>{l.label}</a>)}
+  <a href="/" class="logo"><img src="/assets/logo.png" alt="Bellish" width="320" height="132"></a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav" data-base={variant === 'hero' ? '#F5F4F2' : '#111110'}>☰</button>
+  <nav class="nav-links" id="site-nav" aria-label="Main">
+    {links.map((l) => <a href={l.href} aria-current={l.key === current ? 'page' : undefined}>{l.label}</a>)}
   </nav>
 </header>

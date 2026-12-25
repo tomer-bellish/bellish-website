@@ -4,7 +4,6 @@
 > by architect Tomer Bellish and urban planner Jenine Bellish. Designs residential buildings,
 > mixed-use and commercial buildings, offices, urban renewal (pinui binui) and hotels.
 > Offices in Tiberias (Kidmat HaGalil) and Ramat HaSharon (on the Tel Aviv border). 120+ projects.
-> The website is in English and Hebrew (Hebrew pages under /he/).
 
 ## Expertise
 - Residential buildings: multi-storey apartment buildings and housing schemes
@@ -19,8 +18,8 @@
 - [Tel Hai 3](https://bellish.co.il/project/tel-hai-3/): residential building, 18 apartments, beside a historic house designated for preservation
 - [P Office](https://bellish.co.il/project/p-office/): commercial and office building
 - [G Hotel](https://bellish.co.il/project/g-hotel/): 40-room boutique hotel in a historic building
-- [All projects](https://bellish.co.il/projects/) ([עברית](https://bellish.co.il/he/projects/))
-- [Studio and team](https://bellish.co.il/studio/) ([עברית](https://bellish.co.il/he/studio/))
+- [All projects](https://bellish.co.il/projects/)
+- [Studio and team](https://bellish.co.il/studio/)
 
 ## Contact
 - Website: https://bellish.co.il · Email: office@bellish.co.il · Phone: +972-4-602-9585
