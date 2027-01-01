@@ -30,6 +30,10 @@ This folder is the clone of `github.com/tomer-bellish/bellish-website`.
 - Statutory plans are type **Masterplan** (added 13.12.2026): the office is the plan editor, not the architect, so the
   first image is the land-use plan unless the owner asks otherwise, and others' renders and photos are credited in
   `credits.render`. Order on the projects page: all plans last, except pereh hotel (second).
+- Order of the first projects (owner, 1.1.2027): tel-hai-3, pereh-hotel, wingate-10, b-house, rm-house, the-concrete-box;
+  page 2 starts inside-out-house, p-office, g-hotel. Do not reorder without asking.
+- Photos (owner, 1.1.2027): publish a photo, or a render built over one, only when its photographer is known for certain,
+  and credit them in `credits.render`.
 - Team: `src/data/team.ts`. Contact details: `src/data/site.ts` (JSON-LD), the contact page and the footer.
 - Open positions: `src/data/jobs.ts` only (list, role count, form options, page description). "updated <month>" is
   the build month; a scheduled run in `deploy.yml` rebuilds on the 1st of each month to keep it current.
